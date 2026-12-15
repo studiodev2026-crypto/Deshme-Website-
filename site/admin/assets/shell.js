@@ -257,7 +257,7 @@
     burger.appendChild(el('span')); burger.appendChild(el('span')); burger.appendChild(el('span'));
     var logo = el('a', 'adm-logo'); logo.href = ROOT + landing(user.demo ? null : user); logo.setAttribute('aria-label', 'Deshme Admin home');
     logo.appendChild(logoTile());
-    var lt = el('span'); lt.appendChild(document.createTextNode('TM ')); lt.appendChild(el('b', null, 'ADMIN')); logo.appendChild(lt);
+    var lt = el('span'); lt.appendChild(document.createTextNode('DESHME ')); lt.appendChild(el('b', null, 'ADMIN')); logo.appendChild(lt);
     var sp = el('span', 'adm-sp');
     var view = el('a', 'adm-toplink adm-viewlink', 'View store'); view.href = '/'; view.target = '_blank'; view.rel = 'noopener';
     var who = el('span', 'adm-user');
