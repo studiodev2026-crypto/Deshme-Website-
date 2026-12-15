@@ -34,7 +34,7 @@
   function setTheme(t) {
     if (t === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); } else { document.documentElement.removeAttribute('data-theme'); }
     try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode: just this page */ }
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) { m.setAttribute('content', t === 'dark' ? '#1E1B18' : '#FF7A2F'); }
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) { m.setAttribute('content', t === 'dark' ? '#1E1B18' : '#FF3131'); }
     var b = document.getElementById('adm-theme');
     if (b) { b.textContent = ''; b.appendChild(icon(t === 'dark' ? 'sun' : 'moon')); b.title = t === 'dark' ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', b.title); }
   }
@@ -172,14 +172,13 @@
     return n;
   }
 
-  /** The Deshme logo tile: gold D on plum. */
+  /** The d'eshme logo tile (same picture as the app icon). */
   function logoTile() {
-    return svg('<rect width="64" height="64" rx="16" fill="#5B2A45"/>' +
-      '<text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="36" fill="#C9A45C">D</text>', 'adm-logo-tile');
+    return svg('<image href="/admin/assets/app/icon-192.png" width="64" height="64"/>', 'adm-logo-tile');
   }
 
   /** A friendly cartoon face for the logged-in person. Each name gets its own colour; it waves when pointed at. */
-  var FACES = [['#FF914A', '#FF7A2F'], ['#FFB27A', '#F26B1D'], ['#7CC6B4', '#3E9C86'], ['#F4A6B8', '#E07A93'], ['#9DB7F5', '#6C8EE6'], ['#C9A7F2', '#9B74DE']];
+  var FACES = [['#FF6B5E', '#FF3131'], ['#FF6B5E', '#FF3131'], ['#7CC6B4', '#3E9C86'], ['#F4A6B8', '#E07A93'], ['#9DB7F5', '#6C8EE6'], ['#C9A7F2', '#9B74DE']];
   function cartoon(name) {
     var h = 0; String(name || '?').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
     var c = FACES[h % FACES.length];
@@ -257,7 +256,7 @@
     burger.appendChild(el('span')); burger.appendChild(el('span')); burger.appendChild(el('span'));
     var logo = el('a', 'adm-logo'); logo.href = ROOT + landing(user.demo ? null : user); logo.setAttribute('aria-label', 'Deshme Admin home');
     logo.appendChild(logoTile());
-    var lt = el('span'); lt.appendChild(document.createTextNode('DESHME ')); lt.appendChild(el('b', null, 'ADMIN')); logo.appendChild(lt);
+    var lt = el('span'); lt.appendChild(document.createTextNode('d\'eshme ')); lt.appendChild(el('b', null, 'ADMIN')); logo.appendChild(lt);
     var sp = el('span', 'adm-sp');
     var view = el('a', 'adm-toplink adm-viewlink', 'View store'); view.href = '/'; view.target = '_blank'; view.rel = 'noopener';
     var who = el('span', 'adm-user');
@@ -443,7 +442,7 @@
     navigator.serviceWorker.addEventListener('message', function (e) {
       var m = e.data; if (!m || m.type !== 'tm-order') { return; }
       if (window.tmOrderSound) { window.tmOrderSound.fire(m); return; }
-      var sc = document.createElement('script'); sc.src = ROOT + 'assets/order-sound.js?v=20261222';
+      var sc = document.createElement('script'); sc.src = ROOT + 'assets/order-sound.js?v=20261304';
       sc.onload = function () { if (window.tmOrderSound) { window.tmOrderSound.fire(m); } };
       document.head.appendChild(sc);
     });

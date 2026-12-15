@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf6f0">
+<meta name="theme-color" content="#efeee9">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b2a45%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2234%22 fill=%22%23c9a45c%22%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=1">
-<title>Perfume | Deshme</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<title>Perfume | d'eshme</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main class="wrap" id="pdp"></main>
-<section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec__head"><div><span class="eyebrow">You may also like</span><h2>More from Deshme</h2></div></div><div class="grid" id="related"></div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec__head"><div><span class="eyebrow">You may also like</span><h2>More from d'eshme</h2></div></div><div class="grid" id="related"></div></div></section>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=1"></script>
-<script src="/deshme/js/app.js?v=1"></script>
+<script src="/deshme/js/products.js?v=2"></script>
+<script src="/deshme/js/app.js?v=2"></script>
 <script>
 (function () {
   var D = window.Deshme, P = D.P;
@@ -29,7 +29,7 @@
     document.getElementById('related').innerHTML = P.slice(0, 4).map(D.card).join('');
     return;
   }
-  document.title = p.name + ' | Deshme';
+  document.title = p.name + " | d'eshme";
   var ml = 50, qty = 1;
   box.innerHTML =
     '<div class="crumbs" style="padding-top:24px"><a href="/">Home</a> / <a href="/collections/' + p.cat + '">' + D.CATS[p.cat] + '</a> / ' + D.esc(p.name) + '</div>' +
@@ -50,7 +50,7 @@
         '<div class="perks"><div>🚚 Free shipping<br>above ₹999</div><div>💵 Cash on<br>delivery</div><div>↩️ 7-day<br>easy returns</div></div>' +
         '<div class="opt-label">Fragrance notes</div>' +
         '<div class="notes"><div class="note"><small>Top</small>' + D.esc(p.notes.top) + '</div><div class="note"><small>Heart</small>' + D.esc(p.notes.heart) + '</div><div class="note"><small>Base</small>' + D.esc(p.notes.base) + '</div></div>' +
-        '<details class="acc" open><summary>Description</summary><p>' + D.esc(p.name) + ' is a long-lasting eau de parfum by Deshme. ' + D.esc(p.short) + ' Spray on pulse points (wrists, neck, behind the ears) for 8 to 12 hours of fragrance.</p></details>' +
+        '<details class="acc" open><summary>Description</summary><p>' + D.esc(p.name) + ' is a long-lasting eau de parfum by d\'eshme. ' + D.esc(p.short) + ' Spray on pulse points (wrists, neck, behind the ears) for 8 to 12 hours of fragrance.</p></details>' +
         '<details class="acc"><summary>How to use</summary><p>Spray from 15 cm on clean, moisturised skin. Do not rub. Store away from sunlight.</p></details>' +
         '<details class="acc"><summary>Shipping & returns</summary><p>Ships in 24 hours. Delivery in 3 to 6 days across India. Unopened bottles can be returned within 7 days.</p></details>' +
       '</div>' +

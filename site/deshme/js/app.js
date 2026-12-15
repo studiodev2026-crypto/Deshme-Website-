@@ -21,9 +21,9 @@
       '<rect x="50" y="34" width="20" height="14" fill="' + p.cap + '" opacity=".75"/>' +
       '<rect x="14" y="46" width="92" height="136" rx="20" fill="url(#' + id + ')" stroke="rgba(255,255,255,.55)" stroke-width="2"/>' +
       '<rect x="22" y="54" width="12" height="112" rx="6" fill="#fff" opacity=".22"/>' +
-      '<rect x="30" y="98" width="60" height="44" rx="4" fill="#faf6f0" opacity=".94"/>' +
-      '<text x="60" y="117" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#5b2a45">DESHME</text>' +
-      '<text x="60" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#6f665e">' + esc(p.name) + '</text>' +
+      '<rect x="28" y="100" width="64" height="42" rx="6" fill="#ffffff" opacity=".96"/>' +
+      '<text x="60" y="119" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="-.3" fill="#ff3131">d\'eshme</text>' +
+      '<text x="60" y="133" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="7" letter-spacing=".6" fill="#141414">' + esc(p.name).toUpperCase() + '</text>' +
       '</svg>';
   }
 
@@ -108,7 +108,7 @@
     return '<div class="announce">Free shipping above ₹999 · Cash on delivery across India</div>' +
       '<header class="hdr"><div class="wrap hdr__in">' +
       '<button class="icon-btn menu-btn" type="button" data-menu aria-label="Menu">' + ICON.menu + '</button>' +
-      '<a class="logo" href="/" aria-label="Deshme home">DESHM<span>E</span></a>' +
+      '<a class="logo" href="/" aria-label="d\'eshme home"><img src="/deshme/img/logo.png" alt="d\'eshme" width="162" height="34"></a>' +
       '<nav class="nav"><a href="/"' + on('/') + '>Home</a><a href="/collections/all"' + on('/collections/all') + '>Shop all</a>' +
       '<a href="/collections/men"' + on('/collections/men') + '>For him</a><a href="/collections/women"' + on('/collections/women') + '>For her</a>' +
       '<a href="/collections/unisex"' + on('/collections/unisex') + '>Unisex</a></nav>' +
@@ -118,11 +118,11 @@
   }
   function footer() {
     return '<footer class="ftr"><div class="wrap"><div class="ftr__in">' +
-      '<div><a class="logo" href="/">DESHM<span>E</span></a><p>Long-lasting perfumes, made in India.<br>Crafted to be remembered.</p></div>' +
+      '<div><a class="logo" href="/"><img src="/deshme/img/logo-white.png" alt="d\'eshme" width="143" height="30"></a><p>Long-lasting perfumes, made in India.<br>Crafted to be remembered.</p></div>' +
       '<div><h4>Shop</h4><ul><li><a href="/collections/all">All perfumes</a></li><li><a href="/collections/men">For him</a></li><li><a href="/collections/women">For her</a></li><li><a href="/collections/unisex">Unisex</a></li></ul></div>' +
       '<div><h4>Help</h4><ul><li><a href="#">Track order</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact us</a></li></ul></div>' +
       '<div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>' +
-      '</div><div class="ftr__bottom"><span>© ' + new Date().getFullYear() + ' Deshme. All rights reserved.</span><span>Demo store</span></div></div></footer>';
+      '</div><div class="ftr__bottom"><span>© ' + new Date().getFullYear() + ' d\'eshme. All rights reserved.</span><span>First edition · Est. 2026</span></div></div></footer>';
   }
   function chrome() {
     var h = document.getElementById('site-header'), f = document.getElementById('site-footer');

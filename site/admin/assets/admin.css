@@ -1,14 +1,14 @@
 /* Deshme Admin - calm Shopify-style light theme.
    Colours and sizes live in the variables below: change them here, not on single pages. */
 :root{
-  /* Deshme Admin 2026: clean white + black, with the TM orange only as an accent */
-  --brand:#FF6B1A;--brand-2:#FF9A4A;--brand-soft:#FFF1E7;--cream:#F7F7F8;
+  /* Deshme Admin: clean white + black, with d'eshme red as the accent */
+  --brand:#FF3131;--brand-2:#FF6B5E;--brand-soft:#FFECEA;--cream:#F7F7F8;
   --brand-btn:#0E0E10;--brand-btn-hover:#2A2A30;       /* main buttons are black (white text) */
   --bg:#F7F7F8;--surface:#fff;--surface-2:#FAFAFB;--side:#FFFFFF;
   --text:#0E0E10;--text-2:#6E6E76;--text-3:#9C9CA6;
   --line:#EBEBEF;--line-2:#DCDCE2;
   --ink:#0E0E10;--ink-hover:#2A2A30;
-  --link:#E0560D;--focus:#FF6B1A;
+  --link:#E52121;--focus:#FF3131;
   --ok-bg:#E7F7EE;--ok:#0E7A3D;--warn-bg:#FFF4DB;--warn:#8A5A00;--bad-bg:#FDECEA;--bad:#B42318;--info-bg:#EEF3FF;--info:#1D4ED8;
   --nav-on:#F0F0F3;--hover:#F4F4F6;
   --r:12px;--r-lg:16px;
@@ -22,13 +22,13 @@
 }
 /* Dark mode (button in the top bar, remembered on this device) */
 html[data-theme="dark"]{
-  --brand-soft:#2A1A10;--cream:#0B0B0D;
-  --brand-btn:#FF6B1A;--brand-btn-hover:#FF8233;       /* main buttons turn orange at night (white text stays readable) */
+  --brand-soft:#2A1212;--cream:#0B0B0D;
+  --brand-btn:#FF3131;--brand-btn-hover:#FF5A4F;       /* main buttons turn red at night (white text stays readable) */
   --bg:#0B0B0D;--surface:#151518;--surface-2:#1A1A1F;--surface-3:#222228;--side:#0F0F12;
   --text:#F4F4F5;--text-2:#A1A1AA;--text-3:#71717A;
   --line:#25252B;--line-2:#33333A;
   --ink:#2A2A31;--ink-hover:#34343C;
-  --link:#FF9A5C;--focus:#FF8233;
+  --link:#FF9A5C;--focus:#FF5A4F;
   --ok-bg:#0F2A1B;--ok:#3DDC84;--warn-bg:#2B2210;--warn:#F5C451;--bad-bg:#3A1512;--bad:#FF8A80;--info-bg:#121F38;--info:#8AB4FF;
   --nav-on:#1F1F25;--hover:#1A1A1F;
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 0 0 1px rgba(255,255,255,.06);
@@ -139,7 +139,7 @@ a.adm-sub:hover{background:var(--hover);color:var(--text);text-decoration:none;p
 
 .adm-auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
 .adm-auth-brand{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800;letter-spacing:.6px;margin-bottom:18px;font-size:16px;color:var(--text)}
-.adm-auth-brand:before{content:"";width:64px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B2A45'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='36' fill='%23C9A45C'%3ED%3C/text%3E%3C/svg%3E") center/contain no-repeat;animation:adm-pop .5s var(--ease) both;filter:drop-shadow(0 8px 18px rgba(14,14,16,.25))}
+.adm-auth-brand:before{content:"";width:64px;height:64px;background:url("app/icon-192.png") center/contain no-repeat;animation:adm-pop .5s var(--ease) both;filter:drop-shadow(0 8px 18px rgba(14,14,16,.25))}
 .adm-auth{background:radial-gradient(ellipse at top,var(--cream),transparent 60%)}
 .adm-auth-card{width:100%;max-width:400px;background:var(--surface);border-radius:14px;padding:28px 24px;box-shadow:var(--shadow-pop)}
 .adm-auth-title{font-size:20px;margin-bottom:12px}
