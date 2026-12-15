@@ -1,0 +1,78 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  VPS_HOST: ${{ vars.VPS_HOST || 'deshme.com' }}
+  VPS_USER: deshme
+  SITE_DIR: /home/deshme/htdocs/deshme.com
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax check
+        run: |
+          php -v
+          find site -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Back up the code on the server
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" bash -s <<SCRIPT
+          set -e
+          mkdir -p ~/backups/deploy
+          if [ -d "$SITE_DIR" ]; then
+            tar -czf ~/backups/deploy/code-\$(date +%Y%m%d-%H%M%S).tgz -C "$SITE_DIR" \
+              --exclude=./uploads --exclude=./cdn --exclude=./backend/storage .
+          fi
+          ls -1t ~/backups/deploy/code-*.tgz 2>/dev/null | tail -n +11 | xargs -r rm -f
+          SCRIPT
+
+      - name: Copy the code to the server
+        run: |
+          tar -czf - -C site \
+            --exclude=backend/config/config.php \
+            --exclude=uploads --exclude=cdn --exclude=backend/storage \
+            . | ssh "$VPS_USER@$VPS_HOST" "mkdir -p '$SITE_DIR' && tar -xzf - -C '$SITE_DIR' --no-same-owner"
+
+      - name: Server folders and page cache
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" bash -s <<SCRIPT
+          set -e
+          cd "$SITE_DIR"
+          mkdir -p uploads backend/storage
+          rm -rf backend/storage/cache/pages 2>/dev/null || true
+          if [ ! -f backend/config/config.php ]; then
+            echo "::warning::backend/config/config.php is missing on the server: copy config.sample.php and fill it in."
+          fi
+          SCRIPT
+
+      - name: Check the site answers
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://$VPS_HOST/admin/login.html" || true)
+          echo "admin/login.html -> $code"
+          if [ "$code" != "200" ]; then echo "::warning::Admin login page answered $code (SSL or config may not be set up yet)."; fi
