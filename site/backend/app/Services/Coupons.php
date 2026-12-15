@@ -259,7 +259,7 @@ final class Coupons
         $code = strtoupper(trim((string) ($in['code'] ?? '')));
         if ($code === '' && !$old) {
             for ($i = 0; $i < 8; $i++) {
-                $code = 'TM' . strtoupper(substr(bin2hex(random_bytes(5)), 0, 6));
+                $code = 'DS' . strtoupper(substr(bin2hex(random_bytes(5)), 0, 6));
                 if (!self::taken($code, 0)) {
                     break;
                 }

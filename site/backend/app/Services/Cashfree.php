@@ -196,7 +196,7 @@ final class Cashfree implements PaymentGateway
         if ($amountPaise < 100) {
             throw new \RuntimeException('Cashfree needs at least Rs. 1.');
         }
-        $oid = 'TM' . (int) $attempt['id'] . 'C' . strtoupper(bin2hex(random_bytes(4)));     // our id for this payment (unique, max 45 chars)
+        $oid = 'DS' . (int) $attempt['id'] . 'C' . strtoupper(bin2hex(random_bytes(4)));     // our id for this payment (unique, max 45 chars)
         $token = (string) $attempt['token'];
         $r = self::create($oid, $amountPaise, $token, (string) ($attempt['phone'] ?? ''), (string) ($attempt['name'] ?? ''));
         Cache::put('cashfree.sess.' . $token, $r['session'], 1800);
@@ -235,7 +235,7 @@ final class Cashfree implements PaymentGateway
             return ['ok' => false, 'message' => 'Save the App ID and Secret key first.'];
         }
         try {
-            self::create('TMTEST' . strtoupper(bin2hex(random_bytes(5))), 100, str_repeat('0', 32), '9999999999', 'Connection test');
+            self::create('DSTEST' . strtoupper(bin2hex(random_bytes(5))), 100, str_repeat('0', 32), '9999999999', 'Connection test');
         } catch (\Throwable $e) {
             return ['ok' => false, 'message' => $e->getMessage()];
         }
@@ -362,7 +362,7 @@ final class Cashfree implements PaymentGateway
         }
         Checkout::ensure();
         $a = Database::one("SELECT * FROM checkout_attempts WHERE gateway = 'cashfree' AND gateway_ref = ?", [$oid]);
-        if (!$a && preg_match('/^TM(\d+)C[0-9A-F]+$/', $oid, $m)) {
+        if (!$a && preg_match('/^(?:TM|DS)(\d+)C[0-9A-F]+$/', $oid, $m)) {
             // an earlier payment of a checkout that was tried again: our id says which checkout it is (TM<checkout>C<random>)
             $a = Database::one("SELECT * FROM checkout_attempts WHERE gateway = 'cashfree' AND id = ?", [(int) $m[1]]);
         }

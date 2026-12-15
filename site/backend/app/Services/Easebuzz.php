@@ -182,7 +182,7 @@ final class Easebuzz implements PaymentGateway
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $email = 'noreply+' . $phone . '@deshme.com';      // Easebuzz needs an email; real receipts go by WhatsApp
         }
-        $txn = 'TM' . (int) $attempt['id'] . 'T' . strtoupper(bin2hex(random_bytes(3)));
+        $txn = 'DS' . (int) $attempt['id'] . 'T' . strtoupper(bin2hex(random_bytes(3)));
         $access = self::initiate($txn, number_format($amountPaise / 100, 2, '.', ''), $first, $email, substr($phone, -10), (string) $attempt['token'], 'Deshme order');
         return ['type' => 'redirect', 'url' => self::base() . '/pay/' . rawurlencode($access), 'ref' => $txn];
     }

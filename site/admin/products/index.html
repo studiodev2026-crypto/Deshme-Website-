@@ -110,7 +110,7 @@ document.addEventListener('tm:ready', function (ev) {
       var all = document.querySelector('[data-check-all]'); if (all) { all.checked = false; }
       var any = state.q || KEYS.some(function (k) { return F[k]; });
       $('rows').innerHTML = d.items.length ? d.items.map(row).join('') :
-        '<tr><td colspan="7" class="adm-muted" style="padding:28px;text-align:center">' + (d.counts.all === 0 ? 'No products yet. Run the Shopify import first.' : (any ? 'No products match these filters.' : 'No products here.')) + '</td></tr>';
+        '<tr><td colspan="7" class="adm-muted" style="padding:28px;text-align:center">' + (d.counts.all === 0 ? 'No products yet. Click Add product to create your first one.' : (any ? 'No products match these filters.' : 'No products here.')) + '</td></tr>';
       ['all', 'active', 'draft', 'archived'].forEach(function (k) { $('n-' + k).textContent = inr.format(d.counts[k]); });
       var from = d.total ? (d.page - 1) * d.per + 1 : 0, to = Math.min(d.total, d.page * d.per);
       $('pg-info').textContent = from + '-' + to + ' of ' + inr.format(d.total) + ' products';

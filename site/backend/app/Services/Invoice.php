@@ -49,7 +49,7 @@ final class Invoice
             'state'      => (string) ($j['state'] ?? 'Gujarat'),
             'phone'      => (string) ($j['phone'] ?? ''),
             'email'      => (string) ($j['email'] ?? ''),
-            'prefix'     => (string) ($j['prefix'] ?? 'TMPH'),
+            'prefix'     => (string) ($j['prefix'] ?? 'DS'),
             'terms'      => (string) ($j['terms'] ?? 'Goods once sold can be exchanged as per our return policy. Subject to Surat jurisdiction.'),
             'signatory'  => (string) ($j['signatory'] ?? 'Authorised Signatory'),
         ];
@@ -75,7 +75,7 @@ final class Invoice
         if ($gstin !== '' && substr($gstin, 0, 2) !== self::STATES[$state]) {
             throw new ApiException('The GSTIN starts with ' . substr($gstin, 0, 2) . ', but ' . $state . ' is ' . self::STATES[$state] . '. Check the state.', 422);
         }
-        $prefix = strtoupper(trim((string) ($in['prefix'] ?? 'TMPH')));
+        $prefix = strtoupper(trim((string) ($in['prefix'] ?? 'DS')));
         if (!preg_match('/^[A-Z0-9-]{1,6}$/', $prefix)) {
             throw new ApiException('Invoice prefix: 1 to 6 letters or numbers (for example TMPH).', 422);
         }

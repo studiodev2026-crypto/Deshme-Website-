@@ -841,7 +841,7 @@ final class OrdersApi
     public function settingsSave(array $in): array
     {
         Orders::ensure();
-        $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) ($in['prefix'] ?? 'TM')) ?? '');
+        $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) ($in['prefix'] ?? 'DS')) ?? '');
         if ($prefix === '' || strlen($prefix) > 6) {
             throw new ApiException('The order number prefix must be 1 to 6 letters, like TM.', 422);
         }

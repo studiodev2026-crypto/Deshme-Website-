@@ -15,7 +15,7 @@ final class Front
     /** ?v= of store/js/track.js (shop analytics), also used by the checkout page */
     /** ?v= of store/js/offers.js when it is added to theme pages (keep in step with the store pages) */
     public const OFFERS_V = '20261293';
-    public const TRACK_V ='20261284';
+    public const TRACK_V ='20261501';
 
     public static function run(): void
     {

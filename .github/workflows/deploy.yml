@@ -67,7 +67,7 @@ jobs:
           mkdir -p uploads backend/storage
           # old TM storefront files (replaced by /deshme); keep store/lib.php and the training game
           rm -rf store/*.html store/api.php store/css store/fa store/img
-          if [ -d store/js ]; then find store/js -type f ! -name memory-game.js -delete; fi
+          if [ -d store/js ]; then find store/js -type f ! -name memory-game.js ! -name track.js -delete; fi
           rm -rf backend/storage/cache/pages 2>/dev/null || true
           if [ ! -f backend/config/config.php ]; then
             echo "::warning::backend/config/config.php is missing on the server: copy config.sample.php and fill it in."

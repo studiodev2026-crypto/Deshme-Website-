@@ -18,13 +18,13 @@ final class StorePage
     public const SLOTS = 5;
 
     public const DEFAULTS = [
-        'title' => 'Visit our store in Surat',
-        'address' => 'Shop G8, Eco Commerz, Vesu, Surat, Gujarat',
-        'map' => 'Deshme Store G8 Eco Commerz Vesu Surat',
-        'hours_week' => '9 AM - 2 AM',
-        'hours_sun' => '9 AM - 7 PM',
-        'phone' => '1800 889 1071',
-        'whatsapp' => '919712359275',
+        'title' => 'Visit our store',
+        'address' => '',
+        'map' => '',
+        'hours_week' => '',
+        'hours_sun' => '',
+        'phone' => '',
+        'whatsapp' => '',
         'video' => '',
         'hero' => '',          // the top photo (right side of the page)
         'show' => 'photo',     // photo | video: what the top shows
