@@ -309,7 +309,7 @@ final class CustomerAuth
                 FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id IN ($in) ORDER BY i.id", $ids) as $i) {
                 $img = (string) ($i['featured_image'] ?? '');
                 $items[(int) $i['order_id']][] = [
-                    'title' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $i['title'])),
+                    'title' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $i['title'])),
                     'variant' => (string) $i['variant_title'], 'qty' => (int) $i['quantity'], 'price' => round((float) $i['price'], 2),
                     'url' => $i['handle'] ? '/products/' . $i['handle'] : '',
                     'img' => str_starts_with($img, '/uploads/') ? '/cdn/img/' . substr($img, 9) . '?width=160' : (preg_match('~^https://~', $img) ? $img : ''),

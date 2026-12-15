@@ -183,7 +183,7 @@ final class CheckoutLinks
         $name = trim((string) ($l['name'] ?? ''));
         $first = $name !== '' ? (string) strtok($name, ' ') : 'there';
         $url = self::url((string) $l['token']);
-        $text = 'Hello ' . $first . ", your order from TM Perfume House is ready 🛍️\n\n" . implode("\n", $rows) . "\n"
+        $text = 'Hello ' . $first . ", your order from Deshme is ready 🛍️\n\n" . implode("\n", $rows) . "\n"
             . ($w['discount'] > 0 ? 'Discount: -' . Orders::inr($w['discount'] / 100) . "\n" : '')
             . '*Total: ' . Orders::inr($w['total'] / 100) . "*\n\n"
             . "Tap to checkout (add your address, pay online or choose COD):\n" . $url
@@ -207,7 +207,7 @@ final class CheckoutLinks
             header('Content-Type: text/html; charset=utf-8');
             header('Cache-Control: private, no-store');
             header('X-Robots-Tag: noindex, nofollow');
-            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>' . htmlspecialchars($h) . ' - TM Perfume House</title>'
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>' . htmlspecialchars($h) . ' - Deshme</title>'
                 . '<style>body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FFF8F1;color:#2B2622;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}'
                 . '.c{background:#fff;border:1px solid #F0E4D8;border-radius:22px;padding:30px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 32px -18px rgba(150,70,10,.35)}.e{font-size:44px}h1{font-size:22px;margin:8px 0}p{color:#7A6E64;margin:6px 0}'
                 . 'a{display:inline-block;margin-top:14px;background:#1FB855;color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;text-decoration:none}a.s{background:#FF7A2F}</style></head><body><div class="c"><div class="e">' . $em . '</div><h1>' . htmlspecialchars($h) . '</h1><p>' . $p . '</p>'

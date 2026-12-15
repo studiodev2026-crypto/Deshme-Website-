@@ -19,7 +19,7 @@ use App\Core\Database;
 
 final class OfferLock
 {
-    public const CONSENT = 'By continuing you agree to get order updates and offers from TM Perfume House on WhatsApp, SMS and RCS. Reply STOP anytime to stop.';
+    public const CONSENT = 'By continuing you agree to get order updates and offers from Deshme on WhatsApp, SMS and RCS. Reply STOP anytime to stop.';
     private static bool $ready = false;
 
     public static function ensure(): void

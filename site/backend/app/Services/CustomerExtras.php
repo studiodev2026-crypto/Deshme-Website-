@@ -58,7 +58,7 @@ final class CustomerExtras
             $img = (string) ($r['featured_image'] ?? '');
             $out[] = [
                 'handle' => (string) $r['handle'],
-                'title' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $r['title'])),
+                'title' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $r['title'])),
                 'url' => '/products/' . $r['handle'],
                 'img' => str_starts_with($img, '/uploads/') ? '/cdn/img/' . substr($img, 9) . '?width=320' : (preg_match('~^https://~', $img) ? $img : ''),
                 'price' => round((float) ($r['price'] ?? 0), 2),

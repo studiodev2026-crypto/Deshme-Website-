@@ -36,7 +36,7 @@ final class AuthApi
     /** The public key the other brands use to check the note (not a secret). */
     public function ssoKey(array $in): array
     {
-        return ['alg' => 'ed25519', 'key' => \App\Services\BrandSso::publicKey(), 'issuer' => 'tmperfumehouse.com'];
+        return ['alg' => 'ed25519', 'key' => \App\Services\BrandSso::publicKey(), 'issuer' => 'deshme.com'];
     }
 
     public function login(array $in): array

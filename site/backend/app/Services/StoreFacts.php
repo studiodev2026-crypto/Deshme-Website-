@@ -59,7 +59,7 @@ final class StoreFacts
         ['return_pickup_fee',  'Return pickup fee',            'money',  '149',               null, 2],
         ['delivery_days',      'Delivery time (days)',         'text',   '7',                 null, 2],
         ['bottles_all_time',   'Bottles sold (all time)',      'text',   '15 lakh',          null, 2],
-        ['site_title',         'Homepage title (browser tab)', 'text',   'TM Perfume House | Long Lasting Recreated Perfumes', null, 2],
+        ['site_title',         'Homepage title (browser tab)', 'text',   'Deshme | Long Lasting Recreated Perfumes', null, 2],
         // ---- shower gel deals, shown on the shower gel collection pages (version 4)
         ['gel_deal_count',     'Shower gels in the gel deal',  'number', '3',                 null, 4],
         ['gel_deal_price',     'Shower gel deal price',        'money',  '999',               null, 4],

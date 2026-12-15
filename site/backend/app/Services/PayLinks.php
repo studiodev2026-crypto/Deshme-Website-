@@ -170,7 +170,7 @@ final class PayLinks
         $total = (int) $l['total'] / 100;
         $later = $total - $amount;
         $name = trim((string) ($o['ship_name'] ?? ''));
-        $text = 'Hello ' . ($name !== '' ? $name : 'there') . ", here is your order from TM Perfume House.\n\n"
+        $text = 'Hello ' . ($name !== '' ? $name : 'there') . ", here is your order from Deshme.\n\n"
             . 'Order *' . ($o['order_number'] ?? '') . "*\n" . implode("\n", $lines) . "\n\n"
             . ((float) ($o['discount_total'] ?? 0) > 0 ? 'Discount: -' . Orders::inr((float) $o['discount_total']) . "\n" : '')
             . ((float) ($o['shipping_total'] ?? 0) > 0 ? 'Shipping: ' . Orders::inr((float) $o['shipping_total']) . "\n" : '')

@@ -180,10 +180,10 @@ final class Easebuzz implements PaymentGateway
         $first = $first !== '' ? mb_substr($first, 0, 40) : 'Customer';
         $email = (string) ($snap['email'] ?? '');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $email = 'noreply+' . $phone . '@tmperfumehouse.com';      // Easebuzz needs an email; real receipts go by WhatsApp
+            $email = 'noreply+' . $phone . '@deshme.com';      // Easebuzz needs an email; real receipts go by WhatsApp
         }
         $txn = 'TM' . (int) $attempt['id'] . 'T' . strtoupper(bin2hex(random_bytes(3)));
-        $access = self::initiate($txn, number_format($amountPaise / 100, 2, '.', ''), $first, $email, substr($phone, -10), (string) $attempt['token'], 'TM Perfume House order');
+        $access = self::initiate($txn, number_format($amountPaise / 100, 2, '.', ''), $first, $email, substr($phone, -10), (string) $attempt['token'], 'Deshme order');
         return ['type' => 'redirect', 'url' => self::base() . '/pay/' . rawurlencode($access), 'ref' => $txn];
     }
 
@@ -194,7 +194,7 @@ final class Easebuzz implements PaymentGateway
             return ['ok' => false, 'message' => 'Save the merchant key and the salt first.'];
         }
         try {
-            self::initiate('TMTEST' . strtoupper(bin2hex(random_bytes(4))), '1.00', 'Test', 'test@tmperfumehouse.com', '9999999999', 'selftest', 'Connection test');
+            self::initiate('TMTEST' . strtoupper(bin2hex(random_bytes(4))), '1.00', 'Test', 'test@deshme.com', '9999999999', 'selftest', 'Connection test');
         } catch (\Throwable $e) {
             return ['ok' => false, 'message' => $e->getMessage()];
         }

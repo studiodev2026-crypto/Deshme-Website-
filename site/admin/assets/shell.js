@@ -1,4 +1,4 @@
-/* TM Admin - builds the top bar + side menu around each page and checks the login and the person's access.
+/* Deshme Admin - builds the top bar + side menu around each page and checks the login and the person's access.
  *
  * A page only needs:
  *   <body class="adm pending" data-nav="products.all">
@@ -172,11 +172,10 @@
     return n;
   }
 
-  /** The TM PH logo tile: white TM, orange PH on black. */
+  /** The Deshme logo tile: gold D on plum. */
   function logoTile() {
-    return svg('<rect width="64" height="64" rx="16" fill="#0E0E10"/>' +
-      '<text x="32" y="30" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">TM</text>' +
-      '<text x="32" y="51" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="21" fill="#FF7A2F">PH</text>', 'adm-logo-tile');
+    return svg('<rect width="64" height="64" rx="16" fill="#5B2A45"/>' +
+      '<text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="36" fill="#C9A45C">D</text>', 'adm-logo-tile');
   }
 
   /** A friendly cartoon face for the logged-in person. Each name gets its own colour; it waves when pointed at. */
@@ -256,7 +255,7 @@
     var top = el('header', 'adm-top');
     var burger = el('button', 'adm-burger'); burger.type = 'button'; burger.setAttribute('aria-label', 'Open menu'); burger.setAttribute('aria-expanded', 'false');
     burger.appendChild(el('span')); burger.appendChild(el('span')); burger.appendChild(el('span'));
-    var logo = el('a', 'adm-logo'); logo.href = ROOT + landing(user.demo ? null : user); logo.setAttribute('aria-label', 'TM Admin home');
+    var logo = el('a', 'adm-logo'); logo.href = ROOT + landing(user.demo ? null : user); logo.setAttribute('aria-label', 'Deshme Admin home');
     logo.appendChild(logoTile());
     var lt = el('span'); lt.appendChild(document.createTextNode('TM ')); lt.appendChild(el('b', null, 'ADMIN')); logo.appendChild(lt);
     var sp = el('span', 'adm-sp');
@@ -373,7 +372,7 @@
     document.body.classList.add('has-bnav');
   }
 
-  /** "Install TM Admin app" at the end of the menu: Android / Chrome ask the browser, iPhone shows the 3 taps. */
+  /** "Install Deshme Admin app" at the end of the menu: Android / Chrome ask the browser, iPhone shows the 3 taps. */
   /** The button(s) for the owner's other brands (see OTHER_BRANDS). Opens in a new tab, so this admin stays open. */
   function brandLinks(side) {
     if (!OTHER_BRANDS.length || location.protocol === 'file:') { return; }
@@ -408,14 +407,14 @@
     var chrome = /Chrome\/\d/.test(ua) && !/SamsungBrowser|OPR\/|EdgA|YaBrowser|MiuiBrowser|HeyTapBrowser|UCBrowser|Vivaldi|DuckDuckGo|; wv\)/.test(ua) && !navigator.brave;
     var otherAndroid = /Android/.test(ua) && !chrome;
     var b = el('button', 'adm-item adm-install'); b.type = 'button'; b.id = 'adm-install';
-    b.appendChild(icon('install')); b.appendChild(el('span', null, 'Install TM Admin app'));
+    b.appendChild(icon('install')); b.appendChild(el('span', null, 'Install Deshme Admin app'));
     b.hidden = !ios && !otherAndroid && !installEvt;
     b.onclick = function () {
       if (otherAndroid) {
         var o = el('div', 'adm-ios');
         var go = 'intent://' + location.host + new URL(ROOT + 'dashboard.html', location.href).pathname + '?app=1#Intent;scheme=https;package=com.android.chrome;end';
         o.innerHTML = '<div class="adm-ios-box" role="dialog" aria-label="Install from Chrome"><b>Install from Google Chrome</b>' +
-          '<p>This browser cannot install TM Admin safely (Google may block it). Open it in Chrome, log in, then tap <b>Install TM Admin app</b> again.</p>' +
+          '<p>This browser cannot install Deshme Admin safely (Google may block it). Open it in Chrome, log in, then tap <b>Install Deshme Admin app</b> again.</p>' +
           '<a class="adm-btn primary" href="' + go + '">Open in Chrome</a> <button type="button" class="adm-btn">Close</button></div>';
         o.onclick = function (e) { if (e.target === o || e.target.closest('button')) { o.remove(); } };
         document.body.appendChild(o);
@@ -427,7 +426,7 @@
         return;
       }
       var m = el('div', 'adm-ios');
-      m.innerHTML = '<div class="adm-ios-box" role="dialog" aria-label="Install on iPhone"><b>Add TM Admin to your iPhone</b>' +
+      m.innerHTML = '<div class="adm-ios-box" role="dialog" aria-label="Install on iPhone"><b>Add Deshme Admin to your iPhone</b>' +
         '<ol><li>Tap the <b>Share</b> button <span aria-hidden="true">⬆︎</span> at the bottom of Safari</li><li>Choose <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>' +
         '<button type="button" class="adm-btn primary">OK</button></div>';
       m.onclick = function (e) { if (e.target === m || e.target.closest('button')) { m.remove(); } };

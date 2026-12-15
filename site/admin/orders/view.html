@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#FF7A2F">
 <link rel="manifest" href="/admin/manifest.json">
 <link rel="apple-touch-icon" href="/admin/assets/app/apple-180.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="TM Admin">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Deshme Admin">
 <meta name="robots" content="noindex, nofollow">
-<title>Order - TM Admin</title>
-<link rel="stylesheet" href="../assets/admin.css?v=20261253">
+<title>Order - Deshme Admin</title>
+<link rel="stylesheet" href="../assets/admin.css?v=20261301">
 <link rel="stylesheet" href="../assets/orders.css?v=20261290">
 </head>
 <body class="adm pending" data-nav="orders.all">
@@ -57,7 +57,7 @@
   </div>
 </main>
 <script src="../assets/api.js?v=20261108"></script>
-<script src="../assets/shell.js?v=20261297"></script>
+<script src="../assets/shell.js?v=20261301"></script>
 <script src="../assets/shiprocket-order.js?v=20261116"></script>
 <script src="../assets/admin.js?v=20261108"></script>
 <script>
@@ -164,7 +164,7 @@ document.addEventListener('tm:ready', function (ev) {
   });
   function load() { return api.get('orders.get', { id: id }).then(function (g) {
     var o = g.order; WA = g.whatsapp; LINK = g.link; window.__o = o;
-    document.title = (o.display_number || o.number) + ' - TM Admin';
+    document.title = (o.display_number || o.number) + ' - Deshme Admin';
     var dn = o.display_number || o.number;
     $('title').textContent = dn;
     if (dn !== o.number) { var sm = document.createElement('small'); sm.style.cssText = 'font-size:13px;font-weight:600;color:#6f6358;margin-left:8px'; sm.textContent = 'system no. ' + o.number; $('title').appendChild(sm); }

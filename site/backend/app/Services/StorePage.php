@@ -20,7 +20,7 @@ final class StorePage
     public const DEFAULTS = [
         'title' => 'Visit our store in Surat',
         'address' => 'Shop G8, Eco Commerz, Vesu, Surat, Gujarat',
-        'map' => 'TMPerfumehouse Store G8 Eco Commerz Vesu Surat',
+        'map' => 'Deshme Store G8 Eco Commerz Vesu Surat',
         'hours_week' => '9 AM - 2 AM',
         'hours_sun' => '9 AM - 7 PM',
         'phone' => '1800 889 1071',

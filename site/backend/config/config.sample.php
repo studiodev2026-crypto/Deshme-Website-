@@ -5,7 +5,7 @@
  */
 return [
     'app' => [
-        'name'       => 'TM Perfume House',
+        'name'       => 'Deshme',
         'url'        => 'https://shopifyclone.fourpirates.space',
         'timezone'   => 'Asia/Kolkata',
         'debug'      => false,          // never true on the live site (shows error details to visitors)

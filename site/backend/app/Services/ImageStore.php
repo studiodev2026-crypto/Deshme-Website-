@@ -267,7 +267,7 @@ final class ImageStore
                 CURLOPT_CONNECTTIMEOUT => 10,
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_USERAGENT      => 'Mozilla/5.0 (TM Perfume House product import)',
+                CURLOPT_USERAGENT      => 'Mozilla/5.0 (Deshme product import)',
                 CURLOPT_HTTPHEADER     => ['Accept: image/*'],
                 CURLOPT_HEADER         => false,
                 CURLOPT_WRITEFUNCTION  => function ($c, string $chunk) use (&$buf): int {

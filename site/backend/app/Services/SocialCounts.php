@@ -23,7 +23,7 @@ final class SocialCounts
 {
     private const EVERY = 43200;          // 12 hours
     private const GRAPH = 'https://graph.facebook.com/v21.0/';
-    private const DEFAULTS = ['ig_id' => '17841474033166236', 'fb_page' => '107181225779485', 'yt_handle' => 'tmperfumehouse'];
+    private const DEFAULTS = ['ig_id' => '', 'fb_page' => '', 'yt_handle' => ''];
     private const FACTS = ['ig' => ['instagram_followers', 'Instagram followers'], 'fb' => ['facebook_followers', 'Facebook followers'], 'yt' => ['youtube_subscribers', 'YouTube subscribers']];
 
     private static function get(string $k): string

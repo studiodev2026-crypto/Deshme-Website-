@@ -113,7 +113,7 @@ final class ProductsApi
         $q = trim((string) ($in['q'] ?? ''));
         if ($q !== '') {
             // Word by word: every word typed must be somewhere in the title, handle, vendor or SKU. So double spaces in a title
-            // ("Yyls  Dark opium  – DG ..."), a dash typed as "-" instead of "–", or a pasted " | TMPerfumehouse" no longer hide the product.
+            // ("Yyls  Dark opium  – DG ..."), a dash typed as "-" instead of "–", or a pasted " | Deshme" no longer hide the product.
             $words = preg_split('/\s+/u', mb_substr($q, 0, 200), -1, PREG_SPLIT_NO_EMPTY) ?: [];
             $words = array_slice(array_values(array_filter($words, static fn(string $w): bool => preg_match('/[\p{L}\p{N}]/u', $w) === 1)), 0, 8);
             foreach ($words ?: [$q] as $w) {

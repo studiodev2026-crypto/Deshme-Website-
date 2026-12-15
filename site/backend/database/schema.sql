@@ -1,7 +1,7 @@
 -- =====================================================================
--- TM Perfume House - PHP store database schema (v1)
+-- Deshme - PHP store database schema (v1)
 -- Target: MySQL 5.7+ / MariaDB 10.3+ (Hostinger)
--- Mirrors the Shopify data model of tmperfumehouse.com:
+-- Mirrors the Shopify data model of deshme.com:
 --   products > options > variants, images, tags, metafields, metaobjects,
 --   collections (manual order), menus, pages, theme sections, customers,
 --   carts, orders, reviews, discounts, redirects.

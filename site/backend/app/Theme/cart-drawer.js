@@ -548,7 +548,7 @@
       // owner, 28 Nov 2026: the combo chain shows only "Combo item" (no FREE words): no -/+, no remove, it goes with the combo
       var cg = it.combo_gift && it.quantity <= it.combo_gift;
       if (cg) { q = ''; rm = ''; }
-      return '<div class="tmcw-line"><a class="tmcw-img"' + (it.quantity > 1 ? ' data-n="' + it.quantity + '"' : '') + ' href="' + esc(it.url || '#') + '" tabindex="-1">' + img + '</a><div class="tmcw-info"><div class="tmcw-top"><a class="tmcw-nm" href="' + esc(it.url || '#') + '">' + esc(String(it.product_title || it.title).replace(/\s*\|\s*TMPerfumehouse\s*$/i, '')) + '</a><span class="tmcw-pr">' + (it.final_line_price === 0 && it.line_price > 0 ? '' : money(it.final_line_price)) + (it.final_line_price < it.line_price ? '<s>' + money(it.line_price) + '</s>' : '') + '</span></div>' +
+      return '<div class="tmcw-line"><a class="tmcw-img"' + (it.quantity > 1 ? ' data-n="' + it.quantity + '"' : '') + ' href="' + esc(it.url || '#') + '" tabindex="-1">' + img + '</a><div class="tmcw-info"><div class="tmcw-top"><a class="tmcw-nm" href="' + esc(it.url || '#') + '">' + esc(String(it.product_title || it.title).replace(/\s*\|\s*Deshme\s*$/i, '')) + '</a><span class="tmcw-pr">' + (it.final_line_price === 0 && it.line_price > 0 ? '' : money(it.final_line_price)) + (it.final_line_price < it.line_price ? '<s>' + money(it.line_price) + '</s>' : '') + '</span></div>' +
         (cg || it.total_discount > 0 ? '<div class="tmcw-bt">' + ICONS.check + (cg || it.final_line_price === 0 ? ' Combo item' : ' Bundle price') + '</div>' : '') +
         (I.show_variant && it.variant_title ? '<div class="tmcw-var">' + esc(it.variant_title) + '</div>' : '') +
         (ps.length ? '<div class="tmcw-pp">' + ps.join(' · ') + '</div>' : '') + (q + rm ? '<div class="tmcw-act">' + q + rm + '</div>' : '') + '</div></div>';
@@ -561,7 +561,7 @@
       var href = '/products/' + esc(p.handle), quick = U.quick_add !== false;
       var btn = p.options && !quick ? '<a class="tmcw-ub" href="' + href + '">VIEW</a>' : '<button type="button" class="tmcw-ub" data-act="add" data-vid="' + p.variant_id + '">' + esc(btnText) + '</button>';
       var off = p.compare && p.compare > p.price ? Math.round((1 - p.price / p.compare) * 100) : 0;
-      return '<div class="tmcw-u"><a class="tmcw-ui" href="' + href + '" tabindex="-1">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '') + (off ? '<span class="tmcw-off">' + off + '% OFF</span>' : '') + '</a><a class="tmcw-un" href="' + href + '">' + esc(String(p.title).replace(/\s*\|\s*TMPerfumehouse\s*$/i, '')) + '</a>' + '<div class="tmcw-up">' + rupees(p.price) + (p.compare && p.compare > p.price ? '<s>' + money(p.compare) + '</s>' : '') + '</div>' + btn + '</div>';
+      return '<div class="tmcw-u"><a class="tmcw-ui" href="' + href + '" tabindex="-1">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '') + (off ? '<span class="tmcw-off">' + off + '% OFF</span>' : '') + '</a><a class="tmcw-un" href="' + href + '">' + esc(String(p.title).replace(/\s*\|\s*Deshme\s*$/i, '')) + '</a>' + '<div class="tmcw-up">' + rupees(p.price) + (p.compare && p.compare > p.price ? '<s>' + money(p.compare) + '</s>' : '') + '</div>' + btn + '</div>';
     }).join('');
   }
 

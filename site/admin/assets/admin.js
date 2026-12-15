@@ -1,4 +1,4 @@
-/* TM Admin - shared behaviour for the admin screens.
+/* Deshme Admin - shared behaviour for the admin screens.
    Plain JavaScript, no libraries. Works from a double-clicked .html file
    and later inside the PHP pages (same file, same classes). */
 (function () {
@@ -339,7 +339,7 @@
       var pt = $('#seo_pt'), pd = $('#seo_pd'), pu = $('#seo_pu');
       if (pt) { pt.textContent = t.value || ($('#title') ? $('#title').value : ''); }
       if (pd) { pd.textContent = d.value; }
-      if (pu) { pu.textContent = 'tmperfumehouse.com › products › ' + (h ? h.value : ''); }
+      if (pu) { pu.textContent = 'deshme.com › products › ' + (h ? h.value : ''); }
     }
     [t, d, h].forEach(function (el) { if (el) { el.addEventListener('input', up); } });
     up();

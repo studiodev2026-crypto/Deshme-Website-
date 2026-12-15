@@ -17,7 +17,7 @@ final class MenuCircles
     private const KEY = 'store.menu_circles';
     public const MAX = 40;
 
-    /** The circles as saved (or the starting list copied from tmperfumehouse.com). */
+    /** The circles as saved (or the starting list copied from deshme.com). */
     public static function all(): array
     {
         $v = Database::value('SELECT svalue FROM site_settings WHERE skey = ?', [self::KEY]);
@@ -74,7 +74,7 @@ final class MenuCircles
         }, self::all()));
     }
 
-    /** The circles of tmperfumehouse.com (November 2026), used until the list is saved in the admin. */
+    /** The circles of deshme.com (November 2026), used until the list is saved in the admin. */
     public static function defaults(): array
     {
         return [

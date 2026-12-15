@@ -378,7 +378,7 @@ final class DashboardApi
                     FROM products p WHERE ' . implode(' AND ', $w) . " ORDER BY (p.status = 'active') DESC, p.units_sold DESC, p.id DESC LIMIT 6", $args);
                 if ($rows) {
                     $groups[] = ['type' => 'products', 'label' => 'Products', 'items' => array_map(static fn($r) => [
-                        'title' => preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $r['title']),
+                        'title' => preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $r['title']),
                         'sub' => '₹' . number_format((float) $r['price_min'], 0) . ((float) $r['price_max'] > (float) $r['price_min'] ? ' – ₹' . number_format((float) $r['price_max'], 0) : '')
                             . ' · ' . $r['status'] . ($r['stock'] !== null ? ' · ' . (int) $r['stock'] . ' in stock' : ''),
                         'img' => self::thumb($r['featured_image']),

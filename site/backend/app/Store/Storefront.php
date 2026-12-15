@@ -99,7 +99,7 @@ final class Storefront
     {
         $vars = StoreData::globals();
         $template = 'index';
-        $title = (string) config('app.name', 'TM Perfume House');
+        $title = (string) config('app.name', 'Deshme');
         $desc = '';
         $status = 200;
 

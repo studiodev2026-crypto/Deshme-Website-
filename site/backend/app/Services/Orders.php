@@ -860,7 +860,7 @@ final class Orders
         } elseif (!empty($o['awb'])) {
             $text .= "\nTracking ID: " . $o['awb'] . "\n";
         }
-        $text .= "\nThank you for shopping with TM Perfume House.";
+        $text .= "\nThank you for shopping with Deshme.";
         $p = self::phone10((string) $o['phone']);
         return ['phone' => strlen($p) === 10 ? '91' . $p : '', 'text' => $text];
     }

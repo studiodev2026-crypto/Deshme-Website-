@@ -596,7 +596,7 @@ final class Front
             $html = preg_replace('#<body([^>]*)>#i', '<body$1><div style="background:#b42318;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">Preview: this offer page is switched off. Customers cannot see it.</div>', $html, 1) ?? $html;
         }
         $html = str_replace('<!--TM-OFFER-HERO-->', $offer['hero_html'], $html);
-        $html = preg_replace('#<title>[^<]*</title>#', '<title>' . htmlspecialchars($offer['title'], ENT_QUOTES) . ' | TMPerfumehouse</title>', $html, 1) ?? $html;
+        $html = preg_replace('#<title>[^<]*</title>#', '<title>' . htmlspecialchars($offer['title'], ENT_QUOTES) . ' | Deshme</title>', $html, 1) ?? $html;
         $pos = stripos($html, '<link rel="stylesheet"');
         return $pos === false ? $html : substr($html, 0, $pos) . $head . "\n" . substr($html, $pos);
     }

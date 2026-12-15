@@ -13,7 +13,7 @@ document.addEventListener('tm:ready', function (ev) {
     toast(msg || 'Copied');
   }
   var body = $('g-body'), RANGE = '28d', G = null, Q = '', SHOWQ = 25, loaded = false;
-  var SHOP = 'Shop: TM Perfume House (https://tmperfumehouse.com), India. Long-lasting recreated (inspired) perfumes and attars, cash on delivery, free shipping above Rs 999.\n' +
+  var SHOP = 'Shop: Deshme (https://deshme.com), India. Long-lasting recreated (inspired) perfumes and attars, cash on delivery, free shipping above Rs 999.\n' +
     'Rules: simple English; never write an original designer brand name in clear text (keep it the way our own text writes it); no fake claims.';
 
   // ------------------------------------------------------------------ not connected yet
@@ -78,8 +78,8 @@ document.addEventListener('tm:ready', function (ev) {
   }
   function prompt(kind, x) {
     var head = kind === 'almost'
-      ? 'Google shows my shop for the search "' + x.key + '" at place ' + x.position + ' (page 2), ' + x.impressions + ' times in the last ' + G.days + ' days, with ' + x.clicks + ' clicks.\nFind my page that should rank for this search on https://tmperfumehouse.com and tell me exactly what to change to reach page 1: SEO title (max 60 characters), SEO description (max 155), the words to add in the text, 2-3 questions and answers for the page, and which of my other pages should link to it.'
-      : 'Google shows my shop on page 1 (place ' + x.position + ') for the search "' + x.key + '", ' + x.impressions + ' times in the last ' + G.days + ' days, but only ' + x.clicks + ' people clicked (' + x.ctr + '%).\nFind my page that shows for this search on https://tmperfumehouse.com and write a better SEO title (max 60 characters) and SEO description (max 155) that make people click: the search words early, a clear benefit, price or offer if true.';
+      ? 'Google shows my shop for the search "' + x.key + '" at place ' + x.position + ' (page 2), ' + x.impressions + ' times in the last ' + G.days + ' days, with ' + x.clicks + ' clicks.\nFind my page that should rank for this search on https://deshme.com and tell me exactly what to change to reach page 1: SEO title (max 60 characters), SEO description (max 155), the words to add in the text, 2-3 questions and answers for the page, and which of my other pages should link to it.'
+      : 'Google shows my shop on page 1 (place ' + x.position + ') for the search "' + x.key + '", ' + x.impressions + ' times in the last ' + G.days + ' days, but only ' + x.clicks + ' people clicked (' + x.ctr + '%).\nFind my page that shows for this search on https://deshme.com and write a better SEO title (max 60 characters) and SEO description (max 155) that make people click: the search words early, a clear benefit, price or offer if true.';
     return head + '\n\n' + SHOP;
   }
   function report(d) {

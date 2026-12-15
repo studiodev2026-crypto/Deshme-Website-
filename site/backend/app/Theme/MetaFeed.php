@@ -1,11 +1,11 @@
 <?php
 /**
  * MetaFeed: the product list for the Facebook / Instagram catalog (Meta Commerce Manager > Data sources > Data feed,
- * scheduled every hour from https://tmperfumehouse.com/tm-feed/facebook.csv).
+ * scheduled every hour from https://deshme.com/tm-feed/facebook.csv).
  *
  * One row per variant (every size). The IDs are the SAME as the catalog made by the Shopify Facebook app:
  *   id = Shopify variant number, item_group_id = Shopify product number (own numbers for products made here later),
- * so the running ads and product sets keep their products; only the links (now tmperfumehouse.com), prices,
+ * so the running ads and product sets keep their products; only the links (now deshme.com), prices,
  * stock and photos come from this website. Active products with a price only. Cached 30 minutes.
  */
 
@@ -18,8 +18,8 @@ use App\Core\Database;
 
 final class MetaFeed
 {
-    private const SITE = 'https://tmperfumehouse.com';
-    private const BRAND = 'TM Perfume House';
+    private const SITE = 'https://deshme.com';
+    private const BRAND = 'Deshme';
     /** Google / Meta category "Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne" */
     private const PERFUME_CATEGORY = '479';
 

@@ -168,7 +168,7 @@ final class Returns
 
     private static function clean(string $t): string
     {
-        return trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', $t));
+        return trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', $t));
     }
 
     /** Can this order be returned now? [can, why, days_left] (why is for the customer; '' when the page should show nothing). */

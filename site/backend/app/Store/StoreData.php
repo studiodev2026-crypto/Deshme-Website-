@@ -132,7 +132,7 @@ final class StoreData
     public static function shop(): array
     {
         return [
-            'name'       => (string) config('app.name', 'TM Perfume House'),
+            'name'       => (string) config('app.name', 'Deshme'),
             'url'        => rtrim((string) config('app.url', ''), '/'),
             'currency'   => 'INR',
             'metafields' => new KeyedDrop(static fn(string $ns) => new KeyedDrop(static function (string $k) {

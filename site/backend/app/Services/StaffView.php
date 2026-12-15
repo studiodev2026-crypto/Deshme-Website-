@@ -54,7 +54,7 @@ final class StaffView
     /** @return array{on:string, off:string} the two links */
     public static function links(): array
     {
-        $base = rtrim((string) config('app.url', ''), '/') ?: 'https://tmperfumehouse.com';
+        $base = rtrim((string) config('app.url', ''), '/') ?: 'https://deshme.com';
         return ['on' => $base . '/tm-staff?k=' . self::code(), 'off' => $base . '/tm-staff?off=1'];
     }
 

@@ -8,8 +8,8 @@
 <link rel="manifest" href="/admin/manifest.json">
 <link rel="apple-touch-icon" href="/admin/assets/app/apple-180.png">
 <meta name="robots" content="noindex, nofollow">
-<title>WhatsApp order message - TM Admin</title>
-<link rel="stylesheet" href="../assets/admin.css?v=20261253">
+<title>WhatsApp order message - Deshme Admin</title>
+<link rel="stylesheet" href="../assets/admin.css?v=20261301">
 <style>
   .wa-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);margin-bottom:16px;padding:16px;max-width:820px}
   .wa-card h2{font-size:15px;margin-bottom:4px}
@@ -82,7 +82,7 @@
   </div>
 </main>
 <script src="../assets/api.js?v=20261108"></script>
-<script src="../assets/shell.js?v=20261297"></script>
+<script src="../assets/shell.js?v=20261301"></script>
 <script src="../assets/admin.js?v=20261108"></script>
 <script>
 document.addEventListener('tm:ready', function () {
@@ -92,7 +92,7 @@ document.addEventListener('tm:ready', function () {
   function msg(t, bad) { var m = $('msg'); m.textContent = t; m.className = 'adm-flash ' + (bad ? 'err' : 'ok'); m.style.display = t ? 'block' : 'none'; if (t) { window.scrollTo(0, 0); } }
   function preview() {
     var n = +$('vars').value;
-    $('prev').textContent = 'Hi {{1}}, thank you for shopping with TM Perfume House! 🎉\nYour order {{2}} has been placed successfully.' +
+    $('prev').textContent = 'Hi {{1}}, thank you for shopping with Deshme! 🎉\nYour order {{2}} has been placed successfully.' +
       (n >= 4 ? '\nItems: {{4}}' : '') + (n >= 3 ? '\nTotal: ₹{{3}}' : '') + '\nWe will send the tracking link as soon as it ships.';
     $('v3').style.display = n >= 3 ? '' : 'none';
     $('v4').style.display = n >= 4 ? '' : 'none';

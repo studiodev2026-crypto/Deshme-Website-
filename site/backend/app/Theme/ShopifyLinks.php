@@ -2,7 +2,7 @@
 /**
  * ShopifyLinks: old Shopify-only addresses keep working after the domain moved from Shopify to this website.
  *
- * Links that customers already have (WhatsApp, e-mails, SMS) point at tmperfumehouse.com but only Shopify can answer them:
+ * Links that customers already have (WhatsApp, e-mails, SMS) point at deshme.com but only Shopify can answer them:
  * Shopify checkouts, cart links made by staff, order-status pages, draft-order invoices. They are sent on to the Shopify
  * store's own address (config shopify.shop, else tmfragrance.myshopify.com), the same path and query, so the customer
  * still lands on the right Shopify page. Everything else is answered by this website as usual.
