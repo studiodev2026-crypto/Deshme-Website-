@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf6f0">
+<meta name="theme-color" content="#efeee9">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b2a45%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2234%22 fill=%22%23c9a45c%22%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=1">
-<title>Shop perfumes | Deshme</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<title>Shop perfumes | d'eshme</title>
 </head>
 <body>
 <div id="site-header"></div>
@@ -23,8 +23,8 @@
   <div class="grid" id="grid" style="margin-bottom:80px"></div>
 </main>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=1"></script>
-<script src="/deshme/js/app.js?v=1"></script>
+<script src="/deshme/js/products.js?v=2"></script>
+<script src="/deshme/js/app.js?v=2"></script>
 <script>
 (function () {
   var D = window.Deshme, P = D.P;
@@ -46,7 +46,7 @@
     document.getElementById('title').textContent = names[cat];
     document.getElementById('crumb').textContent = names[cat];
     document.getElementById('sub').textContent = subs[cat];
-    document.title = names[cat] + ' | Deshme';
+    document.title = names[cat] + " | d'eshme";
     document.getElementById('chips').innerHTML = Object.keys(names).map(function (k) {
       return '<a class="chip' + (k === cat ? ' on' : '') + '" href="/collections/' + k + '" data-cat="' + k + '" style="display:inline-flex;align-items:center">' + names[k] + '</a>';
     }).join('');

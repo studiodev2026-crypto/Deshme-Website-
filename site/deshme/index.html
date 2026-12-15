@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf6f0">
+<meta name="theme-color" content="#efeee9">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b2a45%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2234%22 fill=%22%23c9a45c%22%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=1">
-<title>Deshme | Long-lasting perfumes made in India</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<title>d'eshme | Long-lasting perfumes made in India</title>
 <meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex. Free shipping above ₹999 and cash on delivery.">
 </head>
 <body>
@@ -18,13 +18,13 @@
   <section class="hero">
     <div class="wrap hero__in">
       <div>
-        <span class="eyebrow">New collection · 2026</span>
-        <h1>Scents that feel like <em>home</em>.</h1>
-        <p>Deshme perfumes are blended in India with rich oils that last all day. Oud, mogra, saffron and rose, bottled for every mood.</p>
+        <span class="eyebrow">First edition · Est. 2026</span>
+        <h1>Scents that feel like <em>home.</em></h1>
+        <p>d'eshme perfumes are blended in India with rich oils that last all day. Oud, mogra, saffron and rose, bottled for every mood.</p>
         <div class="hero__cta"><a class="btn" href="/collections/all">Shop perfumes</a><a class="btn btn--ghost" href="#best">Bestsellers</a></div>
         <div class="hero__stats"><div><b>8–12h</b><span>Lasting</span></div><div><b>25%</b><span>Perfume oil</span></div><div><b>4.8★</b><span>1,300+ reviews</span></div></div>
       </div>
-      <div class="hero__art" id="heroArt"><div class="hero__ring"></div></div>
+      <div class="hero__art" id="heroArt"><div class="hero__ring"></div><img class="hero__edition" src="/deshme/img/edition.png" alt="First edition, est. 2026" width="120" height="54"></div>
     </div>
   </section>
 
@@ -56,7 +56,7 @@
       <div class="story">
         <div class="story__art" id="storyArt"></div>
         <div class="story__txt">
-          <span class="eyebrow">The Deshme story</span>
+          <span class="eyebrow">The d'eshme story</span>
           <h2>Indian roots, modern perfumery.</h2>
           <p>We take the scents we grew up with, mogra in the evening, sandalwood in the temple, rain on dry earth, and blend them with modern perfume oils. Every bottle is made in small batches and tested to last.</p>
           <a class="btn btn--gold" href="/collections/all" style="align-self:start">Explore the collection</a>
@@ -77,21 +77,21 @@
   </section>
 
   <section class="news">
-    <h2 class="h2">Get 10% off your first order</h2>
-    <p>Join the Deshme list for new launches and offers.</p>
+    <span class="eyebrow">Join the list</span><h2 class="h2">Get 10% off your first order</h2>
+    <p>Join the d'eshme list for new launches and offers.</p>
     <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="btn" type="submit">Subscribe</button></form>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=1"></script>
-<script src="/deshme/js/app.js?v=1"></script>
+<script src="/deshme/js/products.js?v=2"></script>
+<script src="/deshme/js/app.js?v=2"></script>
 <script>
 (function () {
   var D = window.Deshme, P = D.P;
   document.getElementById('bestGrid').innerHTML = P.slice().sort(function (a, b) { return b.reviews - a.reviews; }).slice(0, 4).map(D.card).join('');
   document.getElementById('heroArt').insertAdjacentHTML('beforeend', D.bottle(D.find('rose-attar'), 'b2') + D.bottle(D.find('saffron-noir'), 'b1') + D.bottle(D.find('citrus-bloom'), 'b3'));
   document.getElementById('storyArt').innerHTML = D.bottle(D.find('oud-royale'));
-  var cats = [['men', '#3d2b24', 'oud-royale'], ['women', '#a8546c', 'mogra-mist'], ['unisex', '#2b2230', 'citrus-bloom']];
+  var cats = [['men', '#141414', 'oud-royale'], ['women', '#ff3131', 'mogra-mist'], ['unisex', '#8a877f', 'citrus-bloom']];
   document.getElementById('cats').innerHTML = cats.map(function (c) {
     var n = P.filter(function (p) { return p.cat === c[0]; }).length;
     return '<a class="cat" href="/collections/' + c[0] + '" style="--c:' + c[1] + '">' + D.bottle(D.find(c[2])) + '<h3>' + D.CATS[c[0]] + '</h3><span>' + n + ' perfumes →</span></a>';
