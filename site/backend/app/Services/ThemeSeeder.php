@@ -12,7 +12,7 @@ use App\Core\Database;
 
 final class ThemeSeeder
 {
-    public const NAME = 'TM Perfume House (built-in)';
+    public const NAME = 'Deshme (built-in)';
 
     /** Your menus as they are on Shopify now. Added only when a menu does not exist yet. */
     private const MENUS = [

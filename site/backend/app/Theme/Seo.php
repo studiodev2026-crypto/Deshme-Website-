@@ -8,7 +8,7 @@
  *             the real <title> and description, the one main address (canonical), share preview (Open Graph), and
  *             structured data (JSON-LD): Product with price, stock and star rating; the shop itself on the home page.
  *
- * The main address is always https://tmperfumehouse.com (www and the old test address point there).
+ * The main address is always https://deshme.com (www and the old test address point there).
  */
 
 declare(strict_types=1);
@@ -20,8 +20,8 @@ use App\Core\Database;
 
 final class Seo
 {
-    public const SITE = 'https://tmperfumehouse.com';
-    private const BRAND = 'TM Perfume House';
+    public const SITE = 'https://deshme.com';
+    private const BRAND = 'Deshme';
     private const DEFAULT_DESC = '482+ long-lasting recreated perfumes with 22-25% oil concentration. 95% true to the original, 30-day returns, COD and free shipping above ₹999.';
 
     /** Google Search Console ownership files (keep them: Google checks again from time to time). */
@@ -42,7 +42,7 @@ final class Seo
             return false;
         }
         $host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')) ?? '');
-        $main = in_array($host, ['tmperfumehouse.com', 'www.tmperfumehouse.com'], true);
+        $main = in_array($host, ['deshme.com', 'deshme.com'], true);
         header('Cache-Control: public, max-age=3600');
         header('X-Cache-Tags: ' . \App\Services\Varnish::TAG);
         if ($path === '/robots.txt') {
@@ -71,9 +71,9 @@ final class Seo
     {
         $u = self::SITE;
         return <<<TXT
-# TM Perfume House (TMPerfumehouse)
+# Deshme (Deshme)
 
-> TM Perfume House is a perfume brand from Surat, Gujarat, India. It makes and sells long-lasting recreated perfumes: fragrances made to smell like popular designer perfumes, with 25% oil concentration, premium fixatives and pre-mixed alcohol. They are recreated (inspired) fragrances, not the original brands' own products. It also sells shower gels matched to 30+ of the same scents. The business is run by FOURPIRATES VENTURES LLP.
+> Deshme is a perfume brand from Surat, Gujarat, India. It makes and sells long-lasting recreated perfumes: fragrances made to smell like popular designer perfumes, with 25% oil concentration, premium fixatives and pre-mixed alcohol. They are recreated (inspired) fragrances, not the original brands' own products. It also sells shower gels matched to 30+ of the same scents. The business is run by FOURPIRATES VENTURES LLP.
 
 ## Key facts
 - Over 480 recreated fragrances; about 95% the same scent as the designer perfume they are made after.
@@ -238,7 +238,7 @@ TXT;
         return rtrim($sp !== false && $sp > $max * 0.6 ? mb_substr($cut, 0, $sp) : $cut, " ,.;:-") . '…';
     }
 
-    /** "Name | TM Perfume House", unless the name already has the shop's name in it. */
+    /** "Name | Deshme", unless the name already has the shop's name in it. */
     private static function title(string $name): string
     {
         $name = trim($name);

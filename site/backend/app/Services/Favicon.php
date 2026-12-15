@@ -5,7 +5,7 @@
  * (so a small logo still fills the tab), it is put in a square (white or see-through), and every size is made:
  * favicon-32 / -48 / -192 / -512 PNG, apple-touch-icon (always on white) and favicon.ico (16, 32, 48).
  * Files: uploads/brand/ (never touched by a deploy). Setting "brand.favicon" = {"v": time, "bg": "white|none", "fill": "big|border"}.
- * Without an upload the TM PH mark in store/img/ is used (Front::icons()).
+ * Without an upload the Deshme mark in store/img/ is used (Front::icons()).
  */
 
 declare(strict_types=1);
@@ -98,7 +98,7 @@ final class Favicon
         return self::current();
     }
 
-    /** Back to the TM PH mark of the logo. */
+    /** Back to the Deshme mark of the logo. */
     public static function reset(): array
     {
         Orders::set('brand.favicon', '');

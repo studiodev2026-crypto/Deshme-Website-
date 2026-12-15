@@ -172,7 +172,7 @@ final class Redirects
      */
     public static function suggest(string $path): array
     {
-        // the address pasted twice in an ad or post: "/collections/xhttps://tmperfumehouse.com/collections/x" -> the inner address
+        // the address pasted twice in an ad or post: "/collections/xhttps://deshme.com/collections/x" -> the inner address
         if (preg_match('#https?://[^/]+(/[^\s]*)$#i', substr($path, 1), $dbl)) {
             $inner = '/' . ltrim(parse_url($dbl[1], PHP_URL_PATH) ?: '/', '/');
             if (self::isLive($inner)) {

@@ -356,7 +356,7 @@ final class OfferPages
         if (!$r || $r['status'] !== 'active') {
             return null;
         }
-        return ['variantId' => (int) $r['id'], 'name' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $r['title'])), 'img' => self::img($r['img'], 200)];
+        return ['variantId' => (int) $r['id'], 'name' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $r['title'])), 'img' => self::img($r['img'], 200)];
     }
 
     /** The most common price of a bottle size (e.g. 20ml -> 499). */
@@ -471,7 +471,7 @@ final class OfferPages
             $name = trim((string) ($f['perfumename'] ?? ''));
             $out[] = [
                 'id' => $id,
-                'name' => $name !== '' ? $name : trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $r['title'])),
+                'name' => $name !== '' ? $name : trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $r['title'])),
                 'img' => self::img($r['img'], 200),
                 'ogImg' => isset($f['og_image']) ? ($fileUrl[$f['og_image']] ?? '') : '',
                 'originalImg' => isset($f['popup_original_image']) ? ($fileUrl[$f['popup_original_image']] ?? '') : '',

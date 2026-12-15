@@ -345,7 +345,7 @@
       if (left > 0) { r.textContent = 'Resend OTP in ' + left + 's'; } else { clearInterval(OS.timer); r.innerHTML = '<button type="button" class="ck-chg" data-otp="send">Resend OTP</button>'; }
     }, 1000);
   }
-  // Android Chrome reads the code from the SMS by itself (the SMS ends with "@tmperfumehouse.com #123456")
+  // Android Chrome reads the code from the SMS by itself (the SMS ends with "@deshme.com #123456")
   function webOtp() {
     if (!('OTPCredential' in window) || !window.AbortController) { return; }
     try { if (OS.ac) { OS.ac.abort(); } OS.ac = new AbortController(); } catch (e) { return; }
@@ -634,7 +634,7 @@
     s.innerHTML = h + '<div class="ck-err" id="err" role="alert" hidden></div><div class="ck-cta-d" style="margin-top:14px">' + btn + note + '</div>' +
       '<div class="ck-trust"><span><i>' + ico(I.shield, 19) + '</i>100% secure</span><span><i>' + ico(I.truck, 19) + '</i>' + (Q.shipping > 0 ? 'Free shipping ' + money(Q.ship.from) + '+' : 'Free shipping') + '</span><span><i>' + ico(I.swap, 19) + '</i>Easy exchange</span><span><i>' + ico(I.chat, 19) + '</i>WhatsApp help</span></div>' +
       // consent next to the order button (DLT / RCS approval: where the customer agrees to messages)
-      '<p class="ck-consent">By placing this order you agree to our <a href="/pages/help_desk#thc-policies" target="_blank" rel="noopener">Terms</a> and <a href="/pages/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and to get order updates and offers from TM Perfume House on WhatsApp, SMS and RCS. Reply STOP anytime to stop offers.</p>';
+      '<p class="ck-consent">By placing this order you agree to our <a href="/pages/help_desk#thc-policies" target="_blank" rel="noopener">Terms</a> and <a href="/pages/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and to get order updates and offers from Deshme on WhatsApp, SMS and RCS. Reply STOP anytime to stop offers.</p>';
     bar.innerHTML = btn + '<div class="ck-small">' + (M === 'cod' ? 'Pay ' + money(P.later) + ' on delivery' : (Q.shipping > 0 ? 'Includes ' + money(Q.shipping) + ' shipping' : 'Free shipping') + ' · Secure payment') + '</div>';
     if ($('#st-1')) { steps(); }
   }

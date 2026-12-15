@@ -1,4 +1,4 @@
-/* TM Admin - Orders screens (Create order, All orders, Drafts, Order, Settings) */
+/* Deshme Admin - Orders screens (Create order, All orders, Drafts, Order, Settings) */
 .od-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .od-head h1{margin:0}
 .od-pill{border-radius:8px;padding:2px 10px;font-size:12px;font-weight:650;background:color-mix(in srgb,#ffe7a8 var(--tint),var(--surface));color:color-mix(in srgb,#5e4200 var(--tx),#fff)}

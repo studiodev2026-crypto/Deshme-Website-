@@ -17,7 +17,7 @@ final class LocalLinks
 
     public static function apply(string $html): string
     {
-        if (stripos($html, 'tmperfumehouse.com') === false && stripos($html, 'myshopify.com') === false) {
+        if (stripos($html, 'deshme.com') === false && stripos($html, 'myshopify.com') === false) {
             return $html;
         }
         $keep = [];

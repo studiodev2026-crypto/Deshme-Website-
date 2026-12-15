@@ -1,6 +1,6 @@
 <?php
 /**
- * One login for the owner's brands (owner, 7 Dec 2026): logged in to TM Admin, the "Starz by Salony" button opens the Starz admin
+ * One login for the owner's brands (owner, 7 Dec 2026): logged in to Deshme Admin, the "Starz by Salony" button opens the Starz admin
  * already logged in. TM signs a short note ("this is <owner email>, valid 60 seconds") with a private key that never leaves this
  * server (Ed25519). The other brand checks the signature with the PUBLIC key (auth.sso_key, safe to show anyone) and starts
  * its own session. No password is sent and the note stops working after a minute.
@@ -60,7 +60,7 @@ final class BrandSso
         }
         $now = time();
         $payload = self::b64u(json_encode([
-            'iss' => 'tmperfumehouse.com', 'aud' => $aud, 'email' => strtolower((string) $user['email']),
+            'iss' => 'deshme.com', 'aud' => $aud, 'email' => strtolower((string) $user['email']),
             'name' => (string) ($user['name'] ?? ''), 'iat' => $now, 'exp' => $now + self::TTL, 'jti' => bin2hex(random_bytes(12)),
         ], JSON_UNESCAPED_SLASHES));
         $sig = self::b64u(sodium_crypto_sign_detached($payload, sodium_crypto_sign_secretkey(self::pair())));

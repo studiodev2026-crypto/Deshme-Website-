@@ -268,7 +268,7 @@ final class PhonePe implements PaymentGateway
             throw new \RuntimeException('PhonePe needs at least Rs. 1.');
         }
         $mo = 'TM' . (int) $attempt['id'] . 'T' . strtoupper(bin2hex(random_bytes(4)));      // our id for this payment (unique, max 63 chars)
-        $r = self::create($mo, $amountPaise, (string) $attempt['token'], 'TM Perfume House order');
+        $r = self::create($mo, $amountPaise, (string) $attempt['token'], 'Deshme order');
         return ['type' => 'redirect', 'url' => $r['url'], 'ref' => $mo];
     }
 

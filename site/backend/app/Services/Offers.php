@@ -24,9 +24,9 @@ final class Offers
     private const MSG_KEY = 'offers.wa_msg';
     private const MSGS_KEY = 'offers.wa_msgs';      // one message per bottle size: {"20": "...", "50": "...", "100": "..."} (empty = the message above)
     /** The WhatsApp message of every offer button; {offer} {count} {size} {price} {each} are filled in for each offer. */
-    public const DEFAULT_MSG = 'Hey TMPerfumehouse, I need the {offer}: {count} x {size}ml for ₹{price}';
+    public const DEFAULT_MSG = 'Hey Deshme, I need the {offer}: {count} x {size}ml for ₹{price}';
 
-    /** What the website showed before this page existed (same numbers as tmperfumehouse.com). */
+    /** What the website showed before this page existed (same numbers as deshme.com). */
     private const DEFAULT = [
         'title' => 'Diwali special offer',
         'featured' => 50,

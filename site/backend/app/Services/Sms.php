@@ -31,7 +31,7 @@ final class Sms
     /** SMS Alert: the sender ID registered on DLT for this shop. */
     public const SMSALERT_SENDER = 'FOPIVE';
 
-    /** DLT template ID of the older approved OTP text ("Thank you for choosing TM Perfume House! Your OTP for logging in is {#var#}."). */
+    /** DLT template ID of the older approved OTP text ("Thank you for choosing Deshme! Your OTP for logging in is {#var#}."). */
     public const TMOTP_TEMPLATE = '1007289951580723499';
 
     private const URLS = [
@@ -172,7 +172,7 @@ final class Sms
 
     /**
      * The OTP text for SMS Alert: must match the DLT-approved template character for character:
-     * "TM Perfume House: {#var#} is your OTP. Valid for 10 minutes. Do not share it with anyone.\n\n@tmperfumehouse.com #{#var#}"
+     * "Deshme: {#var#} is your OTP. Valid for 10 minutes. Do not share it with anyone.\n\n@deshme.com #{#var#}"
      * Fixed on purpose (not taken from the site address), so the test address cannot break it.
      */
     public static function dltText(string $code): string
@@ -180,15 +180,15 @@ final class Sms
         // The DLT template ID saved in Settings > Customer login picks the approved text. 1007289951580723499 = "TMOTP" (older template),
         // anything else = "TM OTP Login" (1077402850040485788). Change the ID in Settings to switch; no code change needed.
         if (trim(Orders::get('sms.template', '')) === self::TMOTP_TEMPLATE) {
-            return 'Thank you for choosing TM Perfume House! Your OTP for logging in is ' . $code . '.';
+            return 'Thank you for choosing Deshme! Your OTP for logging in is ' . $code . '.';
         }
-        return 'TM Perfume House: ' . $code . ' is your OTP. Valid for 10 minutes. Do not share it with anyone.' . "\n\n@tmperfumehouse.com #" . $code;
+        return 'Deshme: ' . $code . ' is your OTP. Valid for 10 minutes. Do not share it with anyone.' . "\n\n@deshme.com #" . $code;
     }
 
     /** The OTP text with the shop name (Fast2SMS with brand name). */
     public static function brandText(string $code): string
     {
-        $shop = trim((string) config('integrations.sms_brand', '')) ?: 'TM Perfume House';
+        $shop = trim((string) config('integrations.sms_brand', '')) ?: 'Deshme';
         // the last line lets Android Chrome fill the code in by itself (WebOTP): "@domain #code"
         $host = (string) parse_url((string) config('app.url', ''), PHP_URL_HOST);
         return $shop . ': ' . $code . ' is your OTP. Valid for 10 minutes. Do not share it with anyone.' . ($host !== '' ? "\n\n@" . $host . ' #' . $code : '');

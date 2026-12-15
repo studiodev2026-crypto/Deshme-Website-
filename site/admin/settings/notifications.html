@@ -8,8 +8,8 @@
 <link rel="manifest" href="/admin/manifest.json">
 <link rel="apple-touch-icon" href="/admin/assets/app/apple-180.png">
 <meta name="robots" content="noindex, nofollow">
-<title>Order notifications - TM Admin</title>
-<link rel="stylesheet" href="../assets/admin.css?v=20261253">
+<title>Order notifications - Deshme Admin</title>
+<link rel="stylesheet" href="../assets/admin.css?v=20261301">
 <style>
   .nt-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);margin-bottom:16px;padding:16px;max-width:720px}
   .nt-card h2{font-size:15px;margin:0 0 4px}
@@ -71,7 +71,7 @@
     <ol class="nt-help">
       <li>Press <b>Download</b> next to the cha-ching sound. It is saved in your phone's <b>Downloads</b>.</li>
       <li>Open the phone's <b>Settings → Apps → Chrome → Notifications</b>.</li>
-      <li>Under <b>Sites</b>, tap <b>tmperfumehouse.com</b> → <b>Sound</b> → choose the downloaded file (or any sound you like).</li>
+      <li>Under <b>Sites</b>, tap <b>deshme.com</b> → <b>Sound</b> → choose the downloaded file (or any sound you like).</li>
       <li>Done: only order notifications ring with this sound. Names of the menus differ a little between phone brands.</li>
     </ol>
     <p style="margin:8px 0 0;font-size:13px;color:var(--text-2)">iPhone: Apple does not allow a custom sound for web app notifications, so the normal sound plays. The sound and voice above still work while the admin is open.</p>
@@ -85,14 +85,14 @@
   <div class="nt-card">
     <h2>iPhone</h2>
     <ol class="nt-help">
-      <li>Open this admin in <b>Safari</b> and tap <b>Share → Add to Home Screen</b> (or use “Install TM Admin app” in the menu).</li>
-      <li>Open <b>TM Admin</b> from the home screen icon, come to this page and tap <b>Turn on for this phone</b>.</li>
+      <li>Open this admin in <b>Safari</b> and tap <b>Share → Add to Home Screen</b> (or use “Install Deshme Admin app” in the menu).</li>
+      <li>Open <b>Deshme Admin</b> from the home screen icon, come to this page and tap <b>Turn on for this phone</b>.</li>
       <li>Apple only allows notifications for apps on the home screen (iOS 16.4 or newer).</li>
     </ol>
   </div>
 </main>
 <script src="../assets/api.js?v=20261108"></script>
-<script src="../assets/shell.js?v=20261297"></script>
+<script src="../assets/shell.js?v=20261301"></script>
 <script src="../assets/order-sound.js?v=20261222"></script>
 <script>
 /* Order sound: choose, hear, download; voice on / off and language. Kept on this phone. */
@@ -177,10 +177,10 @@ document.addEventListener('tm:ready', function () {
     KEY = d.key; list(d);
     if (!can) {
       paint(false); $('on').disabled = true;
-      warn(/iPhone|iPad/.test(navigator.userAgent) ? 'On iPhone, add TM Admin to the home screen first and open it from there (see below).' : 'This browser cannot show notifications. Use Chrome, Edge, Firefox or Safari.');
+      warn(/iPhone|iPad/.test(navigator.userAgent) ? 'On iPhone, add Deshme Admin to the home screen first and open it from there (see below).' : 'This browser cannot show notifications. Use Chrome, Edge, Firefox or Safari.');
       return;
     }
-    if (Notification.permission === 'denied') { warn('Notifications are blocked for this site. Allow them in the browser / phone settings for tmperfumehouse.com, then come back.'); }
+    if (Notification.permission === 'denied') { warn('Notifications are blocked for this site. Allow them in the browser / phone settings for deshme.com, then come back.'); }
     reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { mine = s ? s.endpoint : ''; paint(!!s); list(d); }).catch(function () { paint(false); });
   }, function (e) { flash(e.message, true); });
 

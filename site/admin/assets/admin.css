@@ -1,7 +1,7 @@
-/* TM Admin - calm Shopify-style light theme.
+/* Deshme Admin - calm Shopify-style light theme.
    Colours and sizes live in the variables below: change them here, not on single pages. */
 :root{
-  /* TM Admin 2026: clean white + black, with the TM orange only as an accent */
+  /* Deshme Admin 2026: clean white + black, with the TM orange only as an accent */
   --brand:#FF6B1A;--brand-2:#FF9A4A;--brand-soft:#FFF1E7;--cream:#F7F7F8;
   --brand-btn:#0E0E10;--brand-btn-hover:#2A2A30;       /* main buttons are black (white text) */
   --bg:#F7F7F8;--surface:#fff;--surface-2:#FAFAFB;--side:#FFFFFF;
@@ -139,7 +139,7 @@ a.adm-sub:hover{background:var(--hover);color:var(--text);text-decoration:none;p
 
 .adm-auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
 .adm-auth-brand{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800;letter-spacing:.6px;margin-bottom:18px;font-size:16px;color:var(--text)}
-.adm-auth-brand:before{content:"";width:64px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0E10'/%3E%3Ctext x='32' y='30' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='21' fill='%23FFFFFF'%3ETM%3C/text%3E%3Ctext x='32' y='51' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='21' fill='%23FF7A2F'%3EPH%3C/text%3E%3C/svg%3E") center/contain no-repeat;animation:adm-pop .5s var(--ease) both;filter:drop-shadow(0 8px 18px rgba(14,14,16,.25))}
+.adm-auth-brand:before{content:"";width:64px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B2A45'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='36' fill='%23C9A45C'%3ED%3C/text%3E%3C/svg%3E") center/contain no-repeat;animation:adm-pop .5s var(--ease) both;filter:drop-shadow(0 8px 18px rgba(14,14,16,.25))}
 .adm-auth{background:radial-gradient(ellipse at top,var(--cream),transparent 60%)}
 .adm-auth-card{width:100%;max-width:400px;background:var(--surface);border-radius:14px;padding:28px 24px;box-shadow:var(--shadow-pop)}
 .adm-auth-title{font-size:20px;margin-bottom:12px}

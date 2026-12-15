@@ -414,7 +414,7 @@ final class Reviews
             $mine = Database::one('SELECT rating, title, body FROM reviews WHERE phone = ? AND product_id = ? ORDER BY id DESC LIMIT 1', [$phone, (int) $p['id']]);
             $img = (string) $p['featured_image'];
             $items[] = [
-                'id' => (int) $p['id'], 'title' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $p['title'])),
+                'id' => (int) $p['id'], 'title' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $p['title'])),
                 'url' => '/products/' . $p['handle'],
                 'img' => str_starts_with($img, '/uploads/') ? '/cdn/img/' . substr($img, 9) . '?width=160' : (str_starts_with($img, 'https://') ? $img : ''),
                 'mine' => $mine ? ['rating' => (int) $mine['rating'], 'title' => (string) $mine['title'], 'body' => (string) $mine['body']] : null,
@@ -528,7 +528,7 @@ final class Reviews
         return [
             'id' => (int) $r['id'], 'rating' => (int) $r['rating'], 'title' => (string) $r['title'], 'body' => (string) $r['body'],
             'photos' => self::photoUrls($r['photos_json'] ?? null, 400),
-            'product' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $r['product_title'])), 'handle' => (string) $r['handle'],
+            'product' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $r['product_title'])), 'handle' => (string) $r['handle'],
             'name' => (string) $r['author'], 'phone' => $phone, 'order' => (string) ($r['order_number'] ?? ''), 'order_id' => (int) ($r['order_id'] ?? 0),
             'verified' => (bool) $r['is_verified'], 'status' => (string) $r['status'],
             'source' => $phone === '' ? 'judgeme' : (string) ($r['source'] ?? 'website'),

@@ -276,7 +276,7 @@ final class OrderPush
             $k = self::keys();
             $origin = (string) parse_url($ep, PHP_URL_SCHEME) . '://' . (string) parse_url($ep, PHP_URL_HOST);
             $site = rtrim((string) config('app.url', ''), '/');
-            $jwt = self::jwt(['aud' => $origin, 'exp' => time() + 43200, 'sub' => $site !== '' && str_starts_with($site, 'https://') ? $site : 'https://tmperfumehouse.com'], $k['pem']);
+            $jwt = self::jwt(['aud' => $origin, 'exp' => time() + 43200, 'sub' => $site !== '' && str_starts_with($site, 'https://') ? $site : 'https://deshme.com'], $k['pem']);
             $headers = ['Content-Type: application/octet-stream', 'Content-Encoding: aes128gcm', 'TTL: 86400', 'Urgency: high',
                 'Topic: ' . substr(preg_replace('/[^A-Za-z0-9_-]/', '', (string) $msg['tag']) ?? 'tm', 0, 32),
                 'Authorization: vapid t=' . $jwt . ', k=' . $k['pub']];

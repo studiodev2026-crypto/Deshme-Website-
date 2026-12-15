@@ -240,10 +240,10 @@ final class Site
     private function shopInfo(): array
     {
         $s = [
-            'name' => 'TMPerfumehouse',
-            'email' => 'support@tmperfumehouse.com',
-            'domain' => 'tmperfumehouse.com',
-            'description' => 'TM Perfume House - premium perfumes, attars and body care',
+            'name' => 'Deshme',
+            'email' => 'support@deshme.com',
+            'domain' => 'deshme.com',
+            'description' => 'Deshme - premium perfumes, attars and body care',
             'currency' => 'INR',
         ];
         try {
@@ -389,7 +389,7 @@ final class Site
             'blogs' => new Keyed(fn(string $h) => null),
             'all_products' => new Keyed(fn(string $h) => Data::productByHandle($h)),
             'images' => new Keyed(fn(string $h) => Data::shopFile('shopify://shop_images/' . $h)),
-            'theme' => ['id' => 1, 'name' => 'TM Perfume House', 'role' => 'main'],
+            'theme' => ['id' => 1, 'name' => 'Deshme', 'role' => 'main'],
             'current_page' => max(1, (int) ($this->query['page'] ?? 1)),
             'current_tags' => null,
             'handle' => null,
@@ -413,7 +413,7 @@ final class Site
             'locale' => 'en',
             'currency' => ['active' => 'INR', 'rate' => '1.0'],
             'country' => 'IN',
-            'theme' => ['name' => 'TM Perfume House', 'id' => 1, 'schema_name' => 'Horizon', 'role' => 'main'],
+            'theme' => ['name' => 'Deshme', 'id' => 1, 'schema_name' => 'Horizon', 'role' => 'main'],
             'cdnHost' => parse_url($this->origin, PHP_URL_HOST) . '/cdn',
             'routes' => ['root' => '/'],
         ];

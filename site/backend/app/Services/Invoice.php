@@ -43,7 +43,7 @@ final class Invoice
         $j = json_decode(Orders::get(self::KEY, ''), true);
         $j = is_array($j) ? $j : [];
         return [
-            'legal_name' => (string) ($j['legal_name'] ?? 'TM Perfume House'),
+            'legal_name' => (string) ($j['legal_name'] ?? 'Deshme'),
             'gstin'      => (string) ($j['gstin'] ?? ''),
             'address'    => (string) ($j['address'] ?? ''),
             'state'      => (string) ($j['state'] ?? 'Gujarat'),
@@ -84,7 +84,7 @@ final class Invoice
             throw new ApiException('The email is not valid.', 422);
         }
         $cfg = [
-            'legal_name' => $t($in['legal_name'] ?? '', 120, 'The business name') ?: 'TM Perfume House',
+            'legal_name' => $t($in['legal_name'] ?? '', 120, 'The business name') ?: 'Deshme',
             'gstin' => $gstin, 'address' => $t($in['address'] ?? '', 400, 'The address'), 'state' => $state,
             'phone' => $t($in['phone'] ?? '', 40, 'The phone'), 'email' => $email, 'prefix' => $prefix,
             'terms' => $t($in['terms'] ?? '', 600, 'The terms'), 'signatory' => $t($in['signatory'] ?? '', 60, 'The signatory') ?: 'Authorised Signatory',
@@ -186,7 +186,7 @@ final class Invoice
             }
             $qty = max(1, (int) $i['quantity']);
             $rows[] = [
-                'title' => trim((string) preg_replace('/\s*\|\s*TMPerfumehouse\s*$/i', '', (string) $i['title'])) . ($i['variant_title'] ? ' (' . $i['variant_title'] . ')' : ''),
+                'title' => trim((string) preg_replace('/\s*\|\s*Deshme\s*$/i', '', (string) $i['title'])) . ($i['variant_title'] ? ' (' . $i['variant_title'] . ')' : ''),
                 'sku' => (string) $i['sku'], 'hsn' => $hsn, 'qty' => $qty,
                 'mrp' => (int) round((float) $i['price'] * 100), 'discount' => (int) round((float) $i['discount'] * 100) + $share,
                 'rate' => $rate, 'taxable' => $taxable, 'tax' => $tax, 'amount' => $taxable + $tax,

@@ -181,7 +181,7 @@ final class Cashfree implements PaymentGateway
                 'return_url' => self::origin() . '/tm-checkout/cashfree-return?t=' . rawurlencode($token),
                 'notify_url' => self::webhookUrl(),
             ],
-            'order_note' => 'TM Perfume House order',
+            'order_note' => 'Deshme order',
             'order_expiry_time' => gmdate('Y-m-d\TH:i:s\Z', time() + 1800),
         ]);
         $sid = (string) ($j['payment_session_id'] ?? '');

@@ -114,7 +114,7 @@ final class SearchConsole
     /** The shop's own property first: the domain one (all addresses), else the https one. */
     private static function bestSite(array $sites): string
     {
-        $host = 'tmperfumehouse.com';
+        $host = 'deshme.com';
         foreach (['sc-domain:' . $host, 'https://' . $host . '/', 'https://www.' . $host . '/'] as $want) {
             foreach ($sites as $s) {
                 if (strcasecmp($s['url'], $want) === 0) {

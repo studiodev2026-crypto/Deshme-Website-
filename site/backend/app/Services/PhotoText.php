@@ -2,7 +2,7 @@
 /**
  * PhotoText: fills the empty photo descriptions (alt text) of active products from the product name, so Google
  * Images and screen readers know what each photo shows. Photos that already have a text are never touched.
- *   1st photo: "Savage Edge inspired perfume by TM Perfume House", others: "Savage Edge inspired perfume, photo 2 - TM Perfume House"
+ *   1st photo: "Savage Edge inspired perfume by Deshme", others: "Savage Edge inspired perfume, photo 2 - Deshme"
  */
 
 declare(strict_types=1);
@@ -37,7 +37,7 @@ final class PhotoText
             };
         }
         $what = trim($name . ($kind !== '' && stripos($name, $kind) === false ? ' ' . $kind : ''));
-        return mb_substr($n <= 1 ? $what . ' by TM Perfume House' : $what . ', photo ' . $n . ' - TM Perfume House', 0, 250);
+        return mb_substr($n <= 1 ? $what . ' by Deshme' : $what . ', photo ' . $n . ' - Deshme', 0, 250);
     }
 
     /** @return array{count:int,sample:array,ids:int[]} the photos that get a text (saved when $apply) */
