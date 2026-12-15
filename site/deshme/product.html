@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<link rel="stylesheet" href="/deshme/css/app.css?v=4">
 <title>Perfume | d'eshme</title>
 </head>
 <body>
@@ -16,69 +16,85 @@
 <main class="wrap" id="pdp"></main>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec__head"><div><span class="eyebrow">You may also like</span><h2>More from d'eshme</h2></div></div><div class="grid" id="related"></div></div></section>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=2"></script>
-<script src="/deshme/js/app.js?v=2"></script>
+<script src="/deshme/js/products.js?v=4"></script>
+<script src="/deshme/js/app.js?v=4"></script>
 <script>
 (function () {
-  var D = window.Deshme, P = D.P;
-  var slug = (location.pathname.match(/^\/products\/([a-z0-9-]+)/) || [])[1];
-  var p = D.find(slug);
-  var box = document.getElementById('pdp');
-  if (!p) {
-    box.innerHTML = '<div class="page-head" style="padding:80px 0"><h1>Product not found</h1><p>It may have moved.</p><p style="margin-top:24px"><a class="btn" href="/collections/all">Shop all perfumes</a></p></div>';
-    document.getElementById('related').innerHTML = P.slice(0, 4).map(D.card).join('');
-    return;
+  var D = window.Deshme, box = document.getElementById('pdp');
+  var handle = (location.pathname.match(/^\/products\/([a-z0-9-]+)/) || [])[1] || '';
+  function notFound(data) {
+    box.innerHTML = '<div class="page-head" style="padding:80px 0"><h1>Product not found</h1><p>It may have moved or is not on sale right now.</p><p style="margin-top:24px"><a class="btn" href="/collections/all">Shop all perfumes</a></p></div>';
+    document.getElementById('related').innerHTML = data.products.slice(0, 4).map(D.card).join('');
   }
-  document.title = p.name + " | d'eshme";
-  var ml = 50, qty = 1;
-  box.innerHTML =
-    '<div class="crumbs" style="padding-top:24px"><a href="/">Home</a> / <a href="/collections/' + p.cat + '">' + D.CATS[p.cat] + '</a> / ' + D.esc(p.name) + '</div>' +
-    '<div class="pdp">' +
-      '<div class="pdp__gallery"><div class="pdp__main" id="main">' + D.bottle(p) + '</div>' +
-      '<div class="pdp__thumbs">' + [0, 1, 2, 3].map(function (i) { return '<button type="button" class="' + (i ? '' : 'on') + '" aria-label="View ' + (i + 1) + '" data-rot="' + [0, -8, 8, 0][i] + '">' + D.bottle(p).replace('<svg ', '<svg style="transform:rotate(' + [0, -8, 8, 0][i] + 'deg)" ') + '</button>'; }).join('') + '</div></div>' +
-      '<div>' +
-        '<span class="eyebrow">' + D.CATS[p.cat] + (p.tag ? ' · ' + D.esc(p.tag) : '') + '</span>' +
-        '<h1>' + D.esc(p.name) + '</h1>' +
-        '<span class="stars">' + D.stars(p.rating) + ' <small>' + p.rating + ' · ' + p.reviews + ' reviews</small></span>' +
-        '<p class="pdp__short">' + D.esc(p.short) + ' Eau de parfum, 25% perfume oil.</p>' +
-        '<div class="price" id="price"></div><div class="tax">Inclusive of all taxes</div>' +
-        '<div class="opt-label">Size</div>' +
-        '<div class="sizes" id="sizes">' + [20, 50, 100].map(function (s) { return '<button type="button" class="size' + (s === ml ? ' on' : '') + '" data-size="' + s + '"><b>' + s + ' ml</b><span>' + D.inr(p.prices[s]) + '</span></button>'; }).join('') + '</div>' +
-        '<div class="buy"><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><input id="qv" value="1" readonly aria-label="Quantity"><button type="button" id="qp" aria-label="More">+</button></div>' +
-        '<button class="btn" type="button" id="addBtn">Add to cart</button></div>' +
-        '<button class="btn btn--ghost btn--block" type="button" id="buyNow" style="margin-top:10px">Buy it now</button>' +
-        '<div class="perks"><div>🚚 Free shipping<br>above ₹999</div><div>💵 Cash on<br>delivery</div><div>↩️ 7-day<br>easy returns</div></div>' +
-        '<div class="opt-label">Fragrance notes</div>' +
-        '<div class="notes"><div class="note"><small>Top</small>' + D.esc(p.notes.top) + '</div><div class="note"><small>Heart</small>' + D.esc(p.notes.heart) + '</div><div class="note"><small>Base</small>' + D.esc(p.notes.base) + '</div></div>' +
-        '<details class="acc" open><summary>Description</summary><p>' + D.esc(p.name) + ' is a long-lasting eau de parfum by d\'eshme. ' + D.esc(p.short) + ' Spray on pulse points (wrists, neck, behind the ears) for 8 to 12 hours of fragrance.</p></details>' +
-        '<details class="acc"><summary>How to use</summary><p>Spray from 15 cm on clean, moisturised skin. Do not rub. Store away from sunlight.</p></details>' +
-        '<details class="acc"><summary>Shipping & returns</summary><p>Ships in 24 hours. Delivery in 3 to 6 days across India. Unopened bottles can be returned within 7 days.</p></details>' +
-      '</div>' +
-    '</div>';
-
-  function price() {
-    var save = p.was[ml] - p.prices[ml];
-    document.getElementById('price').innerHTML = '<b>' + D.inr(p.prices[ml] * qty) + '</b><s>' + D.inr(p.was[ml] * qty) + '</s><span class="save">Save ' + D.inr(save * qty) + ' (' + D.off(p, ml) + '%)</span>';
-  }
-  document.getElementById('sizes').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-size]'); if (!b) return;
-    ml = Number(b.getAttribute('data-size'));
-    this.querySelectorAll('.size').forEach(function (x) { x.classList.toggle('on', x === b); });
+  D.load().then(function (data) {
+    var base = D.find(handle);
+    if (!base) { notFound(data); return; }
+    var full = data.demo ? Promise.resolve(base) : fetch('/deshme/api.php?a=product&handle=' + encodeURIComponent(handle)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j ? j.product : base; }, function () { return base; });
+    full.then(function (p) { show(p, data); });
+  });
+  function show(p, data) {
+    document.title = (p.seoTitle || p.title) + " | d'eshme";
+    var v = D.mainVariant(p), qty = 1, many = p.variants.length > 1, demo = p.demo;
+    var col = p.collections[0] ? { h: p.collections[0], t: D.colTitle(p.collections[0]) } : null;
+    var pics = p.images && p.images.length ? p.images : null;
+    var desc = demo ? '<p>' + D.esc(p.title) + ' is a long-lasting eau de parfum by d\'eshme. ' + D.esc(p.short) + ' Spray on pulse points for 8 to 12 hours of fragrance.</p>' : (p.description || '<p>' + D.esc(p.short || '') + '</p>');
+    box.innerHTML =
+      '<div class="crumbs" style="padding-top:24px"><a href="/">Home</a> / ' + (col && col.t ? '<a href="/collections/' + D.esc(col.h) + '">' + D.esc(col.t) + '</a> / ' : '<a href="/collections/all">Shop</a> / ') + D.esc(p.title) + '</div>' +
+      '<div class="pdp">' +
+        '<div class="pdp__gallery"><div class="pdp__main' + (pics ? ' has-photo' : '') + '" id="main">' + (pics ? '<img class="pimg" src="' + D.esc(pics[0].src) + '" alt="' + D.esc(pics[0].alt || p.title) + '">' : D.bottle(p)) + '</div>' +
+        (pics && pics.length > 1 ? '<div class="pdp__thumbs">' + pics.slice(0, 8).map(function (im, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-src="' + D.esc(im.src) + '"><img src="' + D.esc(im.thumb) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
+        '<div>' +
+          '<span class="eyebrow">' + D.esc(col && col.t ? col.t : (p.type || "d'eshme")) + '</span>' +
+          '<h1>' + D.esc(p.title) + '</h1>' +
+          (p.reviews ? '<span class="stars">' + D.stars(p.rating) + ' <small>' + p.rating + ' · ' + p.reviews + ' reviews</small></span>' : '') +
+          (p.short ? '<p class="pdp__short">' + D.esc(p.short) + '</p>' : '') +
+          '<div class="price" id="price"></div><div class="tax">Inclusive of all taxes</div>' +
+          (many ? '<div class="opt-label">Size</div><div class="sizes" id="sizes">' + p.variants.map(function (x) {
+            return '<button type="button" class="size' + (x.id === v.id ? ' on' : '') + '" data-v="' + D.esc(x.id) + '"' + (x.available ? '' : ' disabled') + '><b>' + D.esc(x.title) + '</b><span>' + (x.available ? D.inr(x.price) : 'Sold out') + '</span></button>';
+          }).join('') + '</div>' : '') +
+          '<div class="buy"><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><input id="qv" value="1" readonly aria-label="Quantity"><button type="button" id="qp" aria-label="More">+</button></div>' +
+          '<button class="btn" type="button" id="addBtn">Add to cart</button></div>' +
+          '<button class="btn btn--ghost btn--block" type="button" id="buyNow" style="margin-top:10px">Buy it now</button>' +
+          '<div class="perks"><div>🚚 Free shipping<br>above ₹999</div><div>💵 Cash on<br>delivery</div><div>↩️ 7-day<br>easy returns</div></div>' +
+          (demo ? '<div class="opt-label">Fragrance notes</div><div class="notes"><div class="note"><small>Top</small>' + D.esc(demo.notes.top) + '</div><div class="note"><small>Heart</small>' + D.esc(demo.notes.heart) + '</div><div class="note"><small>Base</small>' + D.esc(demo.notes.base) + '</div></div>' : '') +
+          '<details class="acc" open><summary>Description</summary><div class="rte">' + desc + '</div></details>' +
+          '<details class="acc"><summary>How to use</summary><p>Spray from 15 cm on clean, moisturised skin. Do not rub. Store away from sunlight.</p></details>' +
+          '<details class="acc"><summary>Shipping & returns</summary><p>Ships in 24 hours. Delivery in 3 to 6 days across India. Unopened bottles can be returned within 7 days.</p></details>' +
+        '</div>' +
+      '</div>';
+    function price() {
+      var b = document.getElementById('addBtn');
+      document.getElementById('price').innerHTML = '<b>' + D.inr(v.price * qty) + '</b>' + (v.compare ? '<s>' + D.inr(v.compare * qty) + '</s><span class="save">Save ' + D.inr((v.compare - v.price) * qty) + ' (' + D.offPct(v) + '%)</span>' : '');
+      b.disabled = !v.available; b.textContent = v.available ? 'Add to cart' : 'Sold out';
+      document.getElementById('buyNow').disabled = !v.available;
+    }
+    var sz = document.getElementById('sizes');
+    if (sz) sz.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]'); if (!b || b.disabled) return;
+      v = p.variants.filter(function (x) { return String(x.id) === b.getAttribute('data-v'); })[0];
+      this.querySelectorAll('.size').forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (v.image) document.querySelector('#main img') && (document.querySelector('#main img').src = v.image);
+      price();
+    });
+    var th = document.querySelector('.pdp__thumbs');
+    if (th) th.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-src]'); if (!b) return;
+      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelector('#main img').src = b.getAttribute('data-src');
+    });
+    function setQ(n) { qty = Math.max(1, Math.min(20, n)); document.getElementById('qv').value = qty; price(); }
+    document.getElementById('qm').onclick = function () { setQ(qty - 1); };
+    document.getElementById('qp').onclick = function () { setQ(qty + 1); };
+    document.getElementById('addBtn').onclick = function () { D.add(v.id, qty); };
+    document.getElementById('buyNow').onclick = function () {
+      D.add(v.id, qty).then(function () { if (!D.data().demo) location.href = '/checkout'; });
+    };
     price();
-  });
-  function setQ(n) { qty = Math.max(1, Math.min(20, n)); document.getElementById('qv').value = qty; price(); }
-  document.getElementById('qm').onclick = function () { setQ(qty - 1); };
-  document.getElementById('qp').onclick = function () { setQ(qty + 1); };
-  document.getElementById('addBtn').onclick = function () { D.add(p.slug, ml, qty); D.toast('Added to cart'); };
-  document.getElementById('buyNow').onclick = function () { D.add(p.slug, ml, qty); };
-  document.querySelector('.pdp__thumbs').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-    document.querySelector('#main .bottle').style.transform = 'rotate(' + b.getAttribute('data-rot') + 'deg)';
-  });
-  price();
-  document.getElementById('related').innerHTML = P.filter(function (x) { return x.slug !== p.slug; }).sort(function (a, b) { return (b.cat === p.cat) - (a.cat === p.cat); }).slice(0, 4).map(D.card).join('');
+    document.getElementById('related').innerHTML = data.products.filter(function (x) { return x.handle !== p.handle; })
+      .sort(function (a, b) { return (b.collections[0] === p.collections[0]) - (a.collections[0] === p.collections[0]); }).slice(0, 4).map(D.card).join('');
+  }
 })();
 </script>
+<script src="/store/js/track.js?v=2" data-p="product" defer></script>
 </body>
 </html>

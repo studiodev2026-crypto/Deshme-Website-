@@ -28,12 +28,12 @@ final class Offers
 
     /** What the website showed before this page existed (same numbers as deshme.com). */
     private const DEFAULT = [
-        'title' => 'Diwali special offer',
+        'title' => 'Special offer',
         'featured' => 50,
         'items' => [
-            ['size' => 20, 'count' => 6, 'price' => 1799, 'normal' => 499, 'on' => true],
-            ['size' => 50, 'count' => 4, 'price' => 2350, 'normal' => 1199, 'on' => true],
-            ['size' => 100, 'count' => 3, 'price' => 3200, 'normal' => 1810, 'on' => true],
+            ['size' => 20, 'count' => 6, 'price' => 1799, 'normal' => 499, 'on' => false],
+            ['size' => 50, 'count' => 4, 'price' => 2350, 'normal' => 1199, 'on' => false],
+            ['size' => 100, 'count' => 3, 'price' => 3200, 'normal' => 1810, 'on' => false],
         ],
     ];
 

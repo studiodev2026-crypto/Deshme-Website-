@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<link rel="stylesheet" href="/deshme/css/app.css?v=4">
 <title>d'eshme | Long-lasting perfumes made in India</title>
 <meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex. Free shipping above ₹999 and cash on delivery.">
 </head>
@@ -44,7 +44,7 @@
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
+  <section class="sec" style="padding-top:0" id="catSec">
     <div class="wrap">
       <div class="sec__head"><div><span class="eyebrow">Find your scent</span><h2>Shop by category</h2></div></div>
       <div class="cats" id="cats"></div>
@@ -83,21 +83,32 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=2"></script>
-<script src="/deshme/js/app.js?v=2"></script>
+<script src="/deshme/js/products.js?v=4"></script>
+<script src="/deshme/js/app.js?v=4"></script>
 <script>
 (function () {
-  var D = window.Deshme, P = D.P;
-  document.getElementById('bestGrid').innerHTML = P.slice().sort(function (a, b) { return b.reviews - a.reviews; }).slice(0, 4).map(D.card).join('');
-  document.getElementById('heroArt').insertAdjacentHTML('beforeend', D.bottle(D.find('rose-attar'), 'b2') + D.bottle(D.find('saffron-noir'), 'b1') + D.bottle(D.find('citrus-bloom'), 'b3'));
-  document.getElementById('storyArt').innerHTML = D.bottle(D.find('oud-royale'));
-  var cats = [['men', '#141414', 'oud-royale'], ['women', '#ff3131', 'mogra-mist'], ['unisex', '#8a877f', 'citrus-bloom']];
-  document.getElementById('cats').innerHTML = cats.map(function (c) {
-    var n = P.filter(function (p) { return p.cat === c[0]; }).length;
-    return '<a class="cat" href="/collections/' + c[0] + '" style="--c:' + c[1] + '">' + D.bottle(D.find(c[2])) + '<h3>' + D.CATS[c[0]] + '</h3><span>' + n + ' perfumes →</span></a>';
-  }).join('');
+  var D = window.Deshme;
+  D.load().then(function (data) {
+    var P = data.products.slice();
+    var best = P.slice().sort(function (a, b) { return (b.sold || b.reviews || 0) - (a.sold || a.reviews || 0); }).slice(0, 8);
+    document.getElementById('bestGrid').innerHTML = best.slice(0, 4).map(D.card).join('');
+    var hero = best.slice(0, 3), art = document.getElementById('heroArt');
+    if (hero[1]) art.insertAdjacentHTML('beforeend', D.pic(hero[1], 'bottle b2'));
+    if (hero[0]) art.insertAdjacentHTML('beforeend', D.pic(hero[0], 'bottle b1'));
+    if (hero[2]) art.insertAdjacentHTML('beforeend', D.pic(hero[2], 'bottle b3'));
+    document.getElementById('storyArt').innerHTML = P[0] ? D.pic(P[0], 'bottle', true) : '';
+    var colors = ['#141414', '#ff3131', '#8a877f'];
+    var cols = data.collections.filter(function (c) { return c.count > 0; }).slice(0, 3);
+    var catSec = document.getElementById('catSec');
+    if (!cols.length) { catSec.hidden = true; return; }
+    document.getElementById('cats').innerHTML = cols.map(function (c, i) {
+      var p = P.filter(function (x) { return x.collections.indexOf(c.handle) >= 0; })[0];
+      return '<a class="cat" href="/collections/' + D.esc(c.handle) + '" style="--c:' + colors[i % 3] + '">' + (p ? D.pic(p, 'bottle') : '') + '<h3>' + D.esc(c.title) + '</h3><span>' + c.count + ' perfume' + (c.count === 1 ? '' : 's') + ' →</span></a>';
+    }).join('');
+  });
   document.getElementById('newsForm').addEventListener('submit', function (e) { e.preventDefault(); this.reset(); D.toast('Thank you! You are on the list.'); });
 })();
 </script>
+<script src="/store/js/track.js?v=2" data-p="home" defer></script>
 </body>
 </html>

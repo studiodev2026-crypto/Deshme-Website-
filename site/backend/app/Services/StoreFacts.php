@@ -25,47 +25,84 @@ final class StoreFacts
 
     private static bool $ready = false;
 
+    /** Starter values copied from the first shop (TM). Version 6 clears any that are still unchanged, so Deshme shows only its own numbers. */
+    private const OLD_STARTER = [
+        'oil_percent' => '30%',
+        'google_rating' => '4.6',
+        'google_reviews' => '7,400+',
+        'instagram_followers' => '197K',
+        'youtube_subscribers' => '15.2K',
+        'box_6x20' => '2170',
+        'box_4x50' => '2350',
+        'box_3x100' => '3200',
+        'starting_price' => '499',
+        'free_shipping_above' => '999',
+        'return_days' => '30',
+        'care_phone' => '1800 889 1071',
+        'care_hours' => '9 AM - 2 AM (Mon-Sat), 9 AM - 7 PM (Sun)',
+        'whatsapp_number' => '919316322236',
+        'single_20ml' => '499',
+        'single_50ml' => '1199',
+        'single_100ml' => '1810',
+        'box_20ml_count' => '6',
+        'box_50ml_count' => '4',
+        'box_100ml_count' => '3',
+        'box_free_gift' => 'extra 10ml free',
+        'price_100ml_start' => '799',
+        'brands_count' => '92+',
+        'perfumes_goal' => '700+',
+        'whatsapp_community' => '90K+',
+        'whatsapp_channel' => '14K+',
+        'return_pickup_fee' => '149',
+        'delivery_days' => '7',
+        'bottles_all_time' => '15 lakh',
+        'site_title' => 'Deshme | Long Lasting Recreated Perfumes',
+        'gel_deal_count' => '3',
+        'gel_deal_price' => '999',
+        'gel_combo_price' => '2099',
+    ];
+
     /** Values that a new store starts with (copied from your current website, please check them). Fourth column = version they were added in. */
     private const STARTER = [
-        ['oil_percent',        'Oil concentration',            'text',   '30%',               null],
+        ['oil_percent',        'Oil concentration',            'text',   null,               null],
         ['fragrance_count',    'Number of fragrances',         'number', null,                'products_active'],
         ['units_sold',         'Bottles sold (last 30 days)',  'number', null,                'units_sold_total'],
-        ['google_rating',      'Google rating',                'text',   '4.6',               null],
-        ['google_reviews',     'Google reviews',               'text',   '7,400+',            null],
-        ['instagram_followers', 'Instagram followers',         'text',   '197K',              null],
-        ['youtube_subscribers', 'YouTube subscribers',         'text',   '15.2K',             null],
-        ['box_6x20',           '6 x 20 ml box price',          'money',  '2170',              null],
-        ['box_4x50',           '4 x 50 ml box price',          'money',  '2350',              null],
-        ['box_3x100',          '3 x 100 ml box price',         'money',  '3200',              null],
-        ['starting_price',     'Starting price',               'money',  '499',               null],
-        ['free_shipping_above', 'Free shipping above',         'money',  '999',               null],
-        ['return_days',        'Return window (days)',         'number', '30',                null],
-        ['care_phone',         'Customer care phone',          'text',   '1800 889 1071',       null],
-        ['care_hours',         'Customer care hours',          'text',   '9 AM - 2 AM (Mon-Sat), 9 AM - 7 PM (Sun)', null],
+        ['google_rating',      'Google rating',                'text',   null,               null],
+        ['google_reviews',     'Google reviews',               'text',   null,            null],
+        ['instagram_followers', 'Instagram followers',         'text',   null,              null],
+        ['youtube_subscribers', 'YouTube subscribers',         'text',   null,             null],
+        ['box_6x20',           '6 x 20 ml box price',          'money',  null,              null],
+        ['box_4x50',           '4 x 50 ml box price',          'money',  null,              null],
+        ['box_3x100',          '3 x 100 ml box price',         'money',  null,              null],
+        ['starting_price',     'Starting price',               'money',  null,               null],
+        ['free_shipping_above', 'Free shipping above',         'money',  null,               null],
+        ['return_days',        'Return window (days)',         'number', null,                null],
+        ['care_phone',         'Customer care phone',          'text',   null,       null],
+        ['care_hours',         'Customer care hours',          'text',   null, null],
         // ---- added with the website pages (version 2)
-        ['whatsapp_number',    'WhatsApp number (with 91)',    'text',   '919316322236',      null, 2],
-        ['single_20ml',        '20 ml single bottle price',    'money',  '499',               null, 2],
-        ['single_50ml',        '50 ml single bottle price',    'money',  '1199',              null, 2],
-        ['single_100ml',       '100 ml single bottle price',   'money',  '1810',              null, 2],
-        ['box_20ml_count',     'Bottles in the 20 ml box',     'number', '6',                 null, 2],
-        ['box_50ml_count',     'Bottles in the 50 ml box',     'number', '4',                 null, 2],
-        ['box_100ml_count',    'Bottles in the 100 ml box',    'number', '3',                 null, 2],
-        ['box_free_gift',      'Free gift with every box',     'text',   'extra 10ml free',   null, 2],
-        ['price_100ml_start',  '100 ml starting price (3+)',   'money',  '799',               null, 2],
-        ['brands_count',       'Brands recreated',             'text',   '92+',               null, 2],
-        ['perfumes_goal',      'Fragrance goal for this year', 'text',   '700+',              null, 2],
-        ['whatsapp_community', 'WhatsApp community members',   'text',   '90K+',              null, 2],
-        ['whatsapp_channel',   'WhatsApp channel followers',   'text',   '14K+',              null, 2],
-        ['return_pickup_fee',  'Return pickup fee',            'money',  '149',               null, 2],
-        ['delivery_days',      'Delivery time (days)',         'text',   '7',                 null, 2],
-        ['bottles_all_time',   'Bottles sold (all time)',      'text',   '15 lakh',          null, 2],
-        ['site_title',         'Homepage title (browser tab)', 'text',   'Deshme | Long Lasting Recreated Perfumes', null, 2],
+        ['whatsapp_number',    'WhatsApp number (with 91)',    'text',   null,      null, 2],
+        ['single_20ml',        '20 ml single bottle price',    'money',  null,               null, 2],
+        ['single_50ml',        '50 ml single bottle price',    'money',  null,              null, 2],
+        ['single_100ml',       '100 ml single bottle price',   'money',  null,              null, 2],
+        ['box_20ml_count',     'Bottles in the 20 ml box',     'number', null,                 null, 2],
+        ['box_50ml_count',     'Bottles in the 50 ml box',     'number', null,                 null, 2],
+        ['box_100ml_count',    'Bottles in the 100 ml box',    'number', null,                 null, 2],
+        ['box_free_gift',      'Free gift with every box',     'text',   null,   null, 2],
+        ['price_100ml_start',  '100 ml starting price (3+)',   'money',  null,               null, 2],
+        ['brands_count',       'Brands recreated',             'text',   null,               null, 2],
+        ['perfumes_goal',      'Fragrance goal for this year', 'text',   null,              null, 2],
+        ['whatsapp_community', 'WhatsApp community members',   'text',   null,              null, 2],
+        ['whatsapp_channel',   'WhatsApp channel followers',   'text',   null,              null, 2],
+        ['return_pickup_fee',  'Return pickup fee',            'money',  null,               null, 2],
+        ['delivery_days',      'Delivery time (days)',         'text',   null,                 null, 2],
+        ['bottles_all_time',   'Bottles sold (all time)',      'text',   null,          null, 2],
+        ['site_title',         'Homepage title (browser tab)', 'text',   null, null, 2],
         // ---- shower gel deals, shown on the shower gel collection pages (version 4)
-        ['gel_deal_count',     'Shower gels in the gel deal',  'number', '3',                 null, 4],
-        ['gel_deal_price',     'Shower gel deal price',        'money',  '999',               null, 4],
-        ['gel_combo_price',    'Shower gel + perfume combo price', 'money', '2099',           null, 4],
+        ['gel_deal_count',     'Shower gels in the gel deal',  'number', null,                 null, 4],
+        ['gel_deal_price',     'Shower gel deal price',        'money',  null,               null, 4],
+        ['gel_combo_price',    'Shower gel + perfume combo price', 'money', null,           null, 4],
     ];
-    private const SEED_VERSION = 5;
+    private const SEED_VERSION = 6;
 
     public static function ensureTable(): void
     {
@@ -88,6 +125,11 @@ final class StoreFacts
                 Database::execute('INSERT IGNORE INTO store_facts (skey, label, kind, value, source, position) VALUES (?,?,?,?,?,?)', [$row[0], $row[1], $row[2], $row[3], $row[4], ++$i]);
             }
             Database::execute("UPDATE store_facts SET label = 'Bottles sold (last 30 days)' WHERE skey = 'units_sold' AND label = 'Bottles sold (all time)'");
+            if ($done < 6) {     // version 6: Deshme starts empty, not with the first shop's numbers
+                foreach (self::OLD_STARTER as $k => $v) {
+                    Database::execute('UPDATE store_facts SET value = NULL WHERE skey = ? AND value = ?', [$k, $v]);
+                }
+            }
             if ($done < 5) {     // version 5 (owner, 27 Nov 2026): the number of fragrances = the Bundle collection (470+)
                 Database::execute("UPDATE store_facts SET source = 'fragrances_bundle' WHERE skey = 'fragrance_count' AND source IN ('fragrances_full', 'products_active')");
             }
@@ -154,9 +196,9 @@ final class StoreFacts
     /** What was set on the Shopify site: minutes 1-30 -> 919712359275, 31-41 -> 919909301875, the other minutes -> 919909360671. */
     private const WA_DEFAULT = [
         'on' => false,
-        'replace' => ['919712359275', '918347768982'],
-        'slots' => [['from' => 1, 'to' => 30, 'number' => '919712359275'], ['from' => 31, 'to' => 41, 'number' => '919909301875']],
-        'other' => '919909360671',
+        'replace' => [],
+        'slots' => [],
+        'other' => '',
     ];
 
     public static function waRotation(): array

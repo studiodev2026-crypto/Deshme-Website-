@@ -2,7 +2,7 @@
 /**
  * Orders: the staff-made orders (Orders > Create order).
  *   - tables / columns create themselves the first time (no SQL to run)
- *   - order numbers TM10001, TM10002 ... (never repeats, even with two people saving at once)
+ *   - order numbers DS10001, DS10002 ... (never repeats, even with two people saving at once)
  *   - every rupee is worked out HERE, never trusted from the screen
  */
 
@@ -90,7 +90,7 @@ final class Orders
     public static function settings(): array
     {
         self::ensure();
-        $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', self::get('orders.prefix', 'TM')) ?? '') ?: 'TM';
+        $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', self::get('orders.prefix', 'DS')) ?? '') ?: 'DS';
         return [
             'prefix'      => $prefix,
             'start'       => max(1, (int) self::get('orders.start', '10001')),
@@ -101,7 +101,7 @@ final class Orders
             'staff_custom'   => self::get('orders.staff_custom', '1') === '1',
             // COD / Paid - UPI or Bank / Pay later in Create order (owner, 26 Nov: off for now, only Payment link and Checkout link;
             // switched on again in Settings > Payments & checkout). Applies to everyone, the owner too. HRMS (API) orders are not touched.
-            'direct_modes'   => self::get('orders.direct_modes', '0') === '1',
+            'direct_modes'   => self::get('orders.direct_modes', '1') === '1',
         ];
     }
 
@@ -557,7 +557,9 @@ final class Orders
             }
             $sp = (int) ($in['salesperson_id'] ?? 0);
             // a customer's own order from the shop app has no salesperson (API keys with "Customers: app login" only)
-            if (($sp > 0 || empty($in['salesperson_optional'])) && ($sp <= 0 || !Database::value('SELECT COUNT(*) FROM salespeople WHERE id = ? AND is_active = 1', [$sp]))) {
+            // a shop with no sales team yet (no active salespeople) creates orders without one
+            $noTeam = $sp <= 0 && !(int) Database::value('SELECT COUNT(*) FROM salespeople WHERE is_active = 1');
+            if (!$noTeam && ($sp > 0 || empty($in['salesperson_optional'])) && ($sp <= 0 || !Database::value('SELECT COUNT(*) FROM salespeople WHERE id = ? AND is_active = 1', [$sp]))) {
                 $errors[] = 'Choose the salesperson.';
             }
             if ($ownerNeeded) {

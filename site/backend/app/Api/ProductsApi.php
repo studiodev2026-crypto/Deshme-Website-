@@ -617,6 +617,7 @@ final class ProductsApi
         if ($title === '' || mb_strlen($title) > 500) {
             throw new ApiException('Type a name for the copy (up to 500 characters).', 422);
         }
+        \App\Services\SearchFilters::ensureTables();     // the copy also copies the filter values (table made on first use)
         $newId = Database::transaction(function () use ($id, $title): int {
             $p = Database::one('SELECT * FROM products WHERE id = ?', [$id]);
             if (!$p) {

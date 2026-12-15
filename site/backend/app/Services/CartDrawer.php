@@ -97,7 +97,7 @@ final class CartDrawer
     }
 
     /** All perfumes ("Full Fragrance Collection" in the footer). */
-    private const SHOP_LINK = '/collections/tmperfumehouse-full-collection';
+    private const SHOP_LINK = '/collections/all';
 
     /** The old grey/black colours (what every store started with). */
     private const OLD_LOOK = ['bg' => '#f3f4f8', 'card' => '#ffffff', 'text' => '#1a1a1a', 'muted' => '#6b7280', 'line' => '#e5e7eb',

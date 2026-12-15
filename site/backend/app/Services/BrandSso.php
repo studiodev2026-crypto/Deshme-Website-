@@ -17,7 +17,7 @@ final class BrandSso
     private const KEY = 'sso.ed25519';
     private const TTL = 60;
     /** Turn on only after the other brand has its sso.php (docs/STARZ_SSO_HANDOFF.md). Off = the button opens the normal admin address. */
-    public const LIVE = ['starz' => true];
+    public const LIVE = ['starz' => false];
     private const PLAIN = ['starz' => 'https://www.starzbysalony.com/admin/dashboard.html'];
     /** brand => [audience written in the note, page that receives it] */
     public const BRANDS = [

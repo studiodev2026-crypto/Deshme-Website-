@@ -25,7 +25,7 @@ use App\Core\Database;
 final class GoogleAnalytics
 {
     /** The shop's GA4 property (given by the owner, Nov 2026). Used until something else is saved in the admin. */
-    public const DEFAULT_ID = 'G-JDL89QGFN5';
+    public const DEFAULT_ID = '';
 
     private const KEY = 'ga.config';
 

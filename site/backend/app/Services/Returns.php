@@ -557,7 +557,7 @@ final class Returns
             $units += $q;
             $grams += Shiprocket::gramsFor($i, (float) $s['weight']) * $q;
             $sku = trim((string) $i['sku']);
-            $sku = $sku !== '' ? mb_substr($sku, 0, 90) : 'TM-' . ((int) $i['variant_id'] ?: (int) $i['product_id'] ?: (int) $i['id']);
+            $sku = $sku !== '' ? mb_substr($sku, 0, 90) : 'DS-' . ((int) $i['variant_id'] ?: (int) $i['product_id'] ?: (int) $i['id']);
             $lines[] = [
                 'name' => mb_substr(self::clean((string) $i['title']) . ($i['variant_title'] ? ' - ' . $i['variant_title'] : ''), 0, 250),
                 'sku' => $sku, 'units' => $q, 'selling_price' => $price, 'discount' => 0, 'hsn' => (string) ($i['hsn_code'] ?? ''),

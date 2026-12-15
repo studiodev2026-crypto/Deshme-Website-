@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=2">
+<link rel="stylesheet" href="/deshme/css/app.css?v=4">
 <title>Shop perfumes | d'eshme</title>
 </head>
 <body>
@@ -17,48 +17,91 @@
   <div class="page-head"><div class="crumbs"><a href="/">Home</a> / <span id="crumb">Shop all</span></div><h1 id="title">All perfumes</h1><p id="sub">Long-lasting perfumes for every mood.</p></div>
   <div class="toolbar">
     <div class="chips" id="chips"></div>
-    <div style="display:flex;gap:12px;align-items:center"><span class="count" id="count"></span>
-      <select class="select" id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option></select></div>
+    <div class="tools">
+      <input class="select search-in" id="q" type="search" placeholder="Search perfumes" aria-label="Search">
+      <button class="select filter-btn" type="button" id="fBtn" aria-expanded="false">Filters <span id="fCount"></span></button>
+      <select class="select" id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select>
+    </div>
   </div>
+  <div class="filters" id="filters" hidden>
+    <div class="fgroup"><b>Size</b><div class="chips" id="fSize"></div></div>
+    <div class="fgroup"><b>Price</b><div class="chips" id="fPrice"></div></div>
+    <div class="fgroup"><b>Availability</b><div class="chips"><label class="chip chk"><input type="checkbox" id="fStock"> In stock only</label></div></div>
+    <button class="link" type="button" id="fClear">Clear filters</button>
+  </div>
+  <p class="count" id="count"></p>
   <div class="grid" id="grid" style="margin-bottom:80px"></div>
 </main>
 <div id="site-footer"></div>
-<script src="/deshme/js/products.js?v=2"></script>
-<script src="/deshme/js/app.js?v=2"></script>
+<script src="/deshme/js/products.js?v=4"></script>
+<script src="/deshme/js/app.js?v=4"></script>
 <script>
 (function () {
-  var D = window.Deshme, P = D.P;
-  var m = location.pathname.match(/^\/collections\/([a-z-]+)/);
-  var cat = m && D.CATS[m[1]] ? m[1] : 'all';
-  var names = { all: 'All perfumes', men: 'For him', women: 'For her', unisex: 'Unisex' };
-  var subs = { all: 'Long-lasting perfumes for every mood.', men: 'Bold woods, oud and spice.', women: 'Florals, musks and warm ambers.', unisex: 'Fresh and easy, for everyone.' };
+  var D = window.Deshme, data, cat = 'all', sizes = {}, price = '', stock = false;
+  var PRICES = [['0-500', 'Under ₹500'], ['500-1000', '₹500 – ₹1,000'], ['1000-2000', '₹1,000 – ₹2,000'], ['2000-', 'Above ₹2,000']];
+  var qs = new URLSearchParams(location.search), qIn = document.getElementById('q');
+  qIn.value = qs.get('q') || '';
+  if (qs.get('focus') === 'search') setTimeout(function () { qIn.focus(); }, 50);
+  function fromPath() { var m = location.pathname.match(/^\/collections\/([a-z0-9-]+)/); cat = m && m[1] !== 'all' ? m[1] : 'all'; }
+  function title() { return cat === 'all' ? 'All perfumes' : (D.colTitle(cat) || 'Perfumes'); }
+  function match(p) {
+    if (cat !== 'all' && p.collections.indexOf(cat) < 0) return false;
+    var q = qIn.value.trim().toLowerCase();
+    if (q && (p.title + ' ' + p.short + ' ' + p.tags.join(' ') + ' ' + p.type).toLowerCase().indexOf(q) < 0) return false;
+    var sel = Object.keys(sizes).filter(function (k) { return sizes[k]; });
+    var vs = p.variants.filter(function (v) { return (!sel.length || sel.indexOf(v.title) >= 0) && (!stock || v.available); });
+    if (price) { var r = price.split('-'), lo = Number(r[0]), hi = r[1] ? Number(r[1]) : Infinity; vs = vs.filter(function (v) { return v.price >= lo && v.price < hi; }); }
+    return vs.length > 0;
+  }
   function render() {
-    var list = P.filter(function (p) { return cat === 'all' || p.cat === cat; });
-    var s = document.getElementById('sort').value;
+    var list = data.products.filter(match), s = document.getElementById('sort').value;
     list.sort(function (a, b) {
-      if (s === 'low') return a.prices[50] - b.prices[50];
-      if (s === 'high') return b.prices[50] - a.prices[50];
-      if (s === 'rate') return b.rating - a.rating;
-      return b.reviews - a.reviews;
+      if (s === 'low') return D.mainVariant(a).price - D.mainVariant(b).price;
+      if (s === 'high') return D.mainVariant(b).price - D.mainVariant(a).price;
+      if (s === 'new') return String(b.created).localeCompare(String(a.created));
+      if (s === 'az') return a.title.localeCompare(b.title);
+      return (b.sold || b.reviews || 0) - (a.sold || a.reviews || 0);
     });
-    document.getElementById('grid').innerHTML = list.map(D.card).join('');
-    document.getElementById('count').textContent = list.length + ' products';
-    document.getElementById('title').textContent = names[cat];
-    document.getElementById('crumb').textContent = names[cat];
-    document.getElementById('sub').textContent = subs[cat];
-    document.title = names[cat] + " | d'eshme";
-    document.getElementById('chips').innerHTML = Object.keys(names).map(function (k) {
-      return '<a class="chip' + (k === cat ? ' on' : '') + '" href="/collections/' + k + '" data-cat="' + k + '" style="display:inline-flex;align-items:center">' + names[k] + '</a>';
+    document.getElementById('grid').innerHTML = list.length ? list.map(D.card).join('') : '<div class="empty" style="grid-column:1/-1"><p>No perfumes match these filters.</p></div>';
+    document.getElementById('count').textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
+    document.getElementById('title').textContent = title();
+    document.getElementById('crumb').textContent = title();
+    document.getElementById('sub').textContent = cat === 'all' ? 'Long-lasting perfumes for every mood.' : data.products.filter(function (p) { return p.collections.indexOf(cat) >= 0; }).length + ' long-lasting perfumes';
+    document.title = title() + " | d'eshme";
+    var cols = [{ handle: 'all', title: 'All' }].concat(data.collections.filter(function (c) { return c.count > 0; }));
+    document.getElementById('chips').innerHTML = cols.map(function (c) {
+      return '<a class="chip' + (c.handle === cat ? ' on' : '') + '" href="/collections/' + D.esc(c.handle) + '" data-cat="' + D.esc(c.handle) + '">' + D.esc(c.title) + '</a>';
     }).join('');
+    var n = Object.keys(sizes).filter(function (k) { return sizes[k]; }).length + (price ? 1 : 0) + (stock ? 1 : 0);
+    document.getElementById('fCount').textContent = n ? '(' + n + ')' : '';
+  }
+  function drawFilters() {
+    var all = {};
+    data.products.forEach(function (p) { p.variants.forEach(function (v) { if (v.title) all[v.title] = 1; }); });
+    var list = Object.keys(all).sort(function (a, b) { return (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b); });
+    document.getElementById('fSize').innerHTML = list.length ? list.map(function (t) { return '<button type="button" class="chip' + (sizes[t] ? ' on' : '') + '" data-size="' + D.esc(t) + '">' + D.esc(t) + '</button>'; }).join('') : '<span class="count">One size</span>';
+    document.getElementById('fPrice').innerHTML = PRICES.map(function (r) { return '<button type="button" class="chip' + (price === r[0] ? ' on' : '') + '" data-price="' + r[0] + '">' + r[1] + '</button>'; }).join('');
   }
   document.getElementById('sort').addEventListener('change', render);
+  qIn.addEventListener('input', render);
+  document.getElementById('fBtn').addEventListener('click', function () { var f = document.getElementById('filters'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); });
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-size],[data-price]'); if (!b) return;
+    if (b.hasAttribute('data-size')) { var t = b.getAttribute('data-size'); sizes[t] = !sizes[t]; }
+    else { price = price === b.getAttribute('data-price') ? '' : b.getAttribute('data-price'); }
+    drawFilters(); render();
+  });
+  document.getElementById('fStock').addEventListener('change', function () { stock = this.checked; render(); });
+  document.getElementById('fClear').addEventListener('click', function () { sizes = {}; price = ''; stock = false; document.getElementById('fStock').checked = false; qIn.value = ''; drawFilters(); render(); });
   document.getElementById('chips').addEventListener('click', function (e) {
     var a = e.target.closest('[data-cat]'); if (!a) return;
     e.preventDefault(); cat = a.getAttribute('data-cat'); history.pushState(null, '', '/collections/' + cat); render();
   });
-  window.addEventListener('popstate', function () { var mm = location.pathname.match(/^\/collections\/([a-z-]+)/); cat = mm && D.CATS[mm[1]] ? mm[1] : 'all'; render(); });
-  render();
+  window.addEventListener('popstate', function () { fromPath(); render(); });
+  fromPath();
+  D.load().then(function (d) { data = d; drawFilters(); render(); });
 })();
 </script>
+<script src="/store/js/track.js?v=2" data-p="collection" defer></script>
 </body>
 </html>

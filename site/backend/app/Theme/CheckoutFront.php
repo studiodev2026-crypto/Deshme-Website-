@@ -36,9 +36,9 @@ use App\Services\Gateways;
 
 final class CheckoutFront
 {
-    private const BRAND = 'Deshme';
-    /** The same logo as the website header (black Deshme | TMPERFUME HOUSE). */
-    private const SITE_LOGO = '/cdn/shop/files/New_all_Logos_500_x_200_px_500_x_160_px_12ca5d4e-7018-400c-a889-e74b05c83ec7.png?width=400';
+    private const BRAND = "d'eshme";
+    /** The same logo as the website header (d'eshme, red). */
+    private const SITE_LOGO = '/deshme/img/logo.png';
 
     public static function handle(string $method, string $path): bool
     {

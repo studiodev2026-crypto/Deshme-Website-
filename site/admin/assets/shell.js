@@ -25,7 +25,6 @@
   /* Other brands of the same owner: one button at the bottom of the side menu opens that brand's own admin (own login, own data).
      Empty the list to hide the button. */
   var OTHER_BRANDS = [
-    { name: 'Starz by Salony', sso: 'starz', url: 'https://www.starzbysalony.com/admin/dashboard.html', logo: 'assets/brand-starz.png' }
   ];
 
   /* Light / dark mode: remembered on this device (the page head sets it before showing, so no white flash) */

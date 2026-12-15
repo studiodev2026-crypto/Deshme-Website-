@@ -177,9 +177,6 @@ final class Shiprocket
             return $j;
         }
         return [
-            ['match' => 'shower gel', 'g' => 370],
-            ['match' => 'dress to impress', 'g' => 250],
-            ['match' => 'chain', 'g' => 15],
             ['match' => '10 ml', 'g' => 15],
             ['match' => '20 ml', 'g' => 90],
             ['match' => '50 ml', 'g' => 200],
@@ -624,7 +621,7 @@ final class Shiprocket
             $units += $q;
             $grams += self::gramsFor($i, (float) $s['weight']) * $q;
             $sku = trim((string) $i['sku']);
-            $sku = $sku !== '' ? mb_substr($sku, 0, 90) : 'TM-' . ((int) $i['variant_id'] ?: (int) $i['product_id'] ?: (int) $i['id']);
+            $sku = $sku !== '' ? mb_substr($sku, 0, 90) : 'DS-' . ((int) $i['variant_id'] ?: (int) $i['product_id'] ?: (int) $i['id']);
             // Shiprocket refuses an order with the same SKU twice: same SKU at the same price = one line with more units,
             // same SKU at another price (e.g. a free gift) = SKU-2, SKU-3 ...
             $dup = null;

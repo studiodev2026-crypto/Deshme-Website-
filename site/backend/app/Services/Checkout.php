@@ -6,7 +6,7 @@
  *              the browser only shows it.
  *   place()    checks the form, saves a "checkout attempt" and starts the payment with the gateway.
  *   confirm()  called when the gateway says "paid": only now the real order is created (so unpaid tries never use up
- *              an order number like TM10005 and never appear in Orders).
+ *              an order number like DS10005 and never appear in Orders).
  *
  * Money in here is in PAISE (integers) until it is written into the orders table (rupees).
  * Tables create themselves the first time (no SQL to run).
@@ -85,7 +85,7 @@ final class Checkout
             'otp'         => self::otpMode(),
             'ship_fee'    => max(0, (int) round((float) Orders::get('checkout.ship_fee', '100'))),
             'ship_from'   => self::freeShippingFrom(),
-            'direct_modes' => Orders::get('orders.direct_modes', '0') === '1',      // Create order: COD / Paid / Pay later allowed
+            'direct_modes' => Orders::get('orders.direct_modes', '1') === '1',      // Create order: COD / Paid / Pay later allowed
         ];
     }
 

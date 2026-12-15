@@ -35,12 +35,7 @@ final class SearchFilters
 
     /** The filters the live shop has today; added once, when the first filter table is made. */
     private const STARTER = [
-        ['Gender',                   'metafield', 'custom.gender'],
-        ['BRAND',                    'option',    'Brand'],
-        ['Longevity',                'metafield', 'custom.longevity'],
-        ['Shop by Occasion',         'metafield', 'custom.shoy_by_category'],
-        ['Award Winning Fragrances', 'option',    'Award Winning Fragrances'],
-        ['Notes',                    'metafield', 'custom.notes'],
+        ['Size',                     'option',    'Size'],
     ];
 
     public static function ensureTables(): void
