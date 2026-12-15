@@ -1,0 +1,11 @@
+# Only on the server, never in GitHub
+site/backend/config/config.php
+.env
+*.pem
+*.key
+site/uploads/
+site/cdn/
+site/backend/storage/
+*.zip
+*.tgz
+.DS_Store

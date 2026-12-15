@@ -27,11 +27,9 @@ deploy/               server settings (nginx-protect.conf)
 1. Change the code on a branch and open a pull request. GitHub checks the PHP syntax of every file.
 2. Merge it into `main`. GitHub then (`.github/workflows/deploy.yml`):
    - makes a backup of the code on the server in `~/backups/deploy/` (last 10 kept),
-   - copies `site/admin`, `site/backend`, `site/public` and `site/index.php` to
-     `/home/fourpirates-shopifyclone/htdocs/shopifyclone.fourpirates.space/_shopifyclone/`,
+   - copies everything in `site/` to `/home/deshme/htdocs/deshme.com/` on the VPS (CloudPanel),
    - clears the saved shop pages and checks that the admin login page answers.
-3. Never touched on the server: `config.php`, `.env`, keys, `backend/storage/`, `uploads/`, `cdn/`, `config/`,
-   zip/tgz files, `.well-known/`, `admin_backup_*`.
+3. Never touched on the server: `backend/config/config.php`, `backend/storage/`, `uploads/`, `cdn/`.
 4. When CSS or JS in `site/admin/assets/` changes, change the `?v=` number in every admin page
    (search and replace), so browsers load the new files.
 
@@ -39,7 +37,8 @@ Undo a bad deploy: revert the merge in GitHub (it deploys again), or on the serv
 `tar -xzf ~/backups/deploy/code-<date>.tgz -C <site folder>`.
 
 Needs one GitHub secret, `VPS_SSH_KEY`: the private key whose public part is in the server's
-`~/.ssh/authorized_keys` for the user `fourpirates-shopifyclone`.
+`~/.ssh/authorized_keys` for the site user `deshme`. Optional repository variable `VPS_HOST`
+(server IP) if SSH to `deshme.com` does not work, e.g. behind Cloudflare.
 
 ## Server safety (nginx)
 
