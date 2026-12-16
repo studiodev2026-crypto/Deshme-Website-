@@ -3,30 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#efeee9">
+<meta name="theme-color" content="#3d0a0f">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/deshme/css/app.css?v=4">
+<link rel="stylesheet" href="/deshme/css/hero.css?v=2">
+<link rel="preload" as="image" href="/deshme/img/hero/b-red.webp">
 <title>d'eshme | Long-lasting perfumes made in India</title>
 <meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex. Free shipping above ₹999 and cash on delivery.">
 </head>
 <body>
-<div id="site-header"></div>
-<main>
-  <section class="hero">
-    <div class="wrap hero__in">
-      <div>
-        <span class="eyebrow">First edition · Est. 2026</span>
-        <h1>Scents that feel like <em>home.</em></h1>
-        <p>d'eshme perfumes are blended in India with rich oils that last all day. Oud, mogra, saffron and rose, bottled for every mood.</p>
-        <div class="hero__cta"><a class="btn" href="/collections/all">Shop perfumes</a><a class="btn btn--ghost" href="#best">Bestsellers</a></div>
-        <div class="hero__stats"><div><b>8–12h</b><span>Lasting</span></div><div><b>25%</b><span>Perfume oil</span></div><div><b>4.8★</b><span>1,300+ reviews</span></div></div>
-      </div>
-      <div class="hero__art" id="heroArt"><div class="hero__ring"></div><img class="hero__edition" src="/deshme/img/edition.png" alt="First edition, est. 2026" width="120" height="54"></div>
+<section class="hx is-dark" id="hx" aria-label="d'eshme perfumes">
+  <div class="hx__bg"></div><div class="hx__wipe"></div>
+  <div class="hx__grain"></div>
+  <header class="hx__hdr">
+    <button class="hx__menu" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="hx__logo" href="/" aria-label="d'eshme home"><img class="lg-d" src="/deshme/img/logo.png" alt="d'eshme" width="150" height="31"><img class="lg-l" src="/deshme/img/logo-white.png" alt="d'eshme" width="150" height="31"></a>
+    <nav class="hx__nav nav"><a href="/collections/all">Shop all</a></nav>
+    <div class="hx__ico">
+      <a href="/collections/all?focus=search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>
+      <button type="button" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" data-cart-count></span></button>
     </div>
-  </section>
+  </header>
+  <div class="hx__in">
+    <div class="hx__copy">
+      <div class="hx__meta hx__fx"><span class="hx__num"><b id="hxNum">01</b> / 05</span><i></i><span id="hxFam"></span></div>
+      <h1 class="hx__name" id="hxName"></h1>
+      <p class="hx__short hx__fx" id="hxShort"></p>
+      <div class="hx__pyr hx__fx" id="hxPyr"></div>
+      <div class="hx__buy hx__fx">
+        <a class="hx__cta" id="hxCta" href="/collections/all"><span>Discover the scent</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <div class="hx__price">From <b id="hxPrice"></b><span>20 ml · 50 ml · 100 ml</span></div>
+      </div>
+    </div>
+    <div class="hx__stage" id="hxStage">
+      <div class="hx__spot" aria-hidden="true"></div>
+      <div class="hx__stand" aria-hidden="true"><div class="hx__stand-top"></div><div class="hx__stand-front"></div></div>
+      <div class="hx__shelf" id="hxShelf" role="group" aria-label="Choose a perfume"></div>
+      <div class="hx__tags" id="hxTags"></div>
+      <button class="hx__ctl" id="hxCtl" type="button" aria-label="Pause the slideshow"><svg class="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.2" height="14" rx="1"/><rect x="13.8" y="5" width="3.2" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    </div>
+  </div>
+  <div class="hx__side" aria-hidden="true">First edition · Est. 2026</div>
+  <div class="hx__notes" id="hxNotes" aria-hidden="true"></div>
+  <div class="hx__curtain run closed" id="hxCurtain" aria-hidden="true">
+    <div class="cu cu--l"></div><div class="cu cu--r"></div><div class="cu-v"></div>
+    <img class="cu-logo" src="/deshme/img/logo-white.png" alt="" width="220" height="46">
+  </div>
+</section>
+<main>
 
   <section class="usp">
     <div class="wrap usp__in">
@@ -85,6 +112,7 @@
 <div id="site-footer"></div>
 <script src="/deshme/js/products.js?v=4"></script>
 <script src="/deshme/js/app.js?v=4"></script>
+<script src="/deshme/js/hero.js?v=2"></script>
 <script>
 (function () {
   var D = window.Deshme;
@@ -92,10 +120,6 @@
     var P = data.products.slice();
     var best = P.slice().sort(function (a, b) { return (b.sold || b.reviews || 0) - (a.sold || a.reviews || 0); }).slice(0, 8);
     document.getElementById('bestGrid').innerHTML = best.slice(0, 4).map(D.card).join('');
-    var hero = best.slice(0, 3), art = document.getElementById('heroArt');
-    if (hero[1]) art.insertAdjacentHTML('beforeend', D.pic(hero[1], 'bottle b2'));
-    if (hero[0]) art.insertAdjacentHTML('beforeend', D.pic(hero[0], 'bottle b1'));
-    if (hero[2]) art.insertAdjacentHTML('beforeend', D.pic(hero[2], 'bottle b3'));
     document.getElementById('storyArt').innerHTML = P[0] ? D.pic(P[0], 'bottle', true) : '';
     var colors = ['#141414', '#ff3131', '#8a877f'];
     var cols = data.collections.filter(function (c) { return c.count > 0; }).slice(0, 3);
