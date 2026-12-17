@@ -221,7 +221,7 @@
     return '<footer class="ftr"><div class="wrap"><div class="ftr__in">' +
       '<div><a class="logo" href="/"><img src="/deshme/img/logo-white.png" alt="d\'eshme" width="143" height="30"></a><p>Long-lasting perfumes, made in India.<br>Crafted to be remembered.</p></div>' +
       '<div><h4>Shop</h4><ul id="ftrShop"></ul></div>' +
-      '<div><h4>Help</h4><ul><li><a href="#">Track order</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact us</a></li></ul></div>' +
+      '<div><h4>Help</h4><ul><li><a href="/pages/contact">Contact us</a></li><li><a href="/pages/return-exchange">Return &amp; Exchange</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="https://wa.me/919712359275?text=Hi%20d\'eshme%2C%20where%20is%20my%20order%3F%20Order%20number%3A" target="_blank" rel="noopener">Track order</a></li></ul></div>' +
       '<div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>' +
       '</div><div class="ftr__bottom"><span>© ' + new Date().getFullYear() + ' d\'eshme. All rights reserved.</span><span>First edition · Est. 2026</span></div></div></footer>';
   }

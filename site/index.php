@@ -2,7 +2,8 @@
 /**
  * Website entry. Every address that is not a real file ends up here (nginx: try_files ... /index.php).
  *
- * The Deshme storefront (demo) lives in /deshme: home, shop/collections and product pages.
+ * The Deshme storefront (demo) lives in /deshme: home, shop/collections, product pages,
+ * and the contact, privacy policy and return & exchange pages.
  * Cart, checkout, payment and other server addresses still go to the backend (backend/store.php).
  */
 
@@ -39,6 +40,12 @@ if ($path === '/' || $path === '/index.html') {
     $page = 'shop.html';
 } elseif (preg_match('#^/products/[a-z0-9-]+$#', $path)) {
     $page = 'product.html';
+} elseif (in_array($path, ['/pages/contact', '/pages/contact-us', '/contact'], true)) {
+    $page = 'contact.html';
+} elseif (in_array($path, ['/pages/privacy-policy', '/policies/privacy-policy'], true)) {
+    $page = 'privacy-policy.html';
+} elseif (in_array($path, ['/pages/return-exchange', '/pages/return-and-exchange', '/pages/returns', '/policies/refund-policy'], true)) {
+    $page = 'return-exchange.html';
 }
 
 http_response_code($page === '404.html' ? 404 : 200);
