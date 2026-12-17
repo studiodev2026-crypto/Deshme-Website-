@@ -124,28 +124,37 @@
     var h = img.offsetHeight * 1.14;
     return { x: x, y: bottom - h + h * .1, h: h };
   }
+  var seed = 1;
+  function rng(n) { return function () { n |= 0; n = n + 0x6D2B79F5 | 0; var t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function slots() {
-    var s = box(stage), H = bh(), mob = innerWidth <= 900;
-    var standY = s.y + s.h - H * .46 + 12;
-    var top = standY - 14 - H;
+    // A fresh, evenly spread arrangement for every perfume; the same seed gives the same layout on resize.
+    var R = rng(seed), s = box(stage), H = bh(), mob = innerWidth <= 900;
+    var standY = s.y + s.h - H * .46 + 12, top = standY - 14 - H;
+    var flip = R() < .5;
+    var gx = [s.x + s.w * (mob ? .06 : -.03), s.x + s.w * (mob ? .94 : .99)];
+    if (flip) gx.reverse();
     var out = [
-      { x: s.x + s.w * (mob ? .06 : -.03), y: standY + (mob ? H * .2 : 6), g: 1, side: -1 },
-      { x: s.x + s.w * (mob ? .94 : .99), y: standY + (mob ? H * .2 : 6), g: 1, side: 1 }
+      { x: gx[0], y: standY + (mob ? H * .2 : 6), g: 1, side: flip ? 1 : -1 },
+      { x: gx[1], y: standY + (mob ? H * .2 : 6), g: 1, side: flip ? -1 : 1 }
     ];
-    var n = 7;
-    for (var t = 0; t < n; t++) {
-      var u = t / (n - 1), lift = Math.sin(Math.PI * u);
-      out.push({
-        x: s.x + s.w * (.06 + u * .88) + (t % 2 ? 8 : -8),
-        y: top - H * (mob ? .22 + .75 * lift : .2 + .55 * lift) + (t % 3 === 1 ? H * .14 : 0),
-        g: 0, d: [.6, 1.2, .8, 1.6, .7, 1.1, .9][t], blur: !mob && (t === 1 || t === 5)
-      });
+    var hdr = box(hx.querySelector('.hx__hdr')), buy = box(hx.querySelector('.hx__buy'));
+    var x0 = s.x + s.w * (mob ? .05 : .0), x1 = s.x + s.w * (mob ? .9 : .92);
+    var y0 = mob ? buy.y + buy.h + H * .25 : hdr.y + hdr.h + H * .42, y1 = top - H * .12;
+    if (y1 - y0 < H * .6) y0 = y1 - H * .6;
+    var pts = [], min = Math.min(H * (mob ? .5 : .46), Math.sqrt((x1 - x0) * (y1 - y0) / 7) * .95), tries = 0;
+    while (pts.length < 7 && tries < 3000) {
+      tries++; if (tries % 400 === 0) min *= .88;
+      var p = { x: x0 + R() * (x1 - x0), y: y0 + R() * (y1 - y0) };
+      if (pts.every(function (q) { return Math.hypot(q.x - p.x, (q.y - p.y) * 1.2) > min; })) pts.push(p);
     }
+    pts.sort(function (a, b) { return a.x - b.x; });
+    var ds = [.6, .75, .9, 1, 1.15, 1.35, 1.6].sort(function () { return R() - .5; });
+    pts.forEach(function (p, t) { out.push({ x: p.x, y: p.y, g: 0, d: ds[t], blur: !mob && ds[t] < .7 }); });
     return out;
   }
   function sizeOf(k, g, d) {
     var H = bh(), mob = innerWidth <= 900;
-    var base = g ? H * (mob ? .42 : .5) : H * (mob ? .3 : .34) * (d > 1.3 ? 1.1 : d < .75 ? .8 : 1);
+    var base = g ? H * (mob ? .42 : .5) : H * (mob ? .36 : .34) * (d > 1.3 ? 1.1 : d < .75 ? .8 : 1);
     return base * SCALE[k] / (g ? 1.4 : 1);
   }
   function place(n) {
@@ -202,7 +211,7 @@
   function noteEl(k, n) {
     var el = document.createElement('div');
     el.className = 'nt' + (n.s.g ? ' nt--g' : '') + (n.s.blur ? ' nt--blur' : '');
-    el.innerHTML = '<div class="nt__p" style="--d:' + (n.s.d || 0) + '"><div class="nt__f" style="--t:' + (5 + Math.random() * 4).toFixed(1) + 's;--dl:-' + (Math.random() * 4).toFixed(1) + 's">' +
+    el.innerHTML = '<div class="nt__p" style="--d:' + (n.s.d || 0) + '"><div class="nt__f" style="--t:' + (6 + Math.random() * 5).toFixed(1) + 's;--dl:-' + (Math.random() * 6).toFixed(1) + 's;--ax:' + Math.round((Math.random() - .5) * 44) + 'px;--ay:' + Math.round(12 + Math.random() * 18) + 'px;--ar:' + Math.round((Math.random() - .5) * 22) + 'deg">' +
       '<img src="' + IMG + PIECE[k] + '.webp" alt="" draggable="false" style="width:' + Math.round(n.w) + 'px"></div></div>';
     return el;
   }
@@ -218,7 +227,7 @@
     });
   }
   function flyNew(i, o) {
-    var p = P[i], S = slots();
+    var p = P[i]; seed = (Math.random() * 1e9) | 0; var S = slots();
     p.fly.forEach(function (k, j) {
       var s = S[j]; if (!s) return;
       var n = { k: k, s: s, idx: j, r: ratio[IMG + PIECE[k] + '.webp'] || 1, rot: s.g ? (s.side * 4) : (Math.random() - .5) * 50 };
