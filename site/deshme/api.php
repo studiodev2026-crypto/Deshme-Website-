@@ -19,14 +19,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: public, max-age=60');
 
-/** /uploads/... pictures go through the resizer (/cdn/img/...?width=N); other addresses stay as they are. */
+/** Picture address as stored. The server's nginx answers /cdn/img/... itself (404) for .webp/.jpg, so the
+ *  resizer is not reachable there; /uploads/... is served directly. $width is kept for when it is. */
 function ds_img(?string $src, int $width): string
 {
-    $src = (string) $src;
-    if (str_starts_with($src, '/uploads/')) {
-        return '/cdn/img/' . substr($src, 9) . '?width=' . $width;
-    }
-    return $src;
+    return (string) $src;
 }
 
 function ds_text(string $html, int $max): string
