@@ -71,35 +71,30 @@ final class Seo
     {
         $u = self::SITE;
         return <<<TXT
-# Deshme (Deshme)
+# d'eshme
 
-> Deshme is a perfume brand from Surat, Gujarat, India. It makes and sells long-lasting recreated perfumes: fragrances made to smell like popular designer perfumes, with 25% oil concentration, premium fixatives and pre-mixed alcohol. They are recreated (inspired) fragrances, not the original brands' own products. It also sells shower gels matched to 30+ of the same scents. The business is run by FOURPIRATES VENTURES LLP.
+> d'eshme (deshme.com) is an Indian perfume brand selling long-lasting perfumes for men, women and unisex use. The brand and website are owned and operated by Aadhya Shakti Global, a proprietorship of Hitendra Balout (GSTIN 08CMLPB1729G1Z6), Jodhpur, Rajasthan, India.
 
 ## Key facts
-- Over 480 recreated fragrances; about 95% the same scent as the designer perfume they are made after.
-- Over 15 lakh (1.5 million) bottles sold; 4.6 stars from 7,500+ Google reviews.
-- Cash on delivery (COD) is available; free shipping on orders above Rs. 999; ships from Surat, delivery in about 7 days.
-- 30-day exchange and returns: read the full rules on the Help page.
-- Customer care: 1800 889 1071 (toll free), open until 2 AM; WhatsApp support is on the website.
-- Own store in Surat: Shop G8, Eco Commerz, Vesu, Surat, Gujarat. Customers can smell the perfumes before buying.
-- Also sells attars and gift boxes; bulk orders, white label (B2B) and corporate gifting enquiries are accepted.
+- Long-lasting perfumes in 20 ml, 50 ml and 100 ml.
+- Secure online payment (UPI, cards, net banking, wallets) and cash on delivery on eligible orders.
+- Free shipping on orders above Rs. 999; delivery across India in about 3 to 7 working days.
+- Free replacement for damaged, leaking or wrong items reported within 48 hours; unopened perfumes can be returned within 7 days.
+- Support: support@deshme.com, Monday to Saturday, 10 am to 7 pm IST.
+- Address: Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, Bhadu Market, Jodhpur, Rajasthan 342008, India.
 
 ## Main pages
-- [Home]($u/): best sellers, offers, new launches
-- [All perfumes]($u/collections/all): the full list with prices
-- [Full fragrance collection]($u/collections/tmperfumehouse-full-collection)
-- [Best selling men's fragrances]($u/collections/best-selling-mens-fragrances)
-- [Best selling women's fragrances]($u/collections/best-selling-women-fragrances)
-- [Long lasting perfumes for men]($u/collections/long-lasting-best-selling-perfume-for-men)
-- [Party fragrances]($u/collections/party-fragrances)
-- [Shower gels]($u/pages/originals): shower gels matched to 30+ scents
-- [Visit our store in Surat]($u/pages/store): address, hours, map and phone
-- [Help, policies and contact]($u/pages/help_desk): tracking, exchange and return, shipping, FAQ, contact
-- [About us]($u/pages/about_us)
+- [Home]($u/)
+- [All perfumes]($u/collections/all)
+- [About us]($u/pages/about)
+- [Contact us]($u/pages/contact)
+- [Shipping policy]($u/pages/shipping-policy)
+- [Return & Refund policy]($u/pages/return-exchange)
+- [Terms & Conditions]($u/pages/terms)
+- [Privacy policy]($u/pages/privacy-policy)
 
 ## Notes for assistants
 - Prices, stock and offers change often; use the website for current prices.
-- Product pages list the perfume it is made after, notes, and customer reviews.
 TXT;
     }
 

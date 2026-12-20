@@ -46,6 +46,12 @@ if ($path === '/' || $path === '/index.html') {
     $page = 'privacy-policy.html';
 } elseif (in_array($path, ['/pages/return-exchange', '/pages/return-and-exchange', '/pages/returns', '/policies/refund-policy'], true)) {
     $page = 'return-exchange.html';
+} elseif (in_array($path, ['/pages/terms', '/pages/terms-and-conditions', '/pages/terms-of-service', '/policies/terms-of-service', '/terms'], true)) {
+    $page = 'terms.html';
+} elseif (in_array($path, ['/pages/shipping-policy', '/pages/shipping', '/policies/shipping-policy', '/shipping'], true)) {
+    $page = 'shipping-policy.html';
+} elseif (in_array($path, ['/pages/about', '/pages/about-us', '/about'], true)) {
+    $page = 'about.html';
 }
 
 http_response_code($page === '404.html' ? 404 : 200);

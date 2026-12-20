@@ -148,6 +148,9 @@ button { font: inherit; cursor: pointer; }
 .ftr h4 { color: #fff; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
 .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .ftr a:hover { color: var(--brand); }
+.ftr__legal { border-top: 1px solid #2c2c2c; margin-top: 40px; padding-top: 20px; font-size: 12.5px; line-height: 1.7; color: #b3a99d; }
+.ftr__legal b { color: #e8e1d8; font-weight: 600; }
+.ftr__legal + .ftr__bottom { margin-top: 18px; }
 .ftr__bottom { border-top: 1px solid #2c2c2c; margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #8f857a; }
 
 /* shop page */
