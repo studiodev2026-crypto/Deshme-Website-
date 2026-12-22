@@ -139,10 +139,35 @@ final class AdminDevices
         return (string) (Database::value('SELECT status FROM admin_devices WHERE id = ?', [$devId]) ?: 'gone');
     }
 
-    /** Is a team code set in config.php? */
+    /** The team code's hash: set by the owner in Settings > Devices, or in config.php ('admin.team_code_hash'). */
+    private static function teamHash(): string
+    {
+        try {
+            $h = (string) Database::value("SELECT svalue FROM site_settings WHERE skey = 'admin.team_code_hash'");
+        } catch (\Throwable) {
+            $h = '';
+        }
+        if (preg_match('/^[a-f0-9]{64}$/', $h) !== 1) {
+            $h = (string) config('admin.team_code_hash', '');
+        }
+        return preg_match('/^[a-f0-9]{64}$/', $h) === 1 ? $h : '';
+    }
+
+    /** Is a team code set? */
     public static function teamCodeOn(): bool
     {
-        return preg_match('/^[a-f0-9]{64}$/', (string) config('admin.team_code_hash', '')) === 1;
+        return self::teamHash() !== '';
+    }
+
+    /** Owner sets (or, with '', removes) the team code. Letters and digits, at least 6; '-' and spaces are ignored. */
+    public static function setTeamCode(string $code): void
+    {
+        $c = strtoupper(preg_replace('/[^a-z0-9]/i', '', $code) ?? '');
+        if ($c !== '' && strlen($c) < 6) {
+            throw new ApiException('The code needs at least 6 letters or digits.', 422);
+        }
+        Database::execute('INSERT INTO site_settings (skey, svalue) VALUES (?, ?) ON DUPLICATE KEY UPDATE svalue = VALUES(svalue)',
+            ['admin.team_code_hash', $c === '' ? '' : hash('sha256', 'team|' . $c)]);
     }
 
     /** Owner on a new device: one backup code trusts it. Each code works once. Or the team code (anyone, many times). */
@@ -150,7 +175,7 @@ final class AdminDevices
     {
         self::ensure();
         $c = strtoupper(preg_replace('/[^a-z0-9]/i', '', $code) ?? '');
-        if ($c !== '' && self::teamCodeOn() && hash_equals((string) config('admin.team_code_hash'), hash('sha256', 'team|' . $c))) {
+        if ($c !== '' && self::teamCodeOn() && hash_equals(self::teamHash(), hash('sha256', 'team|' . $c))) {
             self::decide($devId, 'trusted', 'team code');
             return true;
         }
@@ -212,6 +237,7 @@ final class AdminDevices
                 'asked' => (string) $r['created_at'], 'lastSeen' => $r['last_seen_at'], 'decidedBy' => (string) $r['decided_by'],
                 'mine' => (int) $r['id'] === $myDev,
             ], $rows),
+            'teamCode' => self::teamCodeOn(),
             'codesLeft' => (int) Database::value('SELECT COUNT(*) FROM admin_backup_codes WHERE user_id = ? AND used_at IS NULL', [$ownerId]),
             'idleDays' => self::IDLE_DAYS,
         ];

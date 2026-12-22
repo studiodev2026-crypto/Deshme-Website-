@@ -38,6 +38,7 @@ final class Dispatcher
         'devices.block'     => [DevicesApi::class,   'block',       'POST', true,  true],
         'devices.remove'    => [DevicesApi::class,   'remove',      'POST', true,  true],
         'devices.codes'     => [DevicesApi::class,   'codes',       'POST', true,  true],
+        'devices.teamcode'  => [DevicesApi::class,   'teamcode',    'POST', true,  true],
         'dashboard.stats'   => [DashboardApi::class, 'stats',       'GET',  true,  false],
         'dashboard.search'  => [DashboardApi::class, 'search',      'GET',  true,  false],
         'training.cards'    => [TrainingApi::class,  'cards',       'GET',  true,  false],

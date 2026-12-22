@@ -49,7 +49,7 @@ final class ActivityLog
         'team.reset_password' => ['Team', 'Reset a password'],
         'auth.device_code' => ['Login', 'Used a backup code on a new device'],
         'devices.approve' => ['Team', 'Approved a device'], 'devices.block' => ['Team', 'Blocked a device'],
-        'devices.remove' => ['Team', 'Removed a device'], 'devices.codes' => ['Team', 'Made new backup codes'],
+        'devices.remove' => ['Team', 'Removed a device'], 'devices.codes' => ['Team', 'Made new backup codes'], 'devices.teamcode' => ['Team', 'Changed the login code for new devices'],
         'apikeys.create' => ['Settings', 'Created an API key'], 'apikeys.update' => ['Settings', 'Changed an API key'],
         'apikeys.set_active' => ['Settings', 'Switched an API key on/off'], 'apikeys.delete' => ['Settings', 'Deleted an API key'],
         'customerlogin.save' => ['Settings', 'Changed customer login'], 'customerlogin.test' => ['Settings', 'Sent a test OTP'],

@@ -47,6 +47,13 @@ final class DevicesApi
         return ['codes' => AdminDevices::newCodes((int) Auth::user()['id'])];
     }
 
+    /** Owner: set or remove the fixed login code for new devices. */
+    public function teamcode(array $in): array
+    {
+        AdminDevices::setTeamCode((string) ($in['code'] ?? ''));
+        return ['on' => AdminDevices::teamCodeOn()];
+    }
+
     private function me(): string
     {
         $u = Auth::user() ?? [];
