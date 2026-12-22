@@ -39,6 +39,10 @@
   <div class="dv-card"><h2>Waiting for approval</h2><p>Approve only if you know this person is logging in right now.</p><div id="pending"></div></div>
   <div class="dv-card"><h2>Trusted devices</h2><p id="idle">These can log in with the password.</p><div id="trusted"></div></div>
   <div class="dv-card" id="blocked-card" style="display:none"><h2>Blocked</h2><div id="blocked"></div></div>
+  <div class="dv-card"><h2>Login code for new devices</h2>
+    <p>One fixed code you choose. On a new phone or laptop, after the password, type this code and it opens. It works many times. Anyone who knows it and the password can log in, so share it only with your team.</p>
+    <form class="dv-foot" id="tcf"><span id="tc-state"></span><input class="adm-inp" id="tc" placeholder="New code, e.g. DESHME" autocomplete="off" style="max-width:220px;text-transform:uppercase"><button class="adm-btn primary" type="submit">Save code</button><button class="adm-btn" type="button" id="tcoff">Remove code</button></form>
+  </div>
   <div class="dv-card"><h2>Your backup codes</h2>
     <p>For you (owner) when you log in on a new phone and have no other device with you. Each code works once. Print them or write them down and keep them safe, not in this phone.</p>
     <div class="dv-foot"><span id="codes-left"></span><button class="adm-btn" type="button" id="mk">Make new backup codes</button></div>
@@ -82,6 +86,7 @@ document.addEventListener('tm:ready', function () {
       $('blocked').innerHTML = by.blocked.map(row).join('');
       $('blocked-card').style.display = by.blocked.length ? '' : 'none';
       $('idle').textContent = 'These can log in with the password. A device not used for ' + r.idleDays + ' days needs approval again.';
+      $('tc-state').innerHTML = r.teamCode ? '<b style="color:var(--ok)">A code is set.</b>' : 'No code set.';
       $('codes-left').innerHTML = r.codesLeft ? '<b>' + r.codesLeft + '</b> unused codes.' : '<b style="color:var(--bad)">You have no backup codes yet.</b>';
     }, function (e) { msg(e.message, true); });
   }
@@ -97,6 +102,11 @@ document.addEventListener('tm:ready', function () {
       load();
     }, function (er) { b.disabled = false; msg(er.message, true); });
   });
+  function saveTc(code) {
+    api.post('devices.teamcode', { code: code }).then(function (r) { $('tc').value = ''; msg(r.on ? 'Saved. New devices can now open with this code.' : 'Code removed.'); load(); }, function (e) { msg(e.message, true); });
+  }
+  $('tcf').addEventListener('submit', function (e) { e.preventDefault(); if ($('tc').value.trim()) saveTc($('tc').value); });
+  $('tcoff').addEventListener('click', function () { saveTc(''); });
   $('mk').addEventListener('click', function () {
     if (!window.confirm('Make 10 new backup codes? Your old codes stop working.')) { return; }
     var b = this; b.disabled = true;
