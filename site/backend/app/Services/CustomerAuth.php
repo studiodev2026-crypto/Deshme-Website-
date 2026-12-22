@@ -317,6 +317,7 @@ final class CustomerAuth
             }
             try {
                 Shiprocket::ensure();
+                Shiprocket::ensure();
                 foreach (Database::all("SELECT order_id, etd, sr_status FROM shiprocket_orders WHERE order_id IN ($in)", $ids) as $s) {
                     $sr[(int) $s['order_id']] = $s;
                 }
