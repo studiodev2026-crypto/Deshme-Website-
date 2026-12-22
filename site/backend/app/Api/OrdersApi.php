@@ -13,6 +13,14 @@ use App\Services\Shiprocket;
 
 final class OrdersApi
 {
+    /** The order lists join the Shiprocket and pay-link tables; on a new shop they do not exist until those features are used. */
+    private static function tables(): void
+    {
+        Orders::ensure();
+        \App\Services\Shiprocket::ensure();
+        \App\Services\PayLinks::ensure();
+    }
+
     private const PER_PAGE = 30;
     /** order_payments.gateway -> the name people know */
     private const APPS = ['cashfree' => 'Cashfree', 'phonepe' => 'PhonePe', 'easebuzz' => 'Easebuzz', 'cod' => 'COD (courier)', 'test' => 'TEST payment', 'manual' => 'Manual', 'upi' => 'UPI'];
@@ -303,7 +311,7 @@ final class OrdersApi
 
     public function list(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $drafts = ($in['tab'] ?? 'orders') === 'drafts';
         $awaiting = ($in['tab'] ?? 'orders') === 'awaiting';
         $isRto = ($in['tab'] ?? 'orders') === 'rto';
@@ -387,7 +395,7 @@ final class OrdersApi
 
     public function ids(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         [$where, $args] = self::filters($in, ($in['tab'] ?? 'orders') === 'drafts');
         $ids = array_map('intval', array_column(Database::all("SELECT o.id FROM orders o WHERE $where ORDER BY o.id DESC LIMIT 500", $args), 'id'));
         return ['ids' => $ids, 'total' => (int) Database::value("SELECT COUNT(*) FROM orders o WHERE $where", $args)];
@@ -400,7 +408,7 @@ final class OrdersApi
      */
     public function export(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $drafts = ($in['tab'] ?? 'orders') === 'drafts';
         $isRto = ($in['tab'] ?? 'orders') === 'rto';
         [$where, $args] = self::filters($in, $drafts);
@@ -462,7 +470,7 @@ final class OrdersApi
     /** One order (or draft). Params: id */
     public function get(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $o = Database::one('SELECT o.*, s.name AS salesperson_name, w.label AS wa_label, w.number AS wa_number FROM orders o LEFT JOIN salespeople s ON s.id = o.salesperson_id LEFT JOIN whatsapp_numbers w ON w.id = o.whatsapp_number_id WHERE o.id = ?', [(int) ($in['id'] ?? 0)]);
         if (!$o) {
             throw new ApiException('Order not found.', 404);
@@ -519,7 +527,7 @@ final class OrdersApi
      */
     public function rto(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $q = trim((string) ($in['q'] ?? ''));
         $digits = preg_replace('/\D/', '', $q) ?? '';
         $where = "o.is_draft = 0 AND o.order_number NOT LIKE 'LINK-%'";
@@ -563,7 +571,7 @@ final class OrdersApi
      */
     public function rtoReport(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         Shiprocket::ensure();
         $from = (string) ($in['from'] ?? '');
         $to = (string) ($in['to'] ?? '');
@@ -629,7 +637,7 @@ final class OrdersApi
 
     public function deleteDraft(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $n = Database::execute('DELETE FROM orders WHERE id = ? AND is_draft = 1', [(int) ($in['id'] ?? 0)]);
         if (!$n) {
             throw new ApiException('Draft not found.', 404);
@@ -651,7 +659,7 @@ final class OrdersApi
      */
     public function changeSize(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $o = Database::one('SELECT id, order_number, is_draft, fulfillment_status, awb FROM orders WHERE id = ?', [(int) ($in['id'] ?? 0)]);
         if (!$o) {
             throw new ApiException('Order not found.', 404);
@@ -682,7 +690,7 @@ final class OrdersApi
 
     public function status(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $id = (int) ($in['id'] ?? 0);
         $status = (string) ($in['status'] ?? '');
         if (!in_array($status, self::STATUSES, true)) {
@@ -743,7 +751,7 @@ final class OrdersApi
     /** Deletes a placed order that has no money paid on it (paid orders are cancelled instead, so the records stay). Params: id */
     public function delete(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $id = (int) ($in['id'] ?? 0);
         $o = Database::one('SELECT id, is_draft, amount_paid FROM orders WHERE id = ?', [$id]);
         if (!$o) {
@@ -840,7 +848,7 @@ final class OrdersApi
     /** Params: prefix, start, prepaid_pct, staff_disc_max, staff_price, staff_custom, salespeople [{id?,name,phone,active}], whatsapp [{id?,label,number,active}] */
     public function settingsSave(array $in): array
     {
-        Orders::ensure();
+        self::tables();
         $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) ($in['prefix'] ?? 'DS')) ?? '');
         if ($prefix === '' || strlen($prefix) > 6) {
             throw new ApiException('The order number prefix must be 1 to 6 letters, like TM.', 422);
