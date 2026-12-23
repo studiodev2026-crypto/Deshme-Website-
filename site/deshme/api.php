@@ -118,13 +118,13 @@ function ds_products(array $rows, bool $full): array
     return $out;
 }
 
-/** Published reviews only, newest first. No e-mail addresses. @return list<array<string,mixed>> */
+/** Published reviews only, newest first. Names as "Priya S.", no e-mail addresses. @return list<array<string,mixed>> */
 function ds_reviews(?int $productId, int $limit): array
 {
     $rows = Database::all("SELECT r.author, r.rating, r.title, r.body, r.is_verified, r.created_at, p.title AS product, p.handle FROM reviews r
             JOIN products p ON p.id = r.product_id AND p.status = 'active'
             WHERE r.status = 'published' AND COALESCE(r.body, '') <> ''" . ($productId ? ' AND r.product_id = ?' : '') . ' ORDER BY r.created_at DESC, r.id DESC LIMIT ' . $limit, $productId ? [$productId] : []);
-    return array_map(static fn($r): array => ['author' => (string) $r['author'], 'rating' => (int) $r['rating'], 'title' => (string) $r['title'], 'text' => ds_text((string) $r['body'], 800),
+    return array_map(static fn($r): array => ['author' => \App\Services\Reviews::shortName((string) $r['author']), 'rating' => (int) $r['rating'], 'title' => (string) $r['title'], 'text' => ds_text((string) $r['body'], 800),
         'verified' => (int) $r['is_verified'] === 1, 'date' => substr((string) $r['created_at'], 0, 10), 'product' => (string) $r['product'], 'handle' => (string) $r['handle']], $rows);
 }
 

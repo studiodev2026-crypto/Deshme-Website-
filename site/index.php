@@ -40,6 +40,8 @@ if ($path === '/' || $path === '/index.html') {
     $page = 'shop.html';
 } elseif (preg_match('#^/products/[a-z0-9-]+$#', $path)) {
     $page = 'product.html';
+} elseif (preg_match('#^/r/[A-Za-z0-9]{8}$#', $path)) {      // the personal review link of one order (Admin > Reviews)
+    $page = 'review.html';
 } elseif (in_array($path, ['/pages/contact', '/pages/contact-us', '/contact'], true)) {
     $page = 'contact.html';
 } elseif (in_array($path, ['/pages/privacy-policy', '/policies/privacy-policy'], true)) {
