@@ -76,6 +76,11 @@ foreach (ProductCsv::import($list, true, false) as $r) {
     Database::execute('UPDATE products SET featured_image = ? WHERE id = ?', [$rel, (int) $r['id']]);
 }
 if ($bad) {
+    // why the database refused it (the import keeps the reason in the app log only): error code and column name, no data
+    $log = array_slice(explode("\n", trim((string) @file_get_contents(STORAGE_PATH . '/logs/app.log', false, null, max(0, (int) @filesize(STORAGE_PATH . '/logs/app.log') - 6000)))), -20);
+    foreach (preg_grep('/products\.import ruby-spice failed/', $log) ?: [] as $l) {
+        echo '  ', preg_match("/SQLSTATE.{0,160}/", $l, $m) ? $m[0] : 'unknown', "\n";
+    }
     exit(1);        // the next deploy tries again; the ones already added are skipped
 }
 Cache::flush('pages');
