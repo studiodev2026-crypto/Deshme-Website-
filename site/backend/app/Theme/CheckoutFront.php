@@ -204,7 +204,7 @@ final class CheckoutFront
         $hide = $which === 'thanks' ? '<script>try{var q=new URLSearchParams(location.search),k=q.get("t");if(k){sessionStorage.setItem("tmck_t",k);history.replaceState(null,"","/checkout/thank-you")}}catch(e){}</script>' : '';
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8">' . $hide
             . '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-            . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#FF7A2F">'
+            . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F3EEE8">'
             . '<title>' . htmlspecialchars($title . ' - ' . self::BRAND) . '</title>'
             . '<link rel="preload" href="/cdn/fonts/figtree_n4.woff2" as="font" type="font/woff2" crossorigin>'
             . '<link rel="preload" href="/cdn/fonts/figtree_n7.woff2" as="font" type="font/woff2" crossorigin>'

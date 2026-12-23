@@ -47,7 +47,7 @@
   function burst() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
     var c = document.createElement('div'); c.className = 'conf'; c.setAttribute('aria-hidden', 'true');
-    var col = ['#FF3131', '#FFD23F', '#0E8A4A', '#E52121', '#FF9EC4', '#2B2622'];
+    var col = ['#C4A47C', '#FFD23F', '#0E8A4A', '#80603A', '#FF9EC4', '#2B2622'];
     for (var i = 0; i < 70; i++) {
       var p = document.createElement('i'); if (i % 3 === 0) { p.className = 'c'; }
       p.style.left = Math.random() * 100 + '%'; p.style.background = col[i % col.length];
@@ -170,26 +170,26 @@
     return '<div class="ck-card ty-trip" data-stage="idle"><div class="tr-h"><h2>Your perfume\'s journey</h2><span class="tr-badge">LIVE</span></div>' +
       '<p class="tr-cap" id="trcap" aria-live="polite">👆 Tap the rider to start the delivery</p>' +
       '<svg class="tr-svg" viewBox="0 0 360 190" role="img" aria-label="Our rider takes your perfume from our shop to your home" data-trip="1">' +
-        '<defs><linearGradient id="trsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3CC"/><stop offset="1" stop-color="#EFEEE9"/></linearGradient>' +
-        '<linearGradient id="trbike" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8F45"/><stop offset="1" stop-color="#E52121"/></linearGradient></defs>' +
+        '<defs><linearGradient id="trsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE3D2"/><stop offset="1" stop-color="#EFEEE9"/></linearGradient>' +
+        '<linearGradient id="trbike" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8BD98"/><stop offset="1" stop-color="#80603A"/></linearGradient></defs>' +
         '<rect width="360" height="190" rx="18" fill="url(#trsky)"/>' +
         '<circle class="tr-sun" cx="300" cy="34" r="15" fill="#FFC93C"/>' +
         '<g class="tr-cl"><path d="M40 40a9 9 0 0 1 17-4 7 7 0 0 1 11 6H36a5 5 0 0 1 4-2z" fill="#fff"/><path d="M180 26a8 8 0 0 1 15-3 6 6 0 0 1 10 5h-28a4 4 0 0 1 3-2z" fill="#fff" opacity=".85"/></g>' +
         // our shop
-        '<g><rect x="14" y="84" width="74" height="58" rx="4" fill="#fff" stroke="#E6D5C5"/><path d="M10 84h82l-6-16H16z" fill="#FF3131"/><path d="M26 68l-3 16M40 68v16M54 68v16M68 68l3 16" stroke="#fff" stroke-width="5" opacity=".55"/>' +
-        '<rect x="30" y="52" width="42" height="15" rx="4" fill="#2B2622"/><text x="51" y="63" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="10" fill="#FFE3CC">d\'eshme</text>' +
+        '<g><rect x="14" y="84" width="74" height="58" rx="4" fill="#fff" stroke="#E6D5C5"/><path d="M10 84h82l-6-16H16z" fill="#C4A47C"/><path d="M26 68l-3 16M40 68v16M54 68v16M68 68l3 16" stroke="#fff" stroke-width="5" opacity=".55"/>' +
+        '<rect x="30" y="52" width="42" height="15" rx="4" fill="#2B2622"/><text x="51" y="63" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="10" fill="#EFE3D2">d\'eshme</text>' +
         '<rect x="22" y="96" width="22" height="18" rx="3" fill="#FFF1E6" stroke="#F0C9A8"/><rect x="54" y="104" width="24" height="38" rx="3" fill="#C94C0A"/></g>' +
         // the customer's home
-        '<g class="tr-home"><path d="M262 92l42-30 42 30z" fill="#E52121"/><rect x="270" y="92" width="68" height="50" rx="3" fill="#fff" stroke="#E6D5C5"/>' +
+        '<g class="tr-home"><path d="M262 92l42-30 42 30z" fill="#80603A"/><rect x="270" y="92" width="68" height="50" rx="3" fill="#fff" stroke="#E6D5C5"/>' +
         '<rect class="tr-win" x="280" y="102" width="18" height="15" rx="2" fill="#E9DFD5"/><rect class="tr-door" x="308" y="108" width="20" height="34" rx="3" fill="#7A4A2A"/><circle cx="324" cy="126" r="1.6" fill="#FFC93C"/></g>' +
         // road
-        '<rect y="142" width="360" height="48" fill="#F3E6DA"/><rect y="146" width="360" height="22" fill="#4A4038"/><path class="tr-dash" d="M0 157H360" stroke="#FFE3CC" stroke-width="2.4" stroke-dasharray="12 10"/>' +
+        '<rect y="142" width="360" height="48" fill="#F3E6DA"/><rect y="146" width="360" height="22" fill="#4A4038"/><path class="tr-dash" d="M0 157H360" stroke="#EFE3D2" stroke-width="2.4" stroke-dasharray="12 10"/>' +
         // parcel that hops to the door at the end
         '<g class="tr-parcel"><rect x="296" y="124" width="16" height="14" rx="2" fill="#C98A4B"/><path d="M296 129h16M304 124v14" stroke="#8A5A2B" stroke-width="1.4"/></g>' +
         '<g class="tr-hearts"><text x="300" y="86" font-size="12">💛</text><text x="318" y="78" font-size="10">🧡</text><text x="284" y="80" font-size="9">✨</text></g>' +
         // the rider + scooter
         '<g class="tr-rider" data-trip="1"><g class="tr-bob">' +
-          '<g class="tr-speed"><path d="M-14 128h12M-20 136h14M-12 144h10" stroke="#FF3131" stroke-width="2.4" stroke-linecap="round"/></g>' +
+          '<g class="tr-speed"><path d="M-14 128h12M-20 136h14M-12 144h10" stroke="#C4A47C" stroke-width="2.4" stroke-linecap="round"/></g>' +
           wheel(12) + wheel(62) +
           '<path d="M4 142c2-12 10-18 24-18h22l8-14h6l-6 18c6 2 10 8 10 14z" fill="url(#trbike)"/>' +
           '<text x="34" y="139" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="8.5" fill="#fff">d\'eshme</text>' +
@@ -201,7 +201,7 @@
           // rider
           '<path d="M30 124l6-18c2-5 8-6 11-2l6 10-8 3-4-6-3 13z" fill="#2B2622"/>' +
           '<path d="M42 108l12 4 6-2" stroke="#2B2622" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-          '<circle cx="41" cy="94" r="8" fill="#FFD1A8"/><path d="M32 94a9 9 0 0 1 18-2l-2 3H33z" fill="#FF6A1F"/><rect x="44" y="91" width="7" height="3" rx="1.5" fill="#2B2622" opacity=".7"/>' +
+          '<circle cx="41" cy="94" r="8" fill="#FFD1A8"/><path d="M32 94a9 9 0 0 1 18-2l-2 3H33z" fill="#C4A47C"/><rect x="44" y="91" width="7" height="3" rx="1.5" fill="#2B2622" opacity=".7"/>' +
         '</g><g class="tr-tap"><circle cx="40" cy="70" r="13" fill="#2B2622"/><text x="40" y="74" text-anchor="middle" font-size="12">👆</text></g></g>' +
       '</svg>' +
       '<div class="tr-steps"><span data-s="pack">📦 Packed</span><span data-s="ride">🛵 On the way</span><span data-s="done">🏠 Delivered</span></div>' +
