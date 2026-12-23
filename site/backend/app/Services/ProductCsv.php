@@ -373,7 +373,7 @@ final class ProductCsv
             $col = 'option' . (int) $o['position'];
             $have = array_map('strval', array_column(Database::all('SELECT value FROM product_option_values WHERE option_id = ?', [(int) $o['id']]), 'value'));
             $pos = count($have);
-            foreach (Database::all("SELECT DISTINCT $col v FROM product_variants WHERE product_id = ? AND $col IS NOT NULL ORDER BY position, id", [$pid]) as $v) {
+            foreach (Database::all("SELECT $col v FROM product_variants WHERE product_id = ? AND $col IS NOT NULL ORDER BY position, id", [$pid]) as $v) {
                 if (!in_array((string) $v['v'], $have, true)) {
                     Database::insert('product_option_values', ['option_id' => (int) $o['id'], 'position' => $pos++, 'value' => (string) $v['v']]);
                     $have[] = (string) $v['v'];
