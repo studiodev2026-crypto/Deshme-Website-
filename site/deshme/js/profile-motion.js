@@ -2,7 +2,8 @@
    DeshmeRope(canvas): the OTP numbers drop on a rope. Wrong OTP: it snaps. Right OTP: it throws them up, they make one round and become the tick.
    DeshmeFace(canvas): the round profile picture that fills with perfume after login. */
 (() => {
-  const TAU = Math.PI * 2, INK = '#0B0A09', GOLD = '#C4A47C', DEEP = '#80603A', OK = '#15803D', BAD = '#C2281D';
+  const TAU = Math.PI * 2, GOLD = '#C4A47C', DEEP = '#A9824C', OK = '#0F4B3C', BAD = '#D8342B';
+  const DROP = { amber: ['#FFE3A0', '#EDB145', '#C07F1C', '#4A2A08'], pine: ['#4E9C85', '#1B6B56', '#0F4B3C', '#FFFFFF'], red: ['#FF9A8F', '#E8483D', '#BE2A20', '#FFFFFF'] };      // light, body, edge, number
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const soft = (t) => { t = clamp(t); return t * t * t * (t * (6 * t - 15) + 10); }, ease = (t) => 1 - (1 - clamp(t)) ** 3;
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -78,24 +79,27 @@
     }
     const line = (g, p, c, w = 3) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...p[0]); for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); g.lineTo(...p.at(-1)); g.stroke(); };
     const ring = (g, rad, from, to) => { g.beginPath(); g.arc(...C, rad, from, to); };
-    function ball(g, o, c) {
-      const q = o.r || 17; g.save(); g.translate(o.x, o.y); g.rotate(o.a || 0); g.fillStyle = c; g.beginPath(); g.arc(0, 0, q, 0, TAU); g.fill();
-      const s = g.createRadialGradient(-q * .35, -q * .4, q * .1, 0, 0, q); s.addColorStop(0, '#ffffff66'); s.addColorStop(1, '#ffffff00'); g.fillStyle = s; g.fill(); g.strokeStyle = GOLD; g.lineWidth = 1.8; g.stroke();
-      g.fillStyle = '#fff'; g.font = `600 ${q}px "Plus Jakarta Sans",system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.ch, 0, 1); g.restore();
+    function ball(g, o, to, k) {             /* a drop of perfume: amber, turning green or red */
+      const q = o.r || 17, [hi, body, edge, ink] = DROP.amber.map((c, i) => mix(c, DROP[to][i], k));
+      if (o.free) { const z = clamp(1 - (H - 25 - o.y) / 90); g.fillStyle = '#5A3A12'; g.globalAlpha = .22 * z; g.beginPath(); g.ellipse(o.x, H - 7, q * (1.3 - .4 * z), 3.5, 0, 0, TAU); g.fill(); g.globalAlpha = 1; }
+      g.save(); g.translate(o.x, o.y); const s = g.createRadialGradient(-q * .3, -q * .35, q * .1, 0, 0, q); s.addColorStop(0, hi); s.addColorStop(.55, body); s.addColorStop(1, edge); g.fillStyle = s; g.beginPath(); g.arc(0, 0, q, 0, TAU); g.fill();
+      g.strokeStyle = '#ffffff88'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, q - 1, 0, TAU); g.stroke(); g.fillStyle = '#ffffffb0'; g.beginPath(); g.ellipse(-q * .38, -q * .6, q * .26, q * .12, -.6, 0, TAU); g.fill();
+      g.rotate(o.a || 0); g.fillStyle = ink; g.font = `700 ${q * 1.05}px "Plus Jakarta Sans",system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.ch, 0, 1); g.restore();
     }
+    const rope = (g, p, c) => { line(g, p, c, 4); g.save(); g.translate(0, -.9); line(g, p, '#ffffff80', 1.1); g.restore(); };
     run(canvas, W, H, (g, dt) => {
       for (left += dt; left > h; left -= h) step();
       const lost = clamp((t - PULL) * 4);
-      if (cut) cut.forEach((p) => line(g, p.map((q) => [q.x, q.y]), mix(DEEP, BAD, lost))); else line(g, Array.from(y, (q, i) => [nx(i), Y + q]), DEEP);
-      for (const x of [X0, X1]) { g.fillStyle = GOLD; g.beginPath(); g.arc(x, Y, 6.5, 0, TAU); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(x, Y, 2.4, 0, TAU); g.fill(); }
-      if (!thrown) b.forEach((o) => ball(g, o, cut ? mix(INK, BAD, lost) : INK));
+      if (cut) cut.forEach((p) => rope(g, p.map((q) => [q.x, q.y]), mix(DEEP, BAD, lost))); else rope(g, Array.from(y, (q, i) => [nx(i), Y + q]), DEEP);
+      for (const x of [X0, X1]) { g.fillStyle = GOLD; g.beginPath(); g.arc(x, Y, 7, 0, TAU); g.fill(); g.fillStyle = '#FBF6EC'; g.beginPath(); g.arc(x, Y, 2.6, 0, TAU); g.fill(); }
+      if (!thrown) b.forEach((o) => ball(g, o, 'red', cut ? lost : 0));
       else {
         const s = t - L, turn = clamp((s - FLY) / ROUND), e = soft((s - FLY - ROUND + .1) / .5), join = soft((s - FLY - ROUND - TICK + .28) / .32);
         b.forEach((o) => place(o, s)); g.lineCap = 'round';
         if (e) { g.globalAlpha = .13 * e; g.fillStyle = OK; ring(g, R, 0, TAU); g.fill(); g.globalAlpha = 1; }
         if (turn) { g.strokeStyle = OK; g.lineWidth = lerp(3, 5, e); for (let i = 0; i < 6; i++) { const a = ang(i) + turn * Math.PI; ring(g, R, a - turn * TAU / 6, a); g.stroke(); } }
         if (join) { g.strokeStyle = OK; g.lineJoin = 'round'; g.lineWidth = 14 * join; g.beginPath(); order.forEach((i) => g.lineTo(b[i].x, b[i].y)); g.stroke(); }
-        if (join < 1) b.forEach((o) => ball(g, o, mix(INK, OK, soft((s - .15) / .55))));
+        if (join < 1) b.forEach((o) => ball(g, o, 'pine', soft((s - .15) / .55)));
         const w = clamp((s - FLY - ROUND - TICK) * 1.5); if (w > 0 && w < 1) { g.globalAlpha = .4 * (1 - w); g.strokeStyle = OK; g.lineWidth = 3; ring(g, R + 4 + 20 * ease(w), 0, TAU); g.stroke(); g.globalAlpha = 1; }
       }
       const x = r < 0 ? t - PULL - .3 : 0;
@@ -118,7 +122,7 @@
       g.globalAlpha = 1 - clamp(e * 1.6); g.fillStyle = '#A9987F'; g.beginPath(); g.arc(Q, Q - 14 + Math.sin(T * 1.6) * 1.5, 17, 0, TAU); g.fill(); g.beginPath(); g.ellipse(Q, Q + 46, 34, 32, 0, Math.PI, TAU); g.fill(); g.globalAlpha = 1;
       for (const [c, o, d] of [['#D9BE95', 1.6, 6], ['#A57E48', 0, 0]]) { g.fillStyle = c; g.beginPath(); g.moveTo(0, 150); for (let x = 0; x <= 150; x += 3) g.lineTo(x, lerp(Q + R - 8, Q - R + 20, e) - d + Math.sin(x * .06 + T * 2.6 + o) * lerp(3, 5, e)); g.lineTo(150, 150); g.fill(); }
       const f = clamp(e * 2 - 1); if (f) { g.globalAlpha = f; g.fillStyle = '#fff'; g.font = '600 58px "Cormorant Garamond",Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, Q, Q + 3); } g.restore();
-      const a = T * .9; g.strokeStyle = GOLD; g.lineCap = 'round'; g.globalAlpha = .35; g.lineWidth = 1.5; g.beginPath(); g.arc(Q, Q, R + 8, 0, TAU); g.stroke(); g.globalAlpha = 1; g.lineWidth = 3; g.beginPath(); g.arc(Q, Q, R + 8, a, a + lerp(1, 2.4, e)); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(Q + Math.cos(a + lerp(1, 2.4, e)) * (R + 8), Q + Math.sin(a + lerp(1, 2.4, e)) * (R + 8), 4, 0, TAU); g.fill();
+      const a = T * .9; g.strokeStyle = GOLD; g.lineCap = 'round'; g.globalAlpha = .35; g.lineWidth = 1.5; g.beginPath(); g.arc(Q, Q, R + 8, 0, TAU); g.stroke(); g.globalAlpha = 1; g.lineWidth = 3; g.beginPath(); g.arc(Q, Q, R + 8, a, a + lerp(1, 2.4, e)); g.stroke(); g.fillStyle = OK; g.beginPath(); g.arc(Q + Math.cos(a + lerp(1, 2.4, e)) * (R + 8), Q + Math.sin(a + lerp(1, 2.4, e)) * (R + 8), 4, 0, TAU); g.fill();
     });
     return { fill(letter) { ch = letter; to = 1; }, empty() { to = 0; } };
   };

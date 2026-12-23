@@ -1,7 +1,7 @@
 /* Profile page (/account): Login button -> mobile number -> OTP on the rope -> name, orders and tracking. Server side: backend/app/Theme/AccountFront.php */
 (() => {
   const { $, esc, inr, waLink, toast, calm } = window.Deshme, box = $('acc');
-  const PHONE_ICON = '<span class="ac-cc">+91</span>', wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+  const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
   let phone = '', loginOpen = true, timer = 0;
 
   async function api(action, body) {
@@ -18,20 +18,31 @@
   const say = (text) => { const e = $('acErr'); e.textContent = text; e.hidden = !text; };
   const help = (text, label) => `<a class="ac-link" href="${esc(waLink(text))}" target="_blank" rel="noopener">${label}</a>`;
 
+  /* The login stands in the same room as the home slider: ivory wall, gold floor, the bottle. The room stays while the steps change. */
+  const NOTES = ['flower0', 'pod0', 'blood0', 'cinnamon0', 'flower1', 'anise0'];
+  function room(step, html) {
+    clearInterval(timer); let s = box.querySelector('.ac-stage');
+    if (!s) {
+      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-floor"></div><div class="ac-scene" aria-hidden="true"><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt="">${NOTES.map((n, i) => `<img class="ac-note n${i}" src="/deshme/img/notes/${n}.webp" alt="">`).join('')}</div><div class="ac-body"></div></section>`;
+      s = box.firstElementChild;
+    }
+    s.className = 'ac-stage ' + step; s.lastElementChild.innerHTML = html; if (scrollY > 60) scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   /* ---------- 1. not logged in: a round picture and one button ---------- */
   function guest() {
-    show(`<div class="ac-card ac-in">${face}<h1>Your profile</h1><p>See your orders and track your parcel.</p>
-      ${loginOpen ? '<button type="button" class="btn-gold-pill ac-go" id="acLogin">Login</button>' : `<p class="ac-soon">Login opens soon. Until then we will gladly check your order on WhatsApp.</p>${help("Hi d'eshme, where is my order? Order number:", 'Track my order on WhatsApp')}`}</div>`);
+    room('guest', `<div class="ac-in">${face}<h1>Your <em>profile</em></h1><p>See your orders and track your parcel.</p>
+      ${loginOpen ? '<button type="button" class="ac-pine" id="acLogin">Login</button>' : `<p>Login opens soon. Until then we will gladly check your order on WhatsApp.</p>${help("Hi d'eshme, where is my order? Order number:", 'Track my order on WhatsApp')}`}</div>`);
     window.DeshmeFace($('acFace')); if ($('acLogin')) $('acLogin').onclick = askPhone;
   }
 
   /* ---------- 2. mobile number ---------- */
   function askPhone() {
-    show(`<form class="ac-card ac-in" novalidate>${face}<h1>Login</h1><p>We will send a 6-digit OTP to your mobile. No password needed.</p>
-      <label for="acPhone">Mobile number</label><div class="ac-phone">${PHONE_ICON}<input id="acPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(phone)}"></div>
-      <p class="rv-err" id="acErr" role="alert" hidden></p><button class="btn-gold-pill ac-go" id="acSend">Send OTP</button><button type="button" class="ac-link" id="acBack">Back</button></form>`);
-    window.DeshmeFace($('acFace')); $('acPhone').focus(); $('acBack').onclick = guest; $('acPhone').oninput = () => say('');
-    box.firstElementChild.onsubmit = async (e) => {
+    room('phone', `<form class="ac-in" novalidate><h1>Welcome <em>to d'eshme</em></h1><p>Enter your mobile number. We will send you a 6-digit OTP.</p>
+      <label for="acPhone">Mobile number</label><div class="ac-phone"><span>+91</span><input id="acPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(phone)}"></div>
+      <p class="ac-err" id="acErr" role="alert" hidden></p><button class="ac-pine" id="acSend">Send OTP</button><button type="button" class="ac-link" id="acBack">Back</button></form>`);
+    $('acPhone').focus({ preventScroll: true }); $('acBack').onclick = guest; $('acPhone').oninput = () => say('');
+    box.querySelector('form').onsubmit = async (e) => {
       e.preventDefault(); phone = $('acPhone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
       if (!/^[6-9]\d{9}$/.test(phone)) return say('Enter your 10-digit mobile number.');
       say(''); $('acSend').disabled = true; $('acSend').textContent = 'Sending…';
@@ -41,24 +52,25 @@
 
   /* ---------- 3. the OTP on the rope ---------- */
   function askCode(seconds) {
-    show(`<div class="ac-card ac-otp ac-in"><h1>Enter the OTP</h1><p>Sent to <b>+91 ${esc(phone.slice(0, 5) + ' ' + phone.slice(5))}</b> <button type="button" class="ac-link in" id="acEdit">Change</button></p>
+    room('otp', `<div class="ac-head ac-in"><h1>Enter <em>the OTP</em></h1><p>Sent to <b>+91 ${esc(phone.slice(0, 5) + ' ' + phone.slice(5))}</b> <button type="button" class="ac-link in" id="acEdit">Change</button></p></div>
       ${calm ? '' : '<canvas class="ac-rope" id="acRope" width="360" height="350" aria-hidden="true"></canvas>'}
-      <p class="ac-say" id="acSay" role="status">Type the 6 digits</p>
-      <input class="ac-code" id="acCode" aria-label="6-digit OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      <div class="ac-tray"><img class="l" src="/deshme/img/bottles/golden.webp" alt=""><img class="r" src="/deshme/img/bottles/ruby.webp" alt=""><p class="ac-say" id="acSay" role="status">Type the 6 digits</p>
+      <div class="ac-code"><input id="acCode" aria-label="6-digit OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6">${'<i aria-hidden="true"></i>'.repeat(6)}</div>
       <button type="button" class="ac-link" id="acAgain" disabled></button></div>`);
     const input = $('acCode'), rope = calm ? null : window.DeshmeRope($('acRope')), tell = (text, cls = '') => { if (!input.isConnected) return; $('acSay').textContent = text; $('acSay').className = 'ac-say ' + cls; };
-    let busy = false; input.focus(); $('acEdit').onclick = askPhone;
+    let busy = false; input.focus({ preventScroll: true });
+    const cells = () => box.querySelectorAll('.ac-code i').forEach((c, i) => { c.textContent = input.value[i] || ''; c.classList.toggle('on', i === Math.min(5, input.value.length)); }); cells(); $('acEdit').onclick = askPhone;
     const count = (n) => { clearInterval(timer); const b = $('acAgain'), draw = () => { b.disabled = n > 0; b.textContent = n > 0 ? `Resend OTP in ${n}s` : 'Resend OTP'; if (n-- <= 0) clearInterval(timer); }; draw(); timer = setInterval(draw, 1000); };
     count(seconds);
     $('acAgain').onclick = async () => { $('acAgain').disabled = true; try { const r = await api('otp', { phone }); tell('A new OTP is on its way'); count(r.wait || 30); } catch (err) { tell(err.message, 'bad'); count(10); } };
     input.oninput = async () => {
       if (busy) { input.value = input.dataset.code; return; }
-      const code = input.value = input.value.replace(/\D/g, '').slice(0, 6); rope?.set(code); tell(code.length < 6 ? 'Type the 6 digits' : 'Checking…'); if (code.length < 6) return;
+      const code = input.value = input.value.replace(/\D/g, '').slice(0, 6); rope?.set(code); cells(); tell(code.length < 6 ? 'Type the 6 digits' : 'Checking…'); if (code.length < 6) return;
       busy = true; input.dataset.code = code;
       const job = api('verify', { phone, code }).then((d) => ({ d }), (err) => ({ err })); await wait(rope ? .95 : 0); const { d, err } = await job; if (!input.isConnected) return;
-      if (d) { clearInterval(timer); $('acAgain').style.visibility = $('acEdit').style.visibility = 'hidden'; rope?.end(true); await wait(rope ? rope.okSeconds - .75 : 0); tell('Verified. Welcome!', 'ok'); input.blur(); await wait(rope ? .75 : .4); if (input.isConnected) profile(d); return; }
-      if (err.status) { rope?.end(false); await wait(rope ? .55 : 0); tell(err.message, 'bad'); await wait(rope ? rope.badSeconds - .55 : 0); if (!input.isConnected) return; rope?.reset(); input.value = ''; } else tell(err.message, 'bad');
-      busy = false; if (!err.status) { input.value = input.value.slice(0, 5); rope?.set(input.value); }
+      if (d) { clearInterval(timer); $('acAgain').style.visibility = 'hidden'; $('acEdit').hidden = true; rope?.end(true); await wait(rope ? rope.okSeconds - .75 : 0); tell('Verified. Welcome!', 'ok'); input.blur(); await wait(rope ? .75 : .4); if (input.isConnected) profile(d); return; }
+      if (err.status) { rope?.end(false); await wait(rope ? .55 : 0); tell(err.message, 'bad'); await wait(rope ? rope.badSeconds - .55 : 0); if (!input.isConnected) return; rope?.reset(); input.value = ''; cells(); tell('Type the 6 digits'); } else tell(err.message, 'bad');
+      busy = false; if (!err.status) { input.value = input.value.slice(0, 5); rope?.set(input.value); cells(); }
     };
   }
 
