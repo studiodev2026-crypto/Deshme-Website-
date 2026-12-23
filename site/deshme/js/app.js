@@ -15,13 +15,30 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- products ---------- */
+  /* The five signature perfumes with their launch price. They show with "Order on WhatsApp" only until the first of them is Active in
+     Admin > Products (same name): from then on the shop shows just what is in Admin. */
+  const SIG = [
+    ['ruby', 'Ruby Spice', 799, 'Crisp red apple and blood orange over cinnamon and star anise, settling into soft vanilla.'],
+    ['azure', 'Azure Citrus', 749, 'Sparkling lemon and lime with green leaves, resting on a smooth sandalwood base.'],
+    ['emerald', 'Emerald Woods', 849, 'Fresh lime and crushed leaves, a touch of star anise and creamy sandalwood.'],
+    ['golden', 'Golden Vanilla', 899, 'Blood orange and cinnamon wrapped in vanilla orchid and warm vanilla bean.'],
+    ['violet', 'Velvet Orchid', 849, 'Red apple and vanilla orchid on a soft base of sandalwood and vanilla.']];
+  const sigIndex = (p) => { const i = SIG.findIndex((s) => s[1].toLowerCase() === p.title.trim().toLowerCase()); return i < 0 ? 99 : i; };
+  function withSignature(d) {
+    if (!d.failed && !d.products.some((p) => sigIndex(p) < 99)) {
+      d.products.push(...SIG.map(([art, title, price, text], i) => { const src = `/deshme/img/bottles/${art}.webp`; return { id: 'sig-' + art, soon: true, handle: title.toLowerCase().replace(' ', '-'), title, type: '', vendor: '', short: text, description: `<p>${text}</p>`, image: src, images: [{ src, thumb: src, alt: '' }], variants: [{ id: -1 - i, title: '20 ml', price, compare: null, available: true, image: null }], collections: [], tags: ['New'], rating: null, reviews: 0, sold: 0, created: '' }; }));
+    }
+    d.products.sort((a, b) => sigIndex(a) - sigIndex(b));
+    return d;
+  }
+  const orderLink = (p) => waLink(`Hi d'eshme! I want to order ${p.title} (${p.variants[0].title}, ${inr(p.variants[0].price)}).`);
   let DATA = null, loading = null;
   function load() {
     loading = loading || fetch('/deshme/api.php?a=catalog', { headers: { Accept: 'application/json' } })
       .then((r) => { if (!r.ok) throw new Error('api'); return r.json(); })
       .then((j) => ({ products: j.products || [], collections: (j.collections || []).filter((c) => c.count > 0), shipFrom: j.ship_from || 0, cod: !!j.cod }))
       .catch(() => ({ products: [], collections: [], shipFrom: 0, cod: false, failed: true }))
-      .then((d) => { d.products.forEach((p) => { p.url = '/products/' + p.handle; }); return (DATA = d); });
+      .then(withSignature).then((d) => { d.products.forEach((p) => { p.url = '/products/' + p.handle; }); return (DATA = d); });
     return loading;
   }
   const find = (handle) => (DATA ? DATA.products.find((p) => p.handle === handle) : null) || null;
@@ -48,6 +65,9 @@
     const src = big ? p.images[0]?.src : p.image;
     return src ? `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">` : `<span class="no-pic" role="img" aria-label="${esc(p.title)}">d'eshme</span>`;
   }
+
+  /* a tall, narrow picture is a bottle cut out of its background (like the signature perfumes): show it whole on a soft glow, never cropped */
+  document.addEventListener('load', (e) => { const m = e.target; if (m.tagName === 'IMG') m.classList.toggle('cutout', m.naturalWidth < m.naturalHeight * .55); }, true);
 
   /* ---------- wishlist: product handles, kept in this browser ---------- */
   const WISH = 'deshme_wish';
@@ -83,7 +103,7 @@
         <div class="p-notes-row">${scentsOf(p).slice(0, 3).map((n) => `<span>${n}</span>`).join('')}</div>
         <div class="p-footer">
           <span class="p-price">${inr(v.price)}${v.compare ? ` <s>${inr(v.compare)}</s>` : ''}</span>
-          <div class="p-btns">${ok ? `<button type="button" class="p-btn-add" data-add="${v.id}">+ Bag</button><button type="button" class="p-btn-buy" data-buy="${v.id}">Buy Now</button>` : '<span class="sold-out">Sold out</span>'}</div>
+          <div class="p-btns">${p.soon ? `<a class="p-btn-buy" href="${orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp</a>` : ok ? `<button type="button" class="p-btn-add" data-add="${v.id}">+ Bag</button><button type="button" class="p-btn-buy" data-buy="${v.id}">Buy Now</button>` : '<span class="sold-out">Sold out</span>'}</div>
         </div>
       </article>`;
   }
@@ -237,5 +257,5 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 
   chrome(); onScroll();
-  window.Deshme = { $, esc, inr, waLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
+  window.Deshme = { $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
 })();

@@ -7,6 +7,7 @@
     if (data.failed) return empty('This page could not load', 'Please check your internet and try again.', '<button type="button" class="btn-black-pill" onclick="location.reload()">Try again</button>');
     const base = D.find(handle);
     if (!base) return empty('Product not found', 'It may have moved or is not on sale right now.', '<a class="btn-black-pill" href="/collections/all">Shop all perfumes</a>');
+    if (base.soon) return show(base, [], data);
     return fetch('/deshme/api.php?a=product&handle=' + encodeURIComponent(handle)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => show({ ...base, ...(j.product || {}) }, j.reviews || [], data));
   });
   function empty(t, p, btn) { box.innerHTML = `<div class="shop-empty"><h1 class="ed-h2">${t}</h1><p>${p}</p>${btn}</div>`; document.title = `${t} | d'eshme`; }
@@ -19,6 +20,7 @@
     const col = p.collections.find((h) => D.colTitle(h)), pics = p.images, notes = D.notesOf(p), on = D.wished(p.handle), n = reviews.length;
     const avg = p.rating || (n ? Math.round(reviews.reduce((s, r) => s + r.rating, 0) / n * 10) / 10 : 0), total = p.reviews || n;
     const others = data.products.filter((x) => x.handle !== p.handle).map((x) => ({ x, s: D.scentsOf(x).filter((k) => D.scentsOf(p).includes(k)) })).sort((a, b) => D.inStock(b.x) - D.inStock(a.x) || b.s.length - a.s.length).slice(0, 4);
+    const order = `<a class="btn-black-pill" href="${D.orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp · ${inr(v.price)}</a>`;
     box.innerHTML = `
       <div class="detail-breadcrumb"><a class="back-link" href="/collections/all">← Back to Collection</a>
         <span class="detail-trail"><a href="/collections/all">Collection</a>${col ? ` / <a href="/collections/${esc(col)}">${esc(D.colTitle(col))}</a>` : ''} / ${esc(p.title)}</span></div>
@@ -35,12 +37,13 @@
           ${lead ? `<p class="detail-lead-desc">${esc(lead)}</p>` : ''}
           ${notes.length ? `<div class="note-tiles">${notes.map((x) => `<div class="note-tile">${D.noteImg(x.art)}${x.name}</div>`).join('')}</div>` : ''}
           ${p.variants.length > 1 ? `<div class="size-row" role="group" aria-label="Size">${p.variants.map((x) => `<button type="button" class="filter-chip" data-v="${x.id}" ${x.available ? '' : 'disabled'}>${esc(x.title)} · ${x.available ? inr(x.price) : 'Sold out'}</button>`).join('')}</div>` : ''}
-          <div class="detail-purchase-row">
+          ${p.soon ? `<div class="detail-purchase-row">${order}</div>` : ''}
+          <div class="detail-purchase-row" ${p.soon ? 'hidden' : ''}>
             <div class="detail-qty-stepper" role="group" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="One more">+</button></div>
             <button type="button" class="btn-black-pill" id="addBtn"></button>
           </div>
           <div class="detail-cta-stack">
-            <button type="button" class="btn-gold-pill" id="buyBtn">Buy Now →</button>
+            <button type="button" class="btn-gold-pill" id="buyBtn" ${p.soon ? 'hidden' : ''}>Buy Now →</button>
             <a class="btn-wa" href="${D.waLink(`Hello d'eshme! I have a question about ${p.title}.`)}" target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
             <button type="button" class="btn-outline-dark ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" data-label="1" aria-pressed="${on}">${on ? '♥ Saved' : '♡ Wishlist'}</button>
           </div>

@@ -1,4 +1,4 @@
-/* fruit-rain hero: scroll moves through the perfumes, the fruit is live physics.
+/* fruit-rain hero: it plays by itself; paused, the scroll moves through the perfumes. The fruit is live physics.
    home.js calls deshmeHero(slides, products, fmt) once. A slide gets its price and link from the product in Admin with the same name. */
 
 /* also used by the product page and the shop filters */
@@ -21,7 +21,6 @@ const THEME={
 const P=slides.map(s=>({...(THEME[s.rain]||THEME.ruby),a:s.titleLine1||'',b:[s.titleLine2Italic,s.titleLine2Plain].filter(Boolean).join(' '),d:s.desc||'',img:s.image,cta:s.ctaPrimary||'Discover the scent',p:products.find(p=>p.id===s.productId)}));
 const N=P.length,WORD=['','One','Two','Three','Four','Five','Six','Seven','Eight'][N]||String(N);
 const END={a:`${WORD} scent${N>1?'s':''}.`,b:'One bottle.',bg:['#fffaf0','#f8e4c8'],lt:1};
-$('#hero').style.height=100+88*N+'vh';
 const NAME={apple:'Red apple',blood:'Blood orange',cinnamon:'Cinnamon',anise:'Star anise',flower:'Vanilla orchid',leaf:'Green leaf',lemon:'Lemon',lime:'Lime',wood:'Sandalwood',pod:'Vanilla bean'};
 
 const PIC=window.deshmeNotes,src=(k,v)=>`/deshme/img/notes/${k}${v}.webp`,nth={};
@@ -73,18 +72,19 @@ const FROM=.4,TO=N+.4;
 const bounce=t=>{const n=7.5625,d=2.75;return t<1/d?n*t*t:t<2/d?n*(t-=1.5/d)*t+.75:t<2.5/d?n*(t-=2.25/d)*t+.9375:n*(t-=2.625/d)*t+.984375};
 const grad=p=>`radial-gradient(circle at ${G.cx/G.W*100}% 60%,${p.bg[0]},${p.bg[1]} 85%)`;
 function draw(x,dt,shake){
- const now=Math.min(N,Math.floor(x)),q=x-now,k=now<N?ss(rg(q,.72,.99)):0,all=[...P,END];
+ const now=Math.min(N,Math.floor(x)),q=x-now,k=ss(rg(q,.72,.99)),all=[...P,END,P[0]];      // past the last screen only autoplay goes on, back to the first perfume
  $('#bgA').style.background=grad(all[now]);const bb=$('#bgB').style;bb.visibility=k>0?'':'hidden';if(k>0){bb.background=grad(all[now+1]);bb.clipPath=`polygon(0 ${100-k*135}%,50% ${112-k*145}%,100% ${120-k*135}%,100% 100%,0 100%)`}
  stage.classList.toggle('lt',!!all[k>.5?now+1:now].lt);
  // bottles
  const even=Math.min((G.x1-G.x0)*.925/N,G.w*.8),ES=Math.min(.72,even/G.w*1.02);boxes=[];
  B.forEach((b,i)=>{const t=x-i;let y,s=1,r=0,px=G.cx,on=true;
-  const end=i===N-1;if(x>=N-.22&&!(end&&x<N-.1)){const u=rg(x,N-.2+i*.03+(end?.02:0),N+i*.03);px=G.cx+(i-(N-1)/2)*even;s=ES;y=mix(-20,G.floor,bounce(u));r=(1-u)*(i%2?12:-12)}
+  const end=i===N-1;if(x>=N-.22&&!(end&&x<N-.1)){const u=rg(x,N-.2+i*.03+(end?.02:0),N+i*.03);px=G.cx+(i-(N-1)/2)*even;s=ES;y=mix(-20,G.floor,bounce(u));r=(1-u)*(i%2?12:-12);
+   const go=rg(x-N,.6+i*.02,.78+i*.02),v=rg(x-N,.8,1);if(go>0){y=G.floor+go*go*G.bh*1.5;on=go<1}if(!i&&v>0){on=true;px=G.cx;s=1;y=mix(-20,G.floor,bounce(v));r=(1-v)*-12}}
   else if(t>=-.22&&t<.92){const go=rg(t,.7,.88),u=rg(t,-.2,0);y=t<0?mix(-20,G.floor,bounce(u)):G.floor+go*go*G.bh*1.5;r=t<0?(1-u)*-12:go*18;if(t>-.02&&t<.72)boxes.push({x:px,y,hw:G.w/2,top:G.floor-G.bh})}
   else on=false;
   b.e.style.visibility=on?'':'hidden';if(on)b.e.style.transform=`translate(${px-G.w/2}px,${y-G.bh}px) rotate(${r}deg) scale(${s})`});
  // fruit: how much has fallen follows the scroll
- const own=now<N&&q>=.7?-1:now;if(own!==owner){release();owner=own;made=0;wait=0}
+ const own=q>=.7?-1:now;if(own!==owner){release();owner=own;made=0;wait=0}
  if(owner>=0){const want=Math.ceil(rg(q,.01,.32)*COUNT());wait-=dt;while(made<Math.min(COUNT(),want)&&(wait<=0||calm)){spawn(owner,made++);wait=.1}}
  if(!calm)physics(dt,shake);
  L=L.filter(o=>{if(o.dead&&(o.y>G.H+G.u||calm)){o.e.remove();o.sh.remove();o.n.remove();return false}
@@ -93,30 +93,31 @@ function draw(x,dt,shake){
   const F=owner===N?G.H-46:G.floor,up=Math.max(0,F-o.R-o.y);o.sh.style.opacity=o.dead?0:op*cl(1-up/(G.u*1.1))*.75;o.sh.style.transform=`translate(${o.x-o.w*.475}px,${F-o.w*.1+Math.max(0,o.hh/2-o.R)*.6}px) scale(${1+cl(up/(G.u*2))*.5})`;
   o.say=o.dead?0:Math.max(0,o.say-dt);o.n.style.opacity=cl(o.say*3);if(o.say)o.n.style.transform=`translate(${cl(o.x-o.nw/2,8,G.W-o.nw-8)}px,${Math.max(G.top-14,o.y-G.u*.5-32)}px)`;return true});
  // words
- X.forEach((o,i)=>{const t=x-i,inn=rg(t,.0,.16),gone=i<N?rg(t,.66,.76):0,on=inn>0&&gone<1;o.e.style.visibility=on?'':'hidden';if(!on)return;
+ X.forEach((o,i)=>{const t=x-i,inn=rg(t,.0,.16),gone=rg(t,.66,.76),on=inn>0&&gone<1;o.e.style.visibility=on?'':'hidden';if(!on)return;
   o.e.style.opacity=1-gone;o.e.style.transform=`translateY(${-gone*16}px)`;
   o.b.forEach((c,j)=>{const u=out(rg(inn,j/o.b.length*.45,j/o.b.length*.45+.5));c.style.transform=u<1?`translateY(${(1-u)*115}%) rotate(${(1-u)*8}deg)`:''});
   o.r.forEach((c,j)=>{const u=ss(rg(inn,.4+j*.15,.8+j*.15));c.style.opacity=u;c.style.transform=`translateY(${(1-u)*18}px)`})});
- U.forEach((u,i)=>u.style.transform=`scaleX(${cl(i?x-i:(x-FROM)/(1-FROM))})`);
+ U.forEach((u,i)=>u.style.transform=`scaleX(${cl(i||play?x-i:(x-FROM)/(1-FROM))})`);
  document.querySelectorAll('#prog [data-s]').forEach((b,i)=>b.setAttribute('aria-current',i===now));
  $('#hint').style.opacity=1-rg(x,FROM+.03,FROM+.12)}
 
 /* ---- scroll, tap, drag, swipe, play ---- */
-const hero=$('#hero'),run=()=>hero.offsetHeight-stage.clientHeight;let x=null,play=false,pos=0,last=0;
-const at=v=>hero.offsetTop+(v-FROM)/(TO-FROM)*run(),jump=i=>scrollTo({top:at(cl(i,0,N)+(i>=N?.35:.48)),behavior:calm?'instant':'smooth'});
+const hero=$('#hero'),run=()=>hero.offsetHeight-stage.clientHeight;let x=null,play=!calm&&N>1,last=0;
+const at=v=>hero.offsetTop+(v-FROM)/(TO-FROM)*run(),jump=i=>{if(play){i=(i+N+1)%(N+1);x=i?i-.2:N+.8}else scrollTo({top:at(cl(i,0,N)+(i>=N?.35:.48)),behavior:calm?'instant':'smooth'})};
+/* autoplay on: the hero is one screen and changes by itself, the page scrolls past it. Autoplay off: the hero is tall and the scroll moves through the perfumes */
+const mode=()=>{hero.style.height=play?'100svh':100+88*N+'vh';$('#hint').firstChild.data=play?'Tap the fruit':'Scroll, or tap the fruit';$('#hint svg').style.display=play?'none':''};mode();
+const toggle=()=>{play=!play;if(!play)x=Math.min(x,TO);mode();icon();scrollTo({top:play?hero.offsetTop:at(Math.max(x,FROM)),behavior:'instant'})};
 const icon=()=>{$('#play').innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">${play?'<path d="M4 2h3.500v14H4zM10.500 2H14v14h-3.500z"/>':'<path d="M4 2l12 7-12 7z"/>'}</svg>`;$('#play').setAttribute('aria-label',play?'Pause':'Play')};
-$('#prog').insertAdjacentHTML('beforeend','<button id="play"></button>');icon();const stop=()=>{if(play){play=false;icon()}};
-document.addEventListener('click',e=>{const b=e.target.closest('#prog [data-s],#play');if(!b)return;if(b.id==='play'){play=!play;pos=scrollY;if(play&&pos>=at(TO)-4)pos=at(FROM);icon()}else{stop();jump(+b.dataset.s)}});
-addEventListener('wheel',stop,{passive:true});addEventListener('touchmove',stop,{passive:true});
-addEventListener('keydown',e=>{if(scrollY<hero.offsetTop+hero.offsetHeight-innerHeight&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){stop();jump(Math.floor(x)+(e.key==='ArrowRight'?1:-1))}});
+$('#prog').insertAdjacentHTML('beforeend','<button id="play"></button>');icon();
+document.addEventListener('click',e=>{const b=e.target.closest('#prog [data-s],#play');if(!b)return;if(b.id==='play')toggle();else jump(+b.dataset.s)});
+addEventListener('keydown',e=>{if(scrollY<hero.offsetTop+hero.offsetHeight-innerHeight&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))jump(Math.floor(x+.2)+(e.key==='ArrowRight'?1:-1))});
 let sx=null,sy=0;const pt=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;const p=pt(e);if(p.y>G.top-20&&p.x>G.x0-20){poke(p.x,p.y,70,620);drag=p}else{sx=p.x;sy=p.y}});
 addEventListener('pointermove',e=>{if(drag)drag=pt(e)});
-addEventListener('pointerup',e=>{if(sx!=null){const p=pt(e),d=p.x-sx;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(p.y-sy)){stop();jump(Math.floor(x)+(d<0?1:-1))}}sx=drag=null});addEventListener('pointercancel',()=>{sx=drag=null});
+addEventListener('pointerup',e=>{if(sx!=null){const p=pt(e),d=p.x-sx;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(p.y-sy))jump(Math.floor(x+.2)+(d<0?1:-1))}sx=drag=null});addEventListener('pointercancel',()=>{sx=drag=null});
 addEventListener('resize',()=>{const u=G.u;size();if(Math.abs(u-G.u)>1){L.forEach(o=>{o.e.remove();o.sh.remove();o.n.remove()});L=[];owner=-1}});size();document.fonts?.ready.then(size);
 requestAnimationFrame(function frame(ms){const dt=Math.min(.034,(ms-last)/1000||.016);last=ms;
- if(!hero.offsetHeight){stop();document.body.classList.remove('in-zoom','on-dark-hero');requestAnimationFrame(frame);return}
+ if(!hero.offsetHeight){document.body.classList.remove('in-zoom','on-dark-hero');requestAnimationFrame(frame);return}
  if(G.W!==stage.clientWidth)size();
- if(play){pos+=run()/(TO-FROM)/6*dt;scrollTo({top:pos,behavior:'instant'});if(pos>=at(TO))stop()}
- const y=scrollY-hero.offsetTop,H1=y<hero.offsetHeight-40,dk=H1&&!stage.classList.contains('lt');document.body.classList.toggle('in-zoom',H1);document.body.classList.toggle('on-dark-hero',dk);if(H1)document.getElementById('siteHeader')?.classList.toggle('over-dark',dk);if(y<hero.offsetHeight){const goal=mix(FROM,TO,cl(y/run())),old=x;x=calm||x==null?goal:x+(goal-x)*.12;draw(x,dt,cl(Math.abs(x-(old??x))*5200,0,110))}requestAnimationFrame(frame)});
+ const y=scrollY-hero.offsetTop,H1=y<hero.offsetHeight-40,dk=H1&&!stage.classList.contains('lt');document.body.classList.toggle('in-zoom',H1);document.body.classList.toggle('on-dark-hero',dk);if(H1)document.getElementById('siteHeader')?.classList.toggle('over-dark',dk);if(y<hero.offsetHeight&&play){const q=(x??=0)%1;if(!drag)x+=dt*(q>.3&&q<.65?.11:.27);if(x>=N+1)x-=N+1;draw(x,dt,0)}else if(y<hero.offsetHeight){const goal=mix(FROM,TO,cl(y/run())),old=x;x=calm||x==null?goal:x+(goal-x)*.12;draw(x,dt,cl(Math.abs(x-(old??x))*5200,0,110))}requestAnimationFrame(frame)});
 };

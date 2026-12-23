@@ -33,7 +33,7 @@
     if (gold && D.inStock(gold)) {
       const v = D.mainVariant(gold);
       $('goldLine').textContent = [inr(v.price), v.title].filter(Boolean).join(' · ');
-      $('goldBtn').outerHTML = `<button type="button" class="mz-btn" data-add="${v.id}">Add to bag</button>`;
+      $('goldBtn').outerHTML = gold.soon ? `<a class="mz-btn" href="${D.orderLink(gold)}" target="_blank" rel="noopener">Order on WhatsApp</a>` : `<button type="button" class="mz-btn" data-add="${v.id}">Add to bag</button>`;
     }
     if (P.length) { drawSlide(0); auto(); } else $('sliderSection').hidden = true;
     drawFinder();
@@ -45,8 +45,8 @@
     const n = P.length, k = ((i % n) + n) % n, p = P[k], v = D.mainVariant(p);
     return `<a class="noct-frame" href="${esc(p.url)}"><span class="noct-meta-row"><span>N°${String(k + 1).padStart(2, '0')}</span><span>${esc(v.title)}</span></span><span class="noct-img-wrap">${D.pic(p)}</span></a>
       <h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3>
-      <p class="noct-notes">${D.scentsOf(p).slice(0, 3).join(' · ')}</p>
-      <div class="noct-foot"><strong>${inr(v.price)}</strong>${D.inStock(p) ? `<button type="button" class="noct-bag-btn" data-add="${v.id}">[+] ADD TO BAG</button>` : '<span>Sold out</span>'}</div>`;
+      <p class="noct-notes">${esc((D.notesOf(p).map((n) => n.name).slice(0, 3).join(' · ')) || D.scentsOf(p).slice(0, 3).join(' · '))}</p>
+      <div class="noct-foot"><strong>${inr(v.price)}</strong>${p.soon ? `<a class="noct-bag-btn" href="${D.orderLink(p)}" target="_blank" rel="noopener">ORDER ON WHATSAPP</a>` : D.inStock(p) ? `<button type="button" class="noct-bag-btn" data-add="${v.id}">[+] ADD TO BAG</button>` : '<span>Sold out</span>'}</div>`;
   }
   const stage = $('singleSlideStage');
   function drawSlide(i, dir) {
@@ -58,18 +58,19 @@
     if (!dir) return;
     stage.classList.remove('is-sliding-next', 'is-sliding-prev'); void stage.offsetWidth; stage.classList.add('is-sliding-' + dir);
   }
-  let timer;
+  let timer; const mouse = matchMedia('(hover:hover)').matches;      // a finger leaves "hover" and focus behind, so only a real mouse or keyboard holds the slider
   function auto() {
     clearInterval(timer); if (D.calm || P.length < 2) return;
     timer = setInterval(() => {
       const s = $('sliderSection'), r = s.getBoundingClientRect();
-      if (!document.hidden && r.top < innerHeight * .8 && r.bottom > 140 && !s.matches(':hover') && !s.contains(document.activeElement)) drawSlide(idx + 1, 'next');
+      if (!document.hidden && r.top < innerHeight * .8 && r.bottom > 140 && !(mouse && stage.matches(':hover')) && !s.querySelector(':focus-visible')) drawSlide(idx + 1, 'next');
     }, 5200);
   }
   const go = (i, dir) => { drawSlide(i, dir); auto(); };
   $('sliderPrevBtn').onclick = () => go(idx - 1, 'prev');
   $('sliderNextBtn').onclick = () => go(idx + 1, 'next');
   $('slideDotsRow').onclick = (e) => { const b = e.target.closest('[data-dot]'); if (b) go(+b.dataset.dot, +b.dataset.dot < idx ? 'prev' : 'next'); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-jump]'); if (!b || !P.length) return; e.preventDefault(); go(+b.dataset.jump, 'next'); $('sliderSection').scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth' }); });
   let tx = 0, ty = 0;
   stage.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
   stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (P.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); }, { passive: true });

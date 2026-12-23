@@ -11,7 +11,7 @@
 .drawer-links a{font-size:1.35rem;padding:3px 0}.drawer-links a[aria-current]{color:var(--gold)}
 .nav-drawer-panel{overflow-y:auto}
 .nav-drawer-top button,.close-btn{width:44px;height:44px;font-size:1.05rem}
-.ing-card{cursor:default}
+.ing-card{cursor:pointer}
 .noct-frame{display:block}.noct-meta-row,.noct-img-wrap{display:flex}.noct-img-wrap img{flex:1;min-width:0}
 .noct-bag-btn{padding:10px 0}.noct-img-wrap .no-pic{min-height:0}
 .slide-dot{height:24px;background:none;position:relative}.slide-dot::after{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.35)}.slide-dot.active{background:none}.slide-dot.active::after{background:var(--gold)}
@@ -81,3 +81,8 @@
 .detail-cta-stack{align-items:center}.detail-cta-stack>*{min-height:46px;height:46px;padding-block:0;border-radius:999px;white-space:nowrap}
 .btn-pine-pill{display:inline-flex;align-items:center;justify-content:center}
 .manifesto-story-col .ed-h2{font:500 clamp(2rem,4vw,3.2rem)/1.08 var(--font-serif);margin-bottom:16px}.manifesto-story-col .ed-h2 em{color:var(--gold-deep)}
+a.p-btn-buy,a.noct-bag-btn{display:inline-flex;align-items:center;text-decoration:none}.detail-purchase-row a.btn-black-pill{flex:1;text-align:center}
+/* bottles cut out of their background: same look as home-motion.css gives to img/bottles */
+.noct-img-wrap img.cutout{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,#8a4524,#260f0c 72%)}
+.p-thumb img.cutout,.detail-img-box img.cutout{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,#fffaf1,#efd9bd 80%)}
+.cart-row-card img.cutout{object-fit:contain;background:#f6e5d0}
