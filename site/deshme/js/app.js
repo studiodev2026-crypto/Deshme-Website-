@@ -165,6 +165,7 @@
         <div class="hdr-nav-right">
           <a class="hdr-icon" href="/collections/all?focus=search" aria-label="Search">${icon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</a>
           <a class="hdr-icon" href="/collections/all?saved=1" aria-label="Wishlist">${icon('<path d="M12 21s-7-4.5-9-9.5C1.2 7.2 4.5 3.5 8.4 4.500 10.3 5 11.400 6.200 12 7.500c.6-1.300 1.700-2.500 3.600-3 3.900-1 7.200 2.700 5.400 7-2 5-9 9.500-9 9.500Z"/>')}<span class="mini-dot" id="wishlistCount" hidden></span></a>
+          <a class="hdr-icon" href="/account" aria-label="Your profile">${icon('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>')}</a>
           <button type="button" class="hdr-icon" id="openCartDrawerBtn" data-open-bag aria-label="Bag">${icon('<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/>')}<span class="mini-dot gold" id="cartCount" hidden></span></button>
         </div>
       </div></header>`;
@@ -219,7 +220,7 @@
     });
   }
   function drawMenu() {
-    const links = [['/', 'Home'], ['/collections/all', 'Collection'], ...(DATA?.collections || []).slice(0, 4).map((c) => ['/collections/' + c.handle, c.title]), ['/pages/about', 'Our Story'], ['/pages/contact', 'Contact'], [TRACK, 'Track Order']];
+    const links = [['/', 'Home'], ['/collections/all', 'Collection'], ...(DATA?.collections || []).slice(0, 4).map((c) => ['/collections/' + c.handle, c.title]), ['/account', 'My Profile'], ['/pages/about', 'Our Story'], ['/pages/contact', 'Contact'], [TRACK, 'Track Order']];
     $('menuLinks').innerHTML = links.map(([h, t], i) => `<a href="${esc(h)}"${h === location.pathname ? ' aria-current="page"' : ''}${h === TRACK ? ' target="_blank" rel="noopener"' : ''}>${String(i + 1).padStart(2, '0')} / ${esc(t)}</a>`).join('');
   }
   let opener = null;
