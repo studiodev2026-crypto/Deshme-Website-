@@ -1,16 +1,15 @@
 /* The look of the owner's reference video: ivory pages, black rooms, champagne gold, pine buttons, navy footer. Loads last. */
 em{color:inherit}
 
-/* header: see-through; the logo is black on light sections and white on dark ones, with a gold apostrophe */
-.parfs-header .center-brand-link{color:var(--black)}
-.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#fff}
-.logo-tick{fill:var(--gold)}
+/* the owner's logo: always his artwork, always this red. The header itself is see-through */
+:root{--logo:#FF3131}
+.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:var(--logo)}
 .hdr-icon .mini-dot{background:var(--gold);color:var(--black)}
 
-/* opening curtain */
-.pre-curtain{background:#070707}.pre-curtain-left,.pre-curtain-right{border-color:rgba(255,255,255,.07)}
-.pre-wordmark{font:400 clamp(2.6rem,5vw,3.6rem)/1 var(--font-serif);letter-spacing:.14em;color:var(--gold);margin-bottom:20px}
-.pre-bar{background:rgba(196,164,124,.2);height:1px}.pre-box small{color:#A9A49C;font-weight:500;letter-spacing:.24em}
+/* opening curtain: the owner's logo card */
+.pre-curtain{background:#E3E2DD}.pre-curtain-left,.pre-curtain-right{border:0}
+.pre-wordmark{color:var(--logo);margin:0}.pre-svg{width:min(74vw,520px);height:auto}
+.pre-est{display:block;width:min(17vw,120px);height:auto;margin:clamp(56px,11vw,96px) auto 0;color:var(--logo)}.pre-bar{display:none}
 
 /* hero slider: the fruit slider, on the video's ivory wall with its lettering */
 #hero #stage,#hero #stage.lt{background:linear-gradient(110deg,#EDE7DD,#F7F4EE 55%,#F0EBE3);color:var(--espresso)}
@@ -25,7 +24,7 @@ em{color:inherit}
 .scroll-velocity-ribbon{background:var(--pine);color:#fff}.scroll-velocity-ribbon i{color:var(--gold)}
 
 /* signature bottle */
-.spotlight-bottle-wrap{z-index:2;mix-blend-mode:normal}.spotlight-wordmark{z-index:0;color:#C2A886;letter-spacing:.09em}
+.spotlight-bottle-wrap{z-index:2;mix-blend-mode:normal}.spotlight-wordmark{z-index:0;color:var(--logo);width:min(1040px,92vw)}.spotlight-wordmark svg{display:block;width:100%;height:auto}
 .parfs-spotlight .callout-pin small{color:#A08158}
 .ing-card{background:#F5F3EE}.ing-card:hover{background:#fff}.ing-icon{color:#B08D5D}.ing-link{font-family:var(--font-serif);font-style:italic;font-size:1rem}
 .ing-caption{text-align:center;font-size:.74rem;letter-spacing:.2em;color:var(--stone-muted);margin-top:32px}
@@ -94,7 +93,7 @@ em{color:inherit}
 .parfs-footer{background:var(--footer-slate);color:#D5D8DC}
 .parfs-footer h4{color:#B79A72}
 .foot-legal{color:#B9BEC6}.sub-wa{color:var(--footer-gold)}
-.giant-serif-footer{color:var(--footer-gold)}
+.parfs-giant-footer-logo{padding:20px 0 34px}.foot-svg{display:block;width:min(860px,88%);height:auto;margin:0 auto;color:var(--logo)}
 .ask-dot{background:var(--gold);color:var(--black)}
 @media(max-width:640px){.col-hero-band{padding-top:84px}.col-head{gap:14px}.col-head .shop-bar{width:100%}.mz-cp{right:20px}.mz-in p{padding-right:64px}}
 .help-tile .btn-wa{background:#fff;color:var(--black);border-color:#fff}
