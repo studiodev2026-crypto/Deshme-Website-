@@ -1,4 +1,4 @@
-/* Profile page (/account): Login button -> mobile number -> OTP on the rope -> name, orders and tracking. Server side: backend/app/Theme/AccountFront.php */
+/* Profile page (/account): mobile number -> OTP on the rope -> name, orders and tracking. Server side: backend/app/Theme/AccountFront.php */
 (() => {
   const { $, esc, inr, waLink, toast, calm } = window.Deshme, box = $('acc');
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -18,30 +18,23 @@
   const say = (text) => { const e = $('acErr'); e.textContent = text; e.hidden = !text; };
   const help = (text, label) => `<a class="ac-link" href="${esc(waLink(text))}" target="_blank" rel="noopener">${label}</a>`;
 
-  /* The login stands in the same room as the home slider: ivory wall, gold floor, the bottle. The room stays while the steps change. */
-  const NOTES = ['flower0', 'pod0', 'blood0', 'cinnamon0', 'flower1', 'anise0'];
+  /* ---------- login: the big red name behind the bottle. The picture stays while the steps change ---------- */
   function room(step, html) {
     clearInterval(timer); let s = box.querySelector('.ac-stage');
     if (!s) {
-      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-floor"></div><div class="ac-scene" aria-hidden="true"><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt="">${NOTES.map((n, i) => `<img class="ac-note n${i}" src="/deshme/img/notes/${n}.webp" alt="">`).join('')}</div><div class="ac-body"></div></section>`;
+      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-scene" aria-hidden="true"><div class="ac-name">${document.querySelector('.center-brand-link svg').outerHTML}</div><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt=""></div><div class="ac-body"></div></section>`;
       s = box.firstElementChild;
     }
     s.className = 'ac-stage ' + step; s.lastElementChild.innerHTML = html; if (scrollY > 60) scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  /* ---------- 1. not logged in: a round picture and one button ---------- */
+  /* ---------- 1. mobile number ---------- */
   function guest() {
-    room('guest', `<div class="ac-in">${face}<h1>Your <em>profile</em></h1><p>See your orders and track your parcel.</p>
-      ${loginOpen ? '<button type="button" class="ac-pine" id="acLogin">Login</button>' : `<p>Login opens soon. Until then we will gladly check your order on WhatsApp.</p>${help("Hi d'eshme, where is my order? Order number:", 'Track my order on WhatsApp')}`}</div>`);
-    window.DeshmeFace($('acFace')); if ($('acLogin')) $('acLogin').onclick = askPhone;
-  }
-
-  /* ---------- 2. mobile number ---------- */
-  function askPhone() {
-    room('phone', `<form class="ac-in" novalidate><h1>Welcome <em>to d'eshme</em></h1><p>Enter your mobile number. We will send you a 6-digit OTP.</p>
+    if (!loginOpen) return room('phone', `<div class="ac-in"><h1>Welcome</h1><p>Login opens soon. Until then we will gladly check your order on WhatsApp.</p><a class="ac-pine" href="${esc(waLink("Hi d'eshme, where is my order? Order number:"))}" target="_blank" rel="noopener">Track my order on WhatsApp</a></div>`);
+    room('phone', `<form class="ac-in" novalidate><h1>Welcome <em>back</em></h1><p>Enter your mobile number to see your orders.</p>
       <label for="acPhone">Mobile number</label><div class="ac-phone"><span>+91</span><input id="acPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(phone)}"></div>
-      <p class="ac-err" id="acErr" role="alert" hidden></p><button class="ac-pine" id="acSend">Send OTP</button><button type="button" class="ac-link" id="acBack">Back</button></form>`);
-    $('acPhone').focus({ preventScroll: true }); $('acBack').onclick = guest; $('acPhone').oninput = () => say('');
+      <p class="ac-err" id="acErr" role="alert" hidden></p><button class="ac-pine" id="acSend">Send OTP</button></form>`);
+    $('acPhone').oninput = () => say('');
     box.querySelector('form').onsubmit = async (e) => {
       e.preventDefault(); phone = $('acPhone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
       if (!/^[6-9]\d{9}$/.test(phone)) return say('Enter your 10-digit mobile number.');
@@ -50,16 +43,16 @@
     };
   }
 
-  /* ---------- 3. the OTP on the rope ---------- */
+  /* ---------- 2. the OTP on the rope ---------- */
   function askCode(seconds) {
     room('otp', `<div class="ac-head ac-in"><h1>Enter <em>the OTP</em></h1><p>Sent to <b>+91 ${esc(phone.slice(0, 5) + ' ' + phone.slice(5))}</b> <button type="button" class="ac-link in" id="acEdit">Change</button></p></div>
       ${calm ? '' : '<canvas class="ac-rope" id="acRope" width="360" height="350" aria-hidden="true"></canvas>'}
-      <div class="ac-tray"><img class="l" src="/deshme/img/bottles/golden.webp" alt=""><img class="r" src="/deshme/img/bottles/ruby.webp" alt=""><p class="ac-say" id="acSay" role="status">Type the 6 digits</p>
+      <div class="ac-tray"><p class="ac-say" id="acSay" role="status">Type the 6 digits</p>
       <div class="ac-code"><input id="acCode" aria-label="6-digit OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6">${'<i aria-hidden="true"></i>'.repeat(6)}</div>
       <button type="button" class="ac-link" id="acAgain" disabled></button></div>`);
     const input = $('acCode'), rope = calm ? null : window.DeshmeRope($('acRope')), tell = (text, cls = '') => { if (!input.isConnected) return; $('acSay').textContent = text; $('acSay').className = 'ac-say ' + cls; };
     let busy = false; input.focus({ preventScroll: true });
-    const cells = () => box.querySelectorAll('.ac-code i').forEach((c, i) => { c.textContent = input.value[i] || ''; c.classList.toggle('on', i === Math.min(5, input.value.length)); }); cells(); $('acEdit').onclick = askPhone;
+    const cells = () => box.querySelectorAll('.ac-code i').forEach((c, i) => { c.textContent = input.value[i] || ''; c.classList.toggle('on', i === Math.min(5, input.value.length)); }); cells(); $('acEdit').onclick = guest;
     const count = (n) => { clearInterval(timer); const b = $('acAgain'), draw = () => { b.disabled = n > 0; b.textContent = n > 0 ? `Resend OTP in ${n}s` : 'Resend OTP'; if (n-- <= 0) clearInterval(timer); }; draw(); timer = setInterval(draw, 1000); };
     count(seconds);
     $('acAgain').onclick = async () => { $('acAgain').disabled = true; try { const r = await api('otp', { phone }); tell('A new OTP is on its way'); count(r.wait || 30); } catch (err) { tell(err.message, 'bad'); count(10); } };
@@ -74,7 +67,7 @@
     };
   }
 
-  /* ---------- 4. logged in ---------- */
+  /* ---------- 3. logged in ---------- */
   const STEPS = ['Ordered', 'Packed', 'Shipped', 'Out for delivery', 'Delivered'];
   const stepOf = (o) => o.status === 'delivered' ? 4 : o.out ? 3 : ({ packed: 1, shipped: 2 }[o.status] || 0);
   const day = (s) => { const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
