@@ -4,6 +4,8 @@
  * The deploy runs it. It works once: a note in site_settings stops it from adding a perfume again that the owner
  * has since deleted. A product that already has the same web address is never changed.
  *
+ * The first run also turns the checkout gift (Rs. 140 for 20 ml) off, as the owner asked on 23 Dec 2026: these perfumes
+ * are 20 ml and would be sold as that gift. It can be turned on again in Admin > Orders > Settings.
  * The photos are copied from deshme/img/bottles (no download).
  *
  *   php bin/add-signature-perfumes.php
@@ -26,12 +28,18 @@ use App\Services\ProductCsv;
 
 const DONE = 'deshme_signature_perfumes_added';
 
+Orders::ensure();       // adds the product columns that a new database does not have yet
+
+if (!Database::value('SELECT svalue FROM site_settings WHERE skey = ?', ['deshme_gift_turned_off'])) {
+    Orders::set('gift.on', '0');
+    Database::execute('INSERT INTO site_settings (skey, svalue) VALUES (?, ?)', ['deshme_gift_turned_off', date('c')]);
+    echo "Checkout gift: turned off.\n";
+}
+
 if (Database::value('SELECT svalue FROM site_settings WHERE skey = ?', [DONE])) {
     echo "Signature perfumes: already done before.\n";
     exit(0);
 }
-
-Orders::ensure();       // adds the product columns that a new database does not have yet
 
 $list = [];
 $pics = [];
