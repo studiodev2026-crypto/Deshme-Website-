@@ -35,7 +35,7 @@ const stage=$('#stage'),scene=$('#scene'),RATIO=861/348;
 const add=(c,h,to=scene)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;to.append(e);return e};
 const B=P.map(p=>({e:add('b',`<img src="${esc(p.img)}" alt="${esc(p.a+' '+p.b)} bottle">`)}));
 const letters=s=>[...s].map(c=>`<b>${c===' '?'&nbsp;':esc(c)}</b>`).join('');
-const X=[...P,END].map((p,i)=>{const h=i?'h2':'h1',e=add('t',`<${h} aria-label="${esc(p.a+' '+p.b)}"><span>${letters(p.a)}</span><span>${letters(p.b)}</span></${h}>`+(i<N?`<p>${esc(p.d)}</p><div class="buy">`+(p.p?`<a href="${esc(p.p.url)}">${esc(p.cta)}</a><div><strong>${fmt(p.p.price)}</strong><small>${esc(p.p.variant)}</small></div>`:`<a href="/collections/all">Explore the collection</a>`)+`</div>`:`<p>Pick the one that feels like you.</p><div class="buy"><a href="/collections/all">Shop the collection</a></div>`),stage);e.style.color=p.lt?'#2b1504':'#fff';return{e,b:[...e.querySelectorAll('b')],r:[...e.children].slice(1)}});
+const X=[...P,END].map((p,i)=>{const h=i?'h2':'h1',e=add('t',`<${h} aria-label="${esc(p.a+' '+p.b)}"><span>${letters(p.a)}</span><span>${letters(p.b)}</span></${h}>`+(i<N?`<p>${esc(p.d)}</p><div class="buy">`+(p.p?`<a href="${esc(p.p.url)}">${esc(p.cta)}</a><div><strong>${fmt(p.p.price)}</strong><small>${esc(p.p.variant)}</small></div>`:`<a href="/collections/all">Explore the collection</a>`)+`</div>`:`<p>Pick the one that feels like you.</p><div class="buy"><a href="/collections/all">Shop the collection</a></div>`),stage);return{e,b:[...e.querySelectorAll('b')],r:[...e.children].slice(1)}});
 $('#prog').innerHTML=P.map((p,i)=>`<button data-s="${i}" aria-label="${esc(p.a+' '+p.b)}"><i><u></u></i></button>`).join('');
 const U=[...document.querySelectorAll('#prog u')];
 

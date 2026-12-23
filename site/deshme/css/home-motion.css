@@ -1,9 +1,12 @@
 /* d'eshme home motion: palette around the fixed logo red #FF2E23, opening-bottle section, fruit-rain hero.
    Load after styles.css. */
 :root{
-  --alabaster:#FBF1E3; --cream-reviews:#F6E5D0; --beige:#EFD9BD; --beige-line:#E3C9A8;
-  --black:#1F0C09; --espresso:#2A110C; --footer-slate:#1F0C09; --stone-muted:#6E4A3C;
-  --blush:#FBE2DA; --wood:#35130B; --honey:#F2C67E;
+  /* the two colours of the logo; ink is the same red, darker, only for small text so it stays readable */
+  --paper:#E3E2DD; --red:#FF3131; --ink:#8F0D10;
+  --alabaster:var(--paper); --cream-reviews:var(--paper); --beige:var(--paper); --white:var(--paper); --blush:var(--paper); --honey:var(--paper);
+  --beige-line:rgba(255,49,49,.35); --black:var(--ink); --espresso:var(--ink); --footer-slate:var(--red); --stone-muted:var(--ink); --wood:var(--red);
+  --gold:var(--red); --gold-deep:var(--ink); --footer-gold:var(--paper);
+  --font-serif:'Bebas Neue','Arial Narrow',sans-serif; --font-script:var(--font-sans);
 }
 body{font-variant-numeric:lining-nums}
 #appMain h1,#appMain h2,#appMain h3,#appMain strong{font-variant-numeric:lining-nums}
@@ -11,42 +14,42 @@ body{font-variant-numeric:lining-nums}
 /* header: see-through everywhere, rules are in shop-pages.css */
 .parfs-header{transition:color .3s}
 body.in-zoom .parfs-header{filter:none}
-.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#FF2E23}
+.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:rgb(255,49,49)}
 .hdr-icon{width:40px;height:40px}
 
 /* section colours follow the new palette */
-.nocturne-section{background:var(--wood)}
-.noct-card{background-color:var(--black)}
-.reviews-watermark{color:var(--black)}
-.scent-backdrop-scrim{background:rgba(31,12,9,.6)}
-.scroll-velocity-ribbon{background:var(--black)}
+.nocturne-section{background:rgb(255,49,49)}
+.noct-card{background-color:rgb(255,49,49)}
+.reviews-watermark{color:rgb(143,13,16)}
+.scent-backdrop-scrim{background:rgba(255,49,49,0.6)}
+.scroll-velocity-ribbon{background:rgb(255,49,49)}
 .spotlight-wordmark{color:var(--beige-line)}
 
 /* small labels were 9-10px */
 .parfs-kicker,.ing-card h4,.ing-caption,.callout-pin small,.callout-pin strong,.ritual-chrome,.sl-text-btn,.noct-bag-btn,.reviews-pager button,.paper-review small,.sf-opt,.parfs-foot-right a,.foot-contact-col a,.foot-bot,.maison-sub-box small,.manifesto-plaque small,.manifesto-taglines span,.parfs-rect-btn,.scroll-velocity-ribbon span{font-size:13px;letter-spacing:.06em}
-.parfs-spotlight .callout-pin small,.reviews-linger-band .sig-script,.manifesto-plaque small,.manifesto-taglines span,.sf-result strong{color:var(--gold-deep)}
+.parfs-spotlight .callout-pin small,.reviews-linger-band .sig-script,.manifesto-plaque small,.manifesto-taglines span,.sf-result strong{color:rgb(143,13,16)}
 .noct-card.flank{opacity:.72}
 
 /* ---------- shared ---------- */
 .mz-cp{position:absolute;z-index:20;left:max(36px,calc(50% - 624px));bottom:clamp(30px,7vh,72px);max-width:min(400px,calc(100% - 72px));text-align:left}
 .mz-cp h1,.mz-cp h2{font:500 clamp(32px,3.7vw,54px)/1.02 var(--font-serif);text-wrap:balance}
 .mz-cp p{margin:10px 0 18px;font-size:16px;line-height:1.5}
-.mz-btn{display:inline-block;background:#FF2E23;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
-.mz-btn:hover{background:#D41C12;transform:translateY(-2px)}
-.mz-btn:focus-visible{outline:3px solid #FF2E23;outline-offset:3px}
+.mz-btn{display:inline-block;background:rgb(255,49,49);color:rgb(227,226,221);font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
+.mz-btn:hover{background:rgb(255,49,49);transform:translateY(-2px)}
+.mz-btn:focus-visible{outline:3px solid rgb(255,49,49);outline-offset:3px}
 
 .mz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
 /* ---------- opening bottle ---------- */
-.mz-ana{position:relative;height:420vh;background:var(--black);color:#fff;overflow:visible!important}
-.mz-ana .mz-stage{background:radial-gradient(circle at 50% 48%,#6b2a12 0,#35130b 26%,var(--black) 58%)}
+.mz-ana{position:relative;height:420vh;background:rgb(255,49,49);color:rgb(227,226,221);overflow:visible!important}
+.mz-ana .mz-stage{background:radial-gradient(circle at 50% 48%,rgb(255,49,49) 0,rgb(255,49,49) 26%,rgb(255,49,49) 58%)}
 .mz-rig{position:absolute;left:50%;top:51%;width:0;height:0}
 .mz-rig img{position:absolute;max-width:none;transform-origin:0 0;will-change:transform}
 .mz-note{position:absolute;width:min(300px,28vw)}
 .mz-note.l{right:calc(50% + 190px);text-align:right}.mz-note.r{left:calc(50% + 190px)}
 .mz-note b{display:block;font:500 clamp(24px,2.4vw,34px)/1.05 var(--font-serif)}
 .mz-note span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
-.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:#FF2E23}
+.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:rgb(255,49,49)}
 .mz-note.l s{left:calc(100% + 16px);transform-origin:100% 0}.mz-note.r s{right:calc(100% + 16px);transform-origin:0 0}
 
 @media(max-width:800px){
@@ -95,9 +98,9 @@ body.in-zoom .parfs-header{filter:none}
 @media(min-width:900px){#hero #prog{right:230px}}
 
 /* ---------- cut-out bottle photos inside photo frames ---------- */
-.noct-img-wrap img[src*="bottles/"]{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,#8a4524,#260f0c 72%)}
-.p-thumb img[src*="bottles/"],.detail-img-box img[src*="bottles/"]{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,#fffaf1,#efd9bd 80%)}
-.cart-row-card img[src*="bottles/"],.drawer-body img[src*="bottles/"]{object-fit:contain;background:#f6e5d0}
+.noct-img-wrap img[src*="bottles/"]{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,rgb(255,49,49),rgb(255,49,49) 72%)}
+.p-thumb img[src*="bottles/"],.detail-img-box img[src*="bottles/"]{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,rgb(227,226,221),rgb(227,226,221) 80%)}
+.cart-row-card img[src*="bottles/"],.drawer-body img[src*="bottles/"]{object-fit:contain;background:rgb(227,226,221)}
 .spotlight-bottle-wrap img{mix-blend-mode:normal;filter:none;width:auto;height:min(430px,52vh);margin:auto;object-fit:contain}
 
 /* inner pages: .page-pad and the product grid had wiped out the side padding of .container */
