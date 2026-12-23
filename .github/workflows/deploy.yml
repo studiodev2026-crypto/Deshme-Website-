@@ -74,6 +74,11 @@ jobs:
           fi
           SCRIPT
 
+      - name: Add the five signature perfumes (works once, then does nothing)
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" "cd '$SITE_DIR' && php backend/bin/add-signature-perfumes.php" \
+            || echo "::warning::The signature perfumes were not all added. Add them in Admin > Products > Import."
+
       - name: Check the site answers
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://$VPS_HOST/admin/login.html" || true)

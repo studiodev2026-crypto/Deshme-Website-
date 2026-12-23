@@ -20,7 +20,6 @@
     const col = p.collections.find((h) => D.colTitle(h)), pics = p.images, notes = D.notesOf(p), on = D.wished(p.handle), n = reviews.length;
     const avg = p.rating || (n ? Math.round(reviews.reduce((s, r) => s + r.rating, 0) / n * 10) / 10 : 0), total = p.reviews || n;
     const others = data.products.filter((x) => x.handle !== p.handle).map((x) => ({ x, s: D.scentsOf(x).filter((k) => D.scentsOf(p).includes(k)) })).sort((a, b) => D.inStock(b.x) - D.inStock(a.x) || b.s.length - a.s.length).slice(0, 4);
-    const order = `<a class="btn-black-pill" href="${D.orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp · ${inr(v.price)}</a>`;
     box.innerHTML = `
       <div class="detail-breadcrumb"><a class="back-link" href="/collections/all">← Back to Collection</a>
         <span class="detail-trail"><a href="/collections/all">Collection</a>${col ? ` / <a href="/collections/${esc(col)}">${esc(D.colTitle(col))}</a>` : ''} / ${esc(p.title)}</span></div>
@@ -38,14 +37,11 @@
           ${notes.length ? `<div class="note-tiles">${notes.map((x) => `<div class="note-tile">${D.noteImg(x.art)}${x.name}</div>`).join('')}</div>` : ''}
           ${p.variants.length > 1 ? `<div class="size-row" role="group" aria-label="Size">${p.variants.map((x) => `<button type="button" class="filter-chip" data-v="${x.id}" ${x.available ? '' : 'disabled'}>${esc(x.title)} · ${x.available ? inr(x.price) : 'Sold out'}</button>`).join('')}</div>` : ''}
           <p class="free-line">✓ ${[data.shipFrom && `Free shipping above ${inr(data.shipFrom)}`, data.cod ? 'Cash on delivery' : 'UPI, card, net banking'].filter(Boolean).join(' · ')} · <a href="/pages/return-exchange">Easy returns</a></p>
-          ${p.soon ? `<div class="detail-purchase-row">${order}</div>` : ''}
-          <div class="detail-purchase-row" ${p.soon ? 'hidden' : ''}>
-            <div class="detail-qty-stepper" role="group" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="One more">+</button></div>
+          <div class="buy-grid${p.soon ? ' is-soon' : ''}">
+            ${p.soon ? '' : `<div class="detail-qty-stepper" role="group" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="One more">+</button></div>
             <button type="button" class="btn-black-pill" id="addBtn"></button>
-          </div>
-          <div class="detail-cta-stack">
-            <button type="button" class="btn-gold-pill" id="buyBtn" ${p.soon ? 'hidden' : ''}>Buy Now →</button>
-            <a class="btn-wa" href="${D.waLink(`Hello d'eshme! I have a question about ${p.title}.`)}" target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
+            <button type="button" class="btn-gold-pill" id="buyBtn">Buy Now →</button>`}
+            <a class="btn-wa" id="waBtn" target="_blank" rel="noopener">Order on WhatsApp</a>
             <button type="button" class="btn-outline-dark ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" data-label="1" aria-pressed="${on}">${on ? '♥ Saved' : '♡ Wishlist'}</button>
           </div>
         </div>
@@ -67,8 +63,11 @@
       const ok = v.available, off = D.offPct(v);
       $('price').innerHTML = inr(v.price) + (off ? ` <s>${inr(v.compare)}</s> <em>${off}% off</em>` : '');
       $('stock').className = 'stock-pill' + (ok ? '' : ' is-out'); $('stock').innerHTML = `<i></i>${ok ? 'In stock' : 'Sold out'}`;
-      $('qty').textContent = qty;
-      $('addBtn').textContent = ok ? `Add to Bag · ${inr(v.price * qty)}` : 'Sold out'; $('addBtn').disabled = $('buyBtn').disabled = !ok;
+      $('waBtn').href = D.waLink(`Hi d'eshme! I want to order ${qty} x ${p.title}${v.title ? ` (${v.title})` : ''}, ${inr(v.price * qty)}.`);
+      if (!p.soon) {
+        $('qty').textContent = qty;
+        $('addBtn').textContent = ok ? `Add to Bag · ${inr(v.price * qty)}` : 'Sold out'; $('addBtn').disabled = $('buyBtn').disabled = !ok;
+      }
       box.querySelectorAll('[data-v]').forEach((b) => { const x = +b.dataset.v === v.id; b.classList.toggle('active', x); b.setAttribute('aria-pressed', x); });
     }
     box.addEventListener('click', (e) => {
@@ -76,10 +75,12 @@
       if (s) { v = p.variants.find((x) => x.id === +s.dataset.v); if (v.image && main()) main().src = v.image; paint(); }
       if (t) { main().src = t.dataset.src; box.querySelectorAll('[data-src]').forEach((b) => b.classList.toggle('on', b === t)); }
     });
-    $('minus').onclick = () => { qty = Math.max(1, qty - 1); paint(); };
-    $('plus').onclick = () => { qty = Math.min(20, qty + 1); paint(); };
-    $('addBtn').onclick = (e) => { const b = e.currentTarget; b.disabled = true; D.add(v.id, qty, b).then((ok) => { paint(); if (ok) D.openBag(); }); };
-    $('buyBtn').onclick = (e) => { e.currentTarget.disabled = true; D.buyNow(v.id, qty).then(paint); };
+    if (!p.soon) {
+      $('minus').onclick = () => { qty = Math.max(1, qty - 1); paint(); };
+      $('plus').onclick = () => { qty = Math.min(20, qty + 1); paint(); };
+      $('addBtn').onclick = (e) => { const b = e.currentTarget; b.disabled = true; D.add(v.id, qty, b).then((ok) => { paint(); if (ok) D.openBag(); }); };
+      $('buyBtn').onclick = (e) => { e.currentTarget.disabled = true; D.buyNow(v.id, qty).then(paint); };
+    }
     const tilt = $('tilt');
     if (!D.calm && matchMedia('(hover:hover)').matches) {
       tilt.onpointermove = (e) => { const r = tilt.getBoundingClientRect(); tilt.style.transform = `perspective(1000px) rotateX(${(-((e.clientY - r.top) / r.height - .5) * 5).toFixed(2)}deg) rotateY(${(((e.clientX - r.left) / r.width - .5) * 6).toFixed(2)}deg)`; };
