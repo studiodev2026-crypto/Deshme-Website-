@@ -111,3 +111,13 @@ em{color:inherit}
 body:not(:has(#hero)) .parfs-header{background:var(--alabaster);color:var(--black);border-bottom:1px solid var(--beige-line);pointer-events:auto}
 body:not(:has(#hero)) .parfs-header .parfs-burger,body:not(:has(#hero)) .parfs-header .hdr-icon{color:var(--black)}
 body:not(:has(#hero)) .parfs-header .parfs-burger span{background:var(--black)}body:not(:has(#hero)) .parfs-header .hdr-icon>svg,body:not(:has(#hero)) .parfs-header .parfs-burger{filter:none}
+
+/* reviews fan, as in the owner's video: big pale words with the cards lying over them */
+.reviews-linger-band{background:#E9E4DD;padding:84px 0 76px}
+.reviews-linger-band .reviews-watermark{color:#C2B797;margin-bottom:-14px}
+.reviews-linger-band .paper-review{background:#F3EEE8;border-color:#E6DFD4}.reviews-linger-band .paper-review.center-front{background:#fff;border-color:#fff}
+.reviews-linger-band .paper-review p{min-height:70px}
+.rv-mono{display:block;margin-bottom:14px;font:italic 400 1.05rem var(--font-serif);color:#A08158}
+.paper-review small a{display:inline-block;padding:6px 4px;color:var(--gold-deep)}.paper-review small a:hover{text-decoration:underline;text-underline-offset:3px}
+.reviews-pager button{min-height:44px;padding:0 6px}
+@media(max-width:640px){.reviews-linger-band{padding:56px 0 48px}.reviews-linger-band .reviews-watermark{margin-bottom:-6px}}

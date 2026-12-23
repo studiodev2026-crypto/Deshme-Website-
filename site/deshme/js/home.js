@@ -75,13 +75,15 @@
   stage.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
   stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (P.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); }, { passive: true });
 
-  /* ---------- reviews: real published reviews from Admin > Reviews. The section stays hidden while there are none ---------- */
+  /* ---------- reviews: the real published reviews from Admin > Reviews. While there are fewer than three, cards that ask
+     for a review of a signature perfume fill the fan. They carry no stars and no customer name, so nobody takes them for a review. ---------- */
   let R = [], ri = 0;
   function drawReviews(dir) {
     const n = R.length, at = (o) => R[((ri + o) % n + n) % n];
     [['revSlotLeft', -1], ['revSlotCenter', 0], ['revSlotRight', 1]].forEach(([id, o]) => {
       const e = $(id), r = at(o); e.hidden = o !== 0 && n < 3; if (e.hidden) return;
-      e.innerHTML = `${D.starsHTML(r.rating)}<p>${esc(r.text.length > 220 ? r.text.slice(0, 219) + '…' : r.text)}</p><div class="sig-script">${esc(r.author)}</div><small>${esc(r.product)}${r.verified ? ' · Verified buyer' : ''}</small>`;
+      if (r.ask) { e.innerHTML = `<i class="rv-mono" aria-hidden="true">d’</i><p>${esc(r.text)}</p><div class="sig-script">${esc(r.ask)}</div><small><a href="${D.waLink(`Hi d'eshme! My review of ${r.ask}: `)}" target="_blank" rel="noopener">Write a review →</a></small>`; return; }
+      e.innerHTML = `<i class="rv-mono" aria-hidden="true">d’</i>${D.starsHTML(r.rating)}<p>${esc(r.text.length > 220 ? r.text.slice(0, 219) + '…' : r.text)}</p><div class="sig-script">${esc(r.author)}</div><small>${esc(r.product)}${r.verified ? ' · Verified buyer' : ''}</small>`;
     });
     $('revCounter').textContent = `${String(ri + 1).padStart(2, '0')} | ${String(n).padStart(2, '0')}`;
     document.querySelector('.reviews-pager').hidden = n < 2;
@@ -89,7 +91,9 @@
   }
   const turn = (o) => { ri = (ri + o + R.length) % R.length; drawReviews(o < 0 ? 'prev' : 'next'); };
   $('revPrevBtn').onclick = () => turn(-1); $('revNextBtn').onclick = () => turn(1);
-  fetch('/deshme/api.php?a=reviews').then((r) => (r.ok ? r.json() : {})).then((j) => { R = j.reviews || []; if (R.length) { $('reviewsLingerSection').hidden = false; drawReviews(); } }).catch(() => {});
+  const ASK = [['Ruby Spice', 'Red apple, cinnamon and soft vanilla. Have you worn it? Tell us how it felt on you.'], ['Azure Citrus', 'Lemon, lime and green leaves on sandalwood. Wearing it these days? We would love your words here.'], ['Golden Vanilla', 'Blood orange wrapped in warm vanilla. Did someone ask what you were wearing? Tell us the story.'], ['Emerald Woods', 'Fresh lime, star anise and creamy sandalwood. How long did it stay with you? Share it with us.'], ['Velvet Orchid', 'Vanilla orchid and red apple on soft sandalwood. Be the first to tell others about it.']].map(([ask, text]) => ({ ask, text }));
+  const showReviews = (list) => { R = list.length < 3 ? [...list, ...ASK] : list; ri = list.length ? 0 : 1; $('reviewsLingerSection').hidden = false; drawReviews(); };
+  fetch('/deshme/api.php?a=reviews').then((r) => (r.ok ? r.json() : {})).then((j) => showReviews(j.reviews || [])).catch(() => showReviews([]));
 
   /* ---------- scent finder: only choices that a perfume in the shop really matches ---------- */
   function drawFinder() {
