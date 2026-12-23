@@ -43,10 +43,9 @@ h1,h2,.ed-h2{line-height:.98!important}
 .ing-card h4{font:400 1.4rem/1 var(--font-serif)!important;letter-spacing:.03em!important;color:var(--red)}.ing-icon{color:var(--red)}
 .ing-link{font-family:var(--font-sans);font-style:normal}
 
-/* opening bottle: a red column behind it, the notes stay on paper */
+/* opening bottle */
 .mz-ana,.mz-ana .mz-stage{background:var(--paper);color:var(--ink)}
 .mz-note.l{right:calc(50% + 196px)}.mz-note.r{left:calc(50% + 196px)}
-.mz-ana .mz-stage::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:350px;transform:translateX(-50%);background:var(--red)}
 .mz-note b{color:var(--red)}.mz-note s{background:var(--red)}
 .mz-cp p,.mz-in p,.mz-end p{color:var(--ink)}.mz-cp h2{font-size:clamp(44px,5.4vw,84px)!important}
 .mz-btn,.mz-btn:hover{background:var(--red);color:var(--paper);border:0}
@@ -118,8 +117,7 @@ input[type=range]{accent-color:var(--red)}
 @media(max-width:800px){
  .mz-note b{font-size:27px!important}
  #hero .t h1,#hero .t h2{font-size:clamp(76px,25vw,118px)}
- .mz-ana .mz-stage::before{width:calc(2*var(--gap,80px) - 8px);bottom:max(178px,23%)}
-}
+ }
 
 body{font-synthesis:none}
 h1,h2,.ed-h2,#title{color:var(--red)!important}

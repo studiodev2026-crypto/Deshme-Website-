@@ -19,9 +19,9 @@
 .spotlight-wordmark{color:#D3BE9C!important}
 .ing-card{background:#fff;border-color:var(--beige-line)}.ing-icon{color:var(--gold-deep)}.ing-card:hover{background:var(--red)}.ing-card:hover .ing-icon{color:var(--gold)!important}
 
-/* opening bottle: black room, gold column */
-.mz-ana,.mz-ana .mz-stage{background:var(--night);color:var(--paper)}.mz-ana .mz-stage::before{background:var(--gold)}
-.mz-ana h2,.mz-ana h3,.mz-note b{color:var(--paper)!important}.mz-note b{color:var(--gold)!important}.mz-note s{background:var(--gold)}.mz-ana p,.mz-note{color:#D9D2C7}
+/* opening bottle: a soft amber glow in a black room */
+.mz-ana{background:var(--night);color:var(--paper)}.mz-ana .mz-stage{background:radial-gradient(circle at 50% 50%,#5A2410 0,#35150B 24%,#170A07 48%,var(--night) 72%);color:var(--paper)}
+.mz-ana h2,.mz-ana h3,.mz-note b{color:var(--paper)!important}.mz-note s{background:var(--gold)}.mz-ana p,.mz-note{color:#D9D2C7}
 .mz-ana .mz-btn,.mz-ana .mz-btn:hover{background:var(--gold);color:var(--red)}
 
 /* collection slider: black room, dark cards, gold details */

@@ -8,20 +8,25 @@
   const ss = (t) => (t = cl(t), t * t * (3 - 2 * t)), rg = (x, a, b) => cl((x - a) / (b - a));
   const show = (e, o) => { e.style.opacity = o; e.style.visibility = o < 0.01 ? 'hidden' : ''; };
 
-  // Opening bottle. Units are pixels of the 348 x 861 bottle photo, measured from its centre
+  // Opening bottle. Units: the closed bottle photo is 348 x 861, measured from the centre of the stage
   const imgs = $$('.mz-rig img', ana), notes = $$('.mz-note', ana), intro = $('.mz-in', ana), end = $('.mz-end', ana);
-  const PART = { open: [-174, -430, 348, 150], cap: [-174, -430, 348, -150], pump: [-45, -313, 90.5, 18], whole: [-174, -430, 348, 0] }; // x, y closed, width, y shift when open
+  // each part: [x, y, width] inside the closed bottle, then taken apart
+  const PART = {
+    cap: [[-151, -443, 302], [-115, -603, 230]], pump: [[-52, -300, 110], [-52, -381, 110]],
+    ball: [[-95, 20, 187], [-95, -89, 187]], glass: [[-192, -255, 386], [-132, 124, 266]],
+  };
   function runAna(p, t) {
-    const small = innerWidth <= 800, u = innerHeight * (small ? 0.58 : 0.8) / 1160;
-    const e = Math.min(ss(rg(p, 0.1, 0.34)), 1 - ss(rg(p, 0.72, 0.92)));
-    imgs.forEach((m) => {
-      const k = m.dataset.k, g = PART[k], bob = calm ? 0 : e * Math.sin(t * 1.2 + g[3]) * 4;
-      m.style.visibility = (k === 'whole') === e < 0.004 ? '' : 'hidden';
-      m.style.width = g[2] * u + 'px';
-      m.style.transform = `translate(${g[0] * u}px,${(g[1] + g[3] * e) * u + bob}px)`;
+    const small = innerWidth <= 800, u = innerHeight * (small ? 0.58 : 0.78) / 1186;
+    const f = Math.min(ss(rg(p, 0.07, 0.15)), 1 - ss(rg(p, 0.87, 0.94)));   // photo of the closed bottle fades into the four parts
+    const e = Math.min(ss(rg(p, 0.12, 0.34)), 1 - ss(rg(p, 0.72, 0.88)));   // the parts move apart and back
+    imgs.forEach((m, i) => {
+      const k = m.dataset.k;
+      if (k === 'whole') { m.style.width = 348 * u + 'px'; m.style.transform = `translate(${-174 * u}px,${-430 * u}px)`; return show(m, 1 - f); }
+      const [a, b] = PART[k], v = a.map((n, j) => (n + (b[j] - n) * e) * u), bob = calm ? 0 : e * Math.sin(t * 1.2 + i * 1.7) * 4;
+      m.style.width = v[2] + 'px'; m.style.transform = `translate(${v[0]}px,${v[1] + bob}px)`; show(m, cl(f * 2));
     });
     const mid = innerHeight * (small ? 0.45 : 0.51);
-    if (small) ana.style.setProperty('--gap', 174 * u + 12 + 'px');
+    if (small) ana.style.setProperty('--gap', 120 * u + 16 + 'px');
     notes.forEach((n, i) => {
       const a = rg(p, 0.32 + i * 0.07, 0.39 + i * 0.07) * (1 - rg(p, 0.7, 0.75)), side = n.classList.contains('l') ? -1 : 1;
       n.style.top = mid + n.dataset.y * u - 18 + 'px'; n.style.setProperty('--w', 174 - n.dataset.h * u + 'px');
