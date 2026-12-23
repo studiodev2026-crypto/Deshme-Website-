@@ -75,7 +75,7 @@
   $('sortSelect').addEventListener('change', (e) => { f.sort = e.target.value; render(); });
   document.addEventListener('deshme:wish', () => { if (f.saved) render(); });
   addEventListener('popstate', () => { fromPath(); f.saved = new URLSearchParams(location.search).get('saved') === '1'; render(); });
-  $('shopFilters').open = innerWidth > 900;
+  $('shopFilters').open = false;
   fromPath();
   D.load().then((d) => { data = d; render(); });
 })();

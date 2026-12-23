@@ -1,13 +1,10 @@
-/* d'eshme home motion: palette around the fixed logo red #FF2E23, opening-bottle section, fruit-rain hero.
+/* d'eshme home motion: palette, opening-bottle section, fruit-rain hero.
    Load after styles.css. */
 :root{
-  /* colours from the owner's reference video: ivory, black, champagne gold, pine green, navy.
-     --red and --paper keep their old names: --red is the main dark, --paper the main light. The logo red is --logo. */
-  --logo:#FF3131; --paper:#F1EDE6; --red:#12100F; --ink:#2B2723; --night:#070708; --pine:#0F4F3C; --navy:#202A36;
-  --alabaster:var(--paper); --cream-reviews:#E8E4DF; --beige:#E6DDCF; --white:#fff; --blush:var(--paper); --honey:#D9BE97;
-  --beige-line:#D8CCB9; --black:#12100F; --espresso:#1A1614; --footer-slate:var(--navy); --stone-muted:#5F574E; --wood:var(--night);
-  --gold:#C4A47C; --gold-deep:#80603A; --footer-gold:var(--gold);
-  --font-serif:'Bebas Neue','Arial Narrow',sans-serif; --font-script:var(--font-sans);
+  /* colours of the owner's reference video */
+  --alabaster:#F3EEE8; --cream-reviews:#E9E4DF; --beige:#E9E0D2; --beige-line:#DDD3C4;
+  --black:#060607; --espresso:#1A1613; --footer-slate:#212936; --footer-gold:#D9C09A; --stone-muted:#625A51;
+  --gold:#C4A47C; --gold-deep:#80603A; --pine:#0F4B3C; --blush:#EFE7DA; --wood:#060607; --honey:#D9BE97;
 }
 body{font-variant-numeric:lining-nums}
 #appMain h1,#appMain h2,#appMain h3,#appMain strong{font-variant-numeric:lining-nums}
@@ -15,42 +12,42 @@ body{font-variant-numeric:lining-nums}
 /* header: see-through everywhere, rules are in shop-pages.css */
 .parfs-header{transition:color .3s}
 body.in-zoom .parfs-header{filter:none}
-.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:rgb(138,104,60)}
+.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#C4A47C}
 .hdr-icon{width:40px;height:40px}
 
 /* section colours follow the new palette */
-.nocturne-section{background:rgb(18,16,15)}
-.noct-card{background-color:rgb(18,16,15)}
-.reviews-watermark{color:rgb(22,19,16)}
-.scent-backdrop-scrim{background:rgba(18,16,15,0.6)}
-.scroll-velocity-ribbon{background:rgb(18,16,15)}
+.nocturne-section{background:var(--wood)}
+.noct-card{background-color:var(--black)}
+.reviews-watermark{color:var(--black)}
+.scent-backdrop-scrim{background:rgba(8,6,4,.5)}
+.scroll-velocity-ribbon{background:var(--black)}
 .spotlight-wordmark{color:var(--beige-line)}
 
 /* small labels were 9-10px */
 .parfs-kicker,.ing-card h4,.ing-caption,.callout-pin small,.callout-pin strong,.ritual-chrome,.sl-text-btn,.noct-bag-btn,.reviews-pager button,.paper-review small,.sf-opt,.parfs-foot-right a,.foot-contact-col a,.foot-bot,.maison-sub-box small,.manifesto-plaque small,.manifesto-taglines span,.parfs-rect-btn,.scroll-velocity-ribbon span{font-size:13px;letter-spacing:.06em}
-.parfs-spotlight .callout-pin small,.reviews-linger-band .sig-script,.manifesto-plaque small,.manifesto-taglines span,.sf-result strong{color:rgb(22,19,16)}
+.parfs-spotlight .callout-pin small,.reviews-linger-band .sig-script,.manifesto-plaque small,.manifesto-taglines span,.sf-result strong{color:var(--gold-deep)}
 .noct-card.flank{opacity:.72}
 
 /* ---------- shared ---------- */
 .mz-cp{position:absolute;z-index:20;left:max(36px,calc(50% - 624px));bottom:clamp(30px,7vh,72px);max-width:min(400px,calc(100% - 72px));text-align:left}
 .mz-cp h1,.mz-cp h2{font:500 clamp(32px,3.7vw,54px)/1.02 var(--font-serif);text-wrap:balance}
 .mz-cp p{margin:10px 0 18px;font-size:16px;line-height:1.5}
-.mz-btn{display:inline-block;background:rgb(18,16,15);color:rgb(241,237,230);font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
-.mz-btn:hover{background:rgb(18,16,15);transform:translateY(-2px)}
-.mz-btn:focus-visible{outline:3px solid rgb(196,164,124);outline-offset:3px}
+.mz-btn{display:inline-block;background:#C4A47C;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
+.mz-btn:hover{background:#A98A60;transform:translateY(-2px)}
+.mz-btn:focus-visible{outline:3px solid #C4A47C;outline-offset:3px}
 
 .mz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
 /* ---------- opening bottle ---------- */
-.mz-ana{position:relative;height:420vh;background:rgb(18,16,15);color:rgb(241,237,230);overflow:visible!important}
-.mz-ana .mz-stage{background:radial-gradient(circle at 50% 48%,rgb(18,16,15) 0,rgb(18,16,15) 26%,rgb(18,16,15) 58%)}
+.mz-ana{position:relative;height:420vh;background:var(--black);color:#fff;overflow:visible!important}
+.mz-ana .mz-stage{background:radial-gradient(circle at 50% 48%,#4A2412 0,#0A0908 26%,var(--black) 58%)}
 .mz-rig{position:absolute;left:50%;top:51%;width:0;height:0}
 .mz-rig img{position:absolute;max-width:none;transform-origin:0 0;will-change:transform}
 .mz-note{position:absolute;width:min(300px,28vw)}
-.mz-note.l{right:calc(50% + 190px);text-align:right}.mz-note.r{left:calc(50% + 190px)}
+.mz-note.l{right:calc(50% + 196px);text-align:right}.mz-note.r{left:calc(50% + 196px)}
 .mz-note b{display:block;font:500 clamp(24px,2.4vw,34px)/1.05 var(--font-serif)}
 .mz-note span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
-.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:rgb(18,16,15)}
+.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:#C4A47C}
 .mz-note.l s{left:calc(100% + 16px);transform-origin:100% 0}.mz-note.r s{right:calc(100% + 16px);transform-origin:0 0}
 
 @media(max-width:800px){
@@ -65,9 +62,9 @@ body.in-zoom .parfs-header{filter:none}
 /* ---------- fruit-rain hero ---------- */
 #hero{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;height:540vh;overflow:visible!important;font:16px/1.5 var(--sans)}
 #hero button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-#hero :focus-visible{outline:3px solid #FF2E23;outline-offset:3px}
-#hero #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#26040a;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#hero #stage.lt{color:#2b1504}
+#hero :focus-visible{outline:3px solid #C4A47C;outline-offset:3px}
+#hero #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F3EEE8;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#hero #stage.lt{color:#1A1613}
 #hero .bg,#hero #scene{position:absolute;inset:0}
 #hero #scene{overflow:hidden}
 #hero #floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffffff38,#ffffff0d 14%,#0003 100%);border-top:1px solid #ffffff59}
@@ -77,7 +74,7 @@ body.in-zoom .parfs-header{filter:none}
 #hero .i{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;filter:drop-shadow(0 6px 6px #0005)}
 #hero .i img{display:block;width:100%;height:100%}
 #hero .sh{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,#000000b0,#00000050 55%,#0000);will-change:transform;pointer-events:none}
-#hero .n{position:absolute;left:0;top:0;z-index:50;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;background:#fff;color:#2b1504;padding:5px 11px;border-radius:99px;opacity:0}
+#hero .n{position:absolute;left:0;top:0;z-index:50;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;background:#fff;color:#1A1613;padding:5px 11px;border-radius:99px;opacity:0}
 #hero .t{position:absolute;z-index:30;left:clamp(18px,4vw,60px);right:18px;top:74px;will-change:transform}
 #hero .t h1,#hero .t h2{font:500 clamp(44px,6.4vw,92px)/.9 var(--serif)}
 #hero .t h1 span,#hero .t h2 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.06em}
@@ -85,7 +82,7 @@ body.in-zoom .parfs-header{filter:none}
 #hero .t b{font-weight:inherit;display:inline-block}
 #hero .t p{max-width:36ch;margin:12px 0 16px}
 #hero .buy{display:flex;align-items:center;gap:16px}
-#hero .buy a{background:#FF2E23;color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
+#hero .buy a{background:#C4A47C;color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
 #hero .buy strong{font-size:20px;line-height:1.2;display:block}#hero .buy small{font-size:14px}
 #hero #prog{position:absolute;z-index:60;left:clamp(18px,4vw,60px);right:clamp(18px,4vw,60px);bottom:4px;display:flex;gap:8px}
 #hero #prog [data-s]{flex:1;height:44px;display:grid;align-items:center}
@@ -99,9 +96,9 @@ body.in-zoom .parfs-header{filter:none}
 @media(min-width:900px){#hero #prog{right:230px}}
 
 /* ---------- cut-out bottle photos inside photo frames ---------- */
-.noct-img-wrap img[src*="bottles/"]{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,rgb(18,16,15),rgb(18,16,15) 72%)}
-.p-thumb img[src*="bottles/"],.detail-img-box img[src*="bottles/"]{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,rgb(241,237,230),rgb(241,237,230) 80%)}
-.cart-row-card img[src*="bottles/"],.drawer-body img[src*="bottles/"]{object-fit:contain;background:rgb(241,237,230)}
+.noct-img-wrap img[src*="bottles/"]{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,#6B5232,#0B0908 72%)}
+.p-thumb img[src*="bottles/"],.detail-img-box img[src*="bottles/"]{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,#F7F3EC,#E4DACB 80%)}
+.cart-row-card img[src*="bottles/"],.drawer-body img[src*="bottles/"]{object-fit:contain;background:#ECE5DA}
 .spotlight-bottle-wrap img{mix-blend-mode:normal;filter:none;width:auto;height:min(430px,52vh);margin:auto;object-fit:contain}
 
 /* inner pages: .page-pad and the product grid had wiped out the side padding of .container */

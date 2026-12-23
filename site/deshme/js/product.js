@@ -37,6 +37,7 @@
           ${lead ? `<p class="detail-lead-desc">${esc(lead)}</p>` : ''}
           ${notes.length ? `<div class="note-tiles">${notes.map((x) => `<div class="note-tile">${D.noteImg(x.art)}${x.name}</div>`).join('')}</div>` : ''}
           ${p.variants.length > 1 ? `<div class="size-row" role="group" aria-label="Size">${p.variants.map((x) => `<button type="button" class="filter-chip" data-v="${x.id}" ${x.available ? '' : 'disabled'}>${esc(x.title)} · ${x.available ? inr(x.price) : 'Sold out'}</button>`).join('')}</div>` : ''}
+          <p class="free-line">✓ ${[data.shipFrom && `Free shipping above ${inr(data.shipFrom)}`, data.cod ? 'Cash on delivery' : 'UPI, card, net banking'].filter(Boolean).join(' · ')} · <a href="/pages/return-exchange">Easy returns</a></p>
           ${p.soon ? `<div class="detail-purchase-row">${order}</div>` : ''}
           <div class="detail-purchase-row" ${p.soon ? 'hidden' : ''}>
             <div class="detail-qty-stepper" role="group" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="One more">+</button></div>
@@ -46,11 +47,6 @@
             <button type="button" class="btn-gold-pill" id="buyBtn" ${p.soon ? 'hidden' : ''}>Buy Now →</button>
             <a class="btn-wa" href="${D.waLink(`Hello d'eshme! I have a question about ${p.title}.`)}" target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
             <button type="button" class="btn-outline-dark ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" data-label="1" aria-pressed="${on}">${on ? '♥ Saved' : '♡ Wishlist'}</button>
-          </div>
-          <div class="detail-trust-grid">
-            ${data.shipFrom ? `<div class="detail-trust-tile"><strong>Free shipping</strong><span>Above ${inr(data.shipFrom)}</span></div>` : ''}
-            <div class="detail-trust-tile"><strong>${data.cod ? 'Cash on delivery' : 'Secure payment'}</strong><span>${data.cod ? 'Or pay online' : 'UPI, card, net banking'}</span></div>
-            <div class="detail-trust-tile"><strong>Easy returns</strong><span><a href="/pages/return-exchange">See the policy</a></span></div>
           </div>
         </div>
       </div>

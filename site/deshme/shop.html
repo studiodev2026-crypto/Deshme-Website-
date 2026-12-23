@@ -3,40 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F1EDE6">
+<meta name="theme-color" content="#F3EEE8">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/deshme/css/styles.css?v=3"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=3"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=3"><link rel="stylesheet" href="/deshme/css/site.css?v=4"><link rel="stylesheet" href="/deshme/css/theme.css?v=3"><link rel="stylesheet" href="/deshme/css/palette.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/deshme/css/styles.css?v=5"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=5"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=5"><link rel="stylesheet" href="/deshme/css/site.css?v=6"><link rel="stylesheet" href="/deshme/css/theme.css?v=5">
 <title>Shop perfumes | d'eshme</title>
 <meta name="description" content="Shop long-lasting d'eshme perfumes, made in India.">
 </head>
 <body>
 <div id="site-header"></div>
 <main>
-  <div class="col-hero-band"><div class="container"><span class="ed-kicker">THE COLLECTION · EST. 2026</span><h1 class="col-hero-title" id="title">Every <em>d'eshme</em> fragrance</h1><p class="col-hero-sub">Long-lasting perfumes, made in India.</p></div></div>
+  <div class="col-hero-band"><div class="container col-head"><div><span class="ed-kicker">COMPLETE CATALOGUE · EST. 2026</span><h1 class="col-hero-title" id="title">Every <em>d'eshme</em> fragrance</h1></div>
+      <div class="shop-bar"><div class="col-tools">
+        <div class="col-search-wrap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="productSearchInput" class="lux-input col-search-input" placeholder="Search oud, citrus, vanilla..." aria-label="Search perfumes"></div>
+        <select id="sortSelect" class="lux-input col-sort-select" aria-label="Sort"><option value="featured">Sort: Most popular</option><option value="new">Newest</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top rated</option></select>
+      </div></div></div></div>
   <div class="container col-grid-stage"><div class="shop-layout">
+    <div class="chip-row"><div class="filter-chips" id="categoryFilterBar"></div><span id="collectionCountLabel" role="status"></span></div>
     <details class="shop-filters" id="shopFilters">
       <summary><span id="filterTitle">Filters</span><span aria-hidden="true">+</span></summary>
-      <fieldset><legend>Collection</legend><div class="filter-chips" id="categoryFilterBar"></div></fieldset>
-      <fieldset id="scentSet" hidden><legend>Scent</legend><div class="filter-chips" id="scentFilterBar"></div></fieldset>
+            <fieldset id="scentSet" hidden><legend>Scent</legend><div class="filter-chips" id="scentFilterBar"></div></fieldset>
       <fieldset id="sizeSet" hidden><legend>Size</legend><div class="filter-chips" id="sizeFilterBar"></div></fieldset>
       <fieldset id="priceSet" hidden><legend>Price: up to <span id="priceNow"></span></legend><input type="range" id="priceRange" step="10" aria-label="Highest price"><div class="price-ends"><span id="priceLow"></span><span id="priceHigh"></span></div></fieldset>
       <fieldset><label class="stock-check"><input type="checkbox" id="stockOnly"> In stock only</label><button type="button" class="clear-link" data-clear-filters hidden>Clear all filters</button></fieldset>
     </details>
     <div class="shop-main">
-      <div class="shop-bar"><span id="collectionCountLabel" role="status"></span><div class="col-tools">
-        <div class="col-search-wrap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="productSearchInput" class="lux-input col-search-input" placeholder="Search oud, citrus, vanilla..." aria-label="Search perfumes"></div>
-        <select id="sortSelect" class="lux-input col-sort-select" aria-label="Sort"><option value="featured">Sort: Most popular</option><option value="new">Newest</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top rated</option></select>
-      </div></div>
+      
       <div class="cards-grid" id="collectionGrid"><p class="shop-empty">Loading the collection…</p></div>
     </div>
   </div></div>
 </main>
 <div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
-<script src="/deshme/js/app.js?v=11"></script>
-<script src="/deshme/js/shop.js?v=2"></script>
+<script src="/deshme/js/app.js?v=12"></script>
+<script src="/deshme/js/shop.js?v=3"></script>
 <script src="/store/js/track.js?v=2" data-p="collection" defer></script>
 </body>
 </html>
