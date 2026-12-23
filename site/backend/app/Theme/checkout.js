@@ -708,9 +708,9 @@
       giftClick(b);
     } else if ((b = t.closest('[data-q]'))) {
       var k = b.getAttribute('data-key'), n = parseInt(b.getAttribute('data-n'), 10) || 1, a = b.getAttribute('data-q');
-      cart('/cart/change.js', { id: k, quantity: a === 'rm' ? 0 : (a === 'inc' ? n + 1 : n - 1) });
+      cart('/cart/change', { id: k, quantity: a === 'rm' ? 0 : (a === 'inc' ? n + 1 : n - 1) });
     } else if ((b = t.closest('[data-add]'))) {
-      cart('/cart/add.js', { items: [{ id: parseInt(b.getAttribute('data-add'), 10), quantity: 1 }] });
+      cart('/cart/add', { items: [{ id: parseInt(b.getAttribute('data-add'), 10), quantity: 1 }] });
     } else if ((b = t.closest('[data-app]'))) {
       app = b.getAttribute('data-app'); kind = 'upi'; renderPay();
     } else if ((b = t.closest('[data-kind]'))) {

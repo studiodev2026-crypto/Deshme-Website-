@@ -3,136 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3d0a0f">
+<meta name="theme-color" content="#26040a">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=6">
-<link rel="stylesheet" href="/deshme/css/hero.css?v=3">
-<link rel="preload" as="image" href="/deshme/img/hero/b-red.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/deshme/css/styles.css?v=1"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=1"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=1"><link rel="stylesheet" href="/deshme/css/site.css?v=1">
+<link rel="preload" as="image" href="/deshme/img/bottles/ruby.webp">
 <title>d'eshme | Long-lasting perfumes made in India</title>
-<meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex. Free shipping above ₹999 and cash on delivery.">
+<meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex, made in India.">
 </head>
 <body>
-<section class="hx is-dark" id="hx" aria-label="d'eshme perfumes">
-  <div class="hx__bg"></div><div class="hx__wipe"></div>
-  <div class="hx__grain"></div>
-  <header class="hx__hdr">
-    <button class="hx__menu" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="hx__logo" href="/" aria-label="d'eshme home"><img class="lg-d" src="/deshme/img/logo.png" alt="d'eshme" width="150" height="31"><img class="lg-l" src="/deshme/img/logo-white.png" alt="d'eshme" width="150" height="31"></a>
-    <nav class="hx__nav nav"><a href="/collections/all">Shop all</a></nav>
-    <div class="hx__ico">
-      <a href="/collections/all?focus=search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>
-      <button type="button" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" data-cart-count></span></button>
-    </div>
-  </header>
-  <div class="hx__in">
-    <div class="hx__copy">
-      <div class="hx__meta hx__fx"><span class="hx__num"><b id="hxNum">01</b> / 05</span><i></i><span id="hxFam"></span></div>
-      <h1 class="hx__name" id="hxName"></h1>
-      <p class="hx__short hx__fx" id="hxShort"></p>
-      <div class="hx__pyr hx__fx" id="hxPyr"></div>
-      <div class="hx__buy hx__fx">
-        <a class="hx__cta" id="hxCta" href="/collections/all"><span>Discover the scent</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <div class="hx__price">From <b id="hxPrice"></b><span>20 ml · 50 ml · 100 ml</span></div>
-      </div>
-    </div>
-    <div class="hx__stage" id="hxStage">
-      <div class="hx__spot" aria-hidden="true"></div>
-      <div class="hx__stand" aria-hidden="true"><div class="hx__stand-top"></div><div class="hx__stand-front"></div></div>
-      <div class="hx__shelf" id="hxShelf" role="group" aria-label="Choose a perfume"></div>
-      <div class="hx__tags" id="hxTags"></div>
-      <button class="hx__ctl" id="hxCtl" type="button" aria-label="Pause the slideshow"><svg class="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.2" height="14" rx="1"/><rect x="13.8" y="5" width="3.2" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-    </div>
-  </div>
-  <div class="hx__side" aria-hidden="true">First edition · Est. 2026</div>
-  <div class="hx__notes" id="hxNotes" aria-hidden="true"></div>
-  <div class="hx__curtain run closed" id="hxCurtain" aria-hidden="true">
-    <div class="cu cu--l"></div><div class="cu cu--r"></div><div class="cu-v"></div>
-    <img class="cu-logo" src="/deshme/img/logo-white.png" alt="" width="220" height="46">
-  </div>
-</section>
-<main>
+<div id="preloader" class="preloader" aria-hidden="true"><div class="pre-curtain pre-curtain-left"></div><div class="pre-curtain pre-curtain-right"></div>
+<div class="pre-box"><div class="pre-wordmark"><svg class="deshme-svg pre-svg" viewBox="0 0 430 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M52 12H67V76H52V68C46 74 39 77 30 77C13 77 2 65 2 49C2 33 13 21 30 21C39 21 46 24 52 30V12ZM33 34C22 34 16 40 16 49C16 58 22 64 33 64C44 64 52 58 52 49C52 40 44 34 33 34Z" fill="currentColor"/><rect x="75" y="12" width="12" height="23" fill="currentColor"/><path d="M120 21C138 21 149 33 149 49V53H106C108 60 114 65 123 65C130 65 135 62 139 58L148 67C141 74 133 77 121 77C103 77 91 65 91 49C91 33 103 21 120 21ZM106 43H134C133 36 127 32 120 32C113 32 108 36 106 43Z" fill="currentColor"/><path d="M159 60C165 64 171 66 178 66C184 66 188 64 188 60C188 56 183 55 174 53C162 51 155 46 155 37C155 27 165 21 178 21C186 21 194 23 199 28L192 37C188 34 183 32 177 32C172 32 169 34 169 37C169 40 173 41 182 43C194 45 202 50 202 60C202 71 191 77 177 77C167 77 158 74 152 69L159 60Z" fill="currentColor"/><path d="M210 12H225V30C230 24 237 21 245 21C258 21 267 30 267 44V76H252V46C252 38 247 34 240 34C231 34 225 40 225 49V76H210V12Z" fill="currentColor"/><path d="M277 22H291V29C295 24 301 21 308 21C316 21 322 24 326 30C331 24 338 21 346 21C358 21 366 30 366 44V76H351V46C351 38 347 34 340 34C333 34 329 39 329 46V76H314V46C314 38 310 34 303 34C296 34 292 39 292 46V76H277V22Z" fill="currentColor"/><path d="M401 21C419 21 430 33 430 49V53H387C389 60 395 65 404 65C411 65 416 62 420 58L429 67C422 74 414 77 402 77C384 77 372 65 372 49C372 33 384 21 401 21ZM387 43H415C414 36 408 32 401 32C394 32 389 36 387 43Z" fill="currentColor"/></svg></div><div class="pre-bar"><span id="preBarFill"></span></div><small>FIRST EDITION · EST. 2026</small></div></div>
+<div class="scroll-rail" aria-hidden="true"><i id="scrollProgressFill"></i></div>
+<div id="site-header"></div>
+<main data-view="home">
+      <section id="hero" aria-label="Signature perfumes">
+        <div id="stage">
+          <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+          <div id="floor"></div>
+          <div id="scene"></div>
+          <div id="hint">Scroll, or tap the fruit<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l7 6 7-6"/></svg></div>
+          <div id="prog"></div>
+        </div>
+      </section>
 
-  <section class="usp">
-    <div class="wrap usp__in">
-      <div class="usp__item"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Free shipping</b><span>On orders above ₹999</span></div></div>
-      <div class="usp__item"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><div><b>Cash on delivery</b><span>Pay when it arrives</span></div></div>
-      <div class="usp__item"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg><div><b>Long lasting</b><span>8 to 12 hours on skin</span></div></div>
-      <div class="usp__item"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><div><b>Easy returns</b><span>7-day return policy</span></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="best">
-    <div class="wrap">
-      <div class="sec__head"><div><span class="eyebrow">Loved by thousands</span><h2>Bestsellers</h2></div><a class="link" href="/collections/all">View all</a></div>
-      <div class="grid" id="bestGrid"></div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0" id="catSec">
-    <div class="wrap">
-      <div class="sec__head"><div><span class="eyebrow">Find your scent</span><h2>Shop by category</h2></div></div>
-      <div class="cats" id="cats"></div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="story">
-        <div class="story__art" id="storyArt"></div>
-        <div class="story__txt">
-          <span class="eyebrow">The d'eshme story</span>
-          <h2>Indian roots, modern perfumery.</h2>
-          <p>We take the scents we grew up with, mogra in the evening, sandalwood in the temple, rain on dry earth, and blend them with modern perfume oils. Every bottle is made in small batches and tested to last.</p>
-          <a class="btn btn--gold" href="/collections/all" style="align-self:start">Explore the collection</a>
+      <div class="scroll-velocity-ribbon" id="scrollVelocityRibbon" aria-hidden="true">
+        <div class="svr-track" id="svrTrack">
+          <span data-perks></span><i>✦</i><span>CRAFTED FROM PASSION. WORN WITH DISTINCTION.</span><i>✦</i><span>NON-TOXIC FRAGRANCES</span><i>✦</i><span>22% EXTRAIT DE PARFUM</span><i>✦</i><span>BEYOND SCENT. PURE IDENTITY.</span><i>✦</i>
+          <span data-perks></span><i>✦</i><span>CRAFTED FROM PASSION. WORN WITH DISTINCTION.</span><i>✦</i><span>NON-TOXIC FRAGRANCES</span><i>✦</i><span>22% EXTRAIT DE PARFUM</span><i>✦</i><span>BEYOND SCENT. PURE IDENTITY.</span><i>✦</i>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec__head"><div><span class="eyebrow">Reviews</span><h2>What customers say</h2></div></div>
-      <div class="reviews">
-        <div class="review"><span class="stars">★★★★★</span><p>"Saffron Noir lasts the whole day. People keep asking me what I'm wearing."</p><b>Priya S.</b><span>Ahmedabad · Verified buyer</span></div>
-        <div class="review"><span class="stars">★★★★★</span><p>"Oud Royale smells far more expensive than its price. Packaging was beautiful too."</p><b>Rahul M.</b><span>Surat · Verified buyer</span></div>
-        <div class="review"><span class="stars">★★★★☆</span><p>"Mogra Mist is fresh and soft, perfect for office. Delivery came in 3 days."</p><b>Neha P.</b><span>Mumbai · Verified buyer</span></div>
-      </div>
-    </div>
-  </section>
+      <section class="parfs-spotlight" id="spotlightSection">
+        <div class="container">
+          <div class="spotlight-stage">
+            <div class="spotlight-wordmark" aria-hidden="true">d'eshme</div>
 
-  <section class="news">
-    <span class="eyebrow">Join the list</span><h2 class="h2">Get 10% off your first order</h2>
-    <p>Join the d'eshme list for new launches and offers.</p>
-    <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="btn" type="submit">Subscribe</button></form>
-  </section>
+            <a class="callout-pin left" data-sig="Golden Vanilla" href="/collections/all">
+              <small>[01] SIGNATURE</small>
+              <strong>GOLDEN VANILLA</strong>
+              <span class="pin-line"></span>
+            </a>
+
+            <div class="spotlight-bottle-wrap" id="spotlightTiltWrap" data-parallax="-0.025">
+              <img src="/deshme/img/bottles/golden.webp" alt="Golden Vanilla bottle" />
+            </div>
+
+            <a class="callout-pin right" data-sig="Velvet Orchid" href="/collections/all">
+              <small>[02] FLORAL</small>
+              <strong>VELVET ORCHID</strong>
+              <span class="pin-line"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ingredients-marquee-wrap reveal-up">
+          <div class="ingredients-track" id="ingredientsTrack">
+            <article class="ing-card">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="16,4 26,12 21,27 11,27 6,12"/><line x1="6" y1="12" x2="26" y2="12"/><line x1="16" y1="4" x2="16" y2="27"/></svg></div>
+              <h4>VANILLA BEAN</h4>
+            </article>
+            <article class="ing-card">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 4l4 8 8 4-8 4-4 8-4-8-8-4 8-4 4-8Z"/></svg></div>
+              <h4>RED APPLE</h4>
+            </article>
+            <article class="ing-card">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="16" cy="16" r="9"/><path d="M16 7v18M7 16h18"/></svg></div>
+              <h4>LIME</h4>
+            </article>
+            <article class="ing-card">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 5v22M5 16h22M8 8l16 16M24 8L8 24"/></svg></div>
+              <h4>VANILLA ORCHID</h4>
+            </article>
+            <article class="ing-card">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 27c6-4 9-10 9-17-4 1-7 4-9 8-2-4-5-7-9-8 0 7 3 13 9 17Z"/></svg></div>
+              <h4>SANDALWOOD</h4>
+            </article>
+            <article class="ing-card" aria-hidden="true">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="16,4 26,12 21,27 11,27 6,12"/><line x1="6" y1="12" x2="26" y2="12"/><line x1="16" y1="4" x2="16" y2="27"/></svg></div>
+              <h4>VANILLA BEAN</h4>
+            </article>
+            <article class="ing-card" aria-hidden="true">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 4l4 8 8 4-8 4-4 8-4-8-8-4 8-4 4-8Z"/></svg></div>
+              <h4>RED APPLE</h4>
+            </article>
+            <article class="ing-card" aria-hidden="true">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="16" cy="16" r="9"/><path d="M16 7v18M7 16h18"/></svg></div>
+              <h4>LIME</h4>
+            </article>
+            <article class="ing-card" aria-hidden="true">
+              <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+              <div class="ing-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 5v22M5 16h22M8 8l16 16M24 8L8 24"/></svg></div>
+              <h4>VANILLA ORCHID</h4>
+            </article>
+          </div>
+        </div>
+        <p class="ing-caption">EXPLORE OUR SIGNATURE INGREDIENTS</p>
+      </section>
+
+      <section class="mz-ana" id="anatomySection" data-dark>
+        <div class="mz-stage">
+          <div class="mz-rig">
+            <img data-k="pump" src="/deshme/img/bottles/pump.webp" alt="" />
+            <img data-k="open" src="/deshme/img/bottles/golden-open.webp" alt="" />
+            <img data-k="cap" src="/deshme/img/bottles/cap.webp" alt="" />
+            <img data-k="whole" src="/deshme/img/bottles/golden.webp" alt="Golden Vanilla bottle" />
+          </div>
+          <div class="mz-note r" data-y="-462" data-h="132"><b>Cap</b><span>Polished black dome</span><s></s></div>
+          <div class="mz-note l" data-y="-195" data-h="40"><b>Atomiser</b><span>0.07 ml micro-fine brass pump</span><s></s></div>
+          <div class="mz-note r" data-y="110" data-h="150"><b>Extrait</b><span>22% perfume oil. Blood orange and cinnamon open it.</span><s></s></div>
+          <div class="mz-note l" data-y="500" data-h="174"><b>Vessel</b><span>Heavy clear glass base</span><s></s></div>
+          <div class="mz-cp mz-in"><h2>Built like a vault. Mist like air.</h2><p>Scroll to open the bottle.</p></div>
+          <div class="mz-cp mz-end"><h2>Golden Vanilla</h2><p id="goldLine">Warm, sweet and long lasting.</p><a class="mz-btn" id="goldBtn" href="/collections/all">Shop the collection</a></div>
+        </div>
+      </section>
+
+      <section class="nocturne-section" id="sliderSection" data-dark>
+        <div class="container">
+          <div class="nocturne-head reveal-up">
+            <span class="parfs-kicker center">THE COLLECTION</span>
+            <h2 class="nocturne-title">THE NOCTURNE<br />EDIT</h2>
+          </div>
+
+          <div class="nocturne-slider-bar">
+            <button type="button" class="sl-text-btn" id="sliderPrevBtn">← PREV</button>
+            <span class="sl-counter-minimal" id="sliderCounter"></span>
+            <button type="button" class="sl-text-btn" id="sliderNextBtn">NEXT →</button>
+          </div>
+
+          <div class="nocturne-trio-wrap">
+            <div class="nocturne-spotlight-aura" aria-hidden="true"></div>
+            <div class="nocturne-trio-stage" id="singleSlideStage">
+              <article class="noct-card flank" id="noctFlankLeft"></article>
+              <article class="noct-card featured" id="noctFeaturedCard"></article>
+              <article class="noct-card flank" id="noctFlankRight"></article>
+            </div>
+          </div>
+
+          <div class="slide-dots-row center-dots" id="slideDotsRow"></div>
+
+          <div class="nocturne-foot-cta">
+            <a href="/collections/all" class="parfs-cta-wrap">
+              <span class="parfs-rect-btn dark-outline">DISCOVER THE FULL COLLECTION</span>
+              <span class="parfs-circle-arrow dark-outline">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-ritual-banner" data-dark>
+        <img src="/deshme/img/ritual.webp" alt="The ritual every evening — d'eshme" loading="lazy" />
+        <div class="ritual-chrome">
+          <div class="ritual-bar-top">
+            <span>≡ &nbsp; RITUAL</span>
+            <span>[ JODHPUR EDITION ]</span>
+          </div>
+          <div class="ritual-bar-bot">
+            <span>THE EVENING RITUAL</span>
+            <span>LONG-LASTING PERFUMES</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews-linger-band" id="reviewsLingerSection" hidden>
+        <div class="container">
+          <h2 class="reviews-watermark">REVIEWS THAT<br />LINGER</h2>
+          <div class="reviews-cards-fan reveal-up" id="reviewsDeck">
+            <article class="paper-review" id="revSlotLeft"></article>
+            <article class="paper-review center-front" id="revSlotCenter"></article>
+            <article class="paper-review" id="revSlotRight"></article>
+          </div>
+          <div class="reviews-pager">
+            <button type="button" id="revPrevBtn">← PREV</button>
+            <span id="revCounter"></span>
+            <button type="button" id="revNextBtn">NEXT →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scent-finder-band" id="scentFinderSection" data-dark hidden>
+        <div class="scent-backdrop-img"></div>
+        <div class="scent-backdrop-scrim"></div>
+        <div class="container scent-finder-grid">
+          <span class="sf-side left" id="sfLeftWord">Scent for</span>
+
+          <div class="sf-quiz-card" id="sfQuizCard">
+            <h3>Find your signature<br />scent</h3>
+            <div class="sf-monogram">D</div>
+            <div class="sf-options" id="quizOptions"></div>
+            <div class="sf-result" id="quizResultBox" aria-live="polite"></div>
+            <a href="/collections/all" class="parfs-cta-wrap light-btn full-w" id="quizGoBtn">
+              <span class="parfs-rect-btn light-outline">SEE THIS SCENT</span>
+              <span class="parfs-circle-arrow light-outline">→</span>
+            </a>
+          </div>
+
+          <span class="sf-side right" id="sfRightWord">every soul</span>
+        </div>
+      </section>
+
+      <section class="maison-manifesto-band" id="maisonManifesto">
+        <div class="container">
+          <div class="manifesto-taglines reveal-up">
+            <span>CRAFTED FROM PASSION. WORN WITH DISTINCTION.</span>
+            <i>✦</i>
+            <span>BEYOND SCENT. PURE IDENTITY.</span>
+            <i>✦</i>
+            <span>THE ART OF LASTING IMPRESSIONS.</span>
+          </div>
+
+          <div class="manifesto-grid">
+            <div class="manifesto-story-col reveal-up">
+              <span class="ed-kicker">THE FOUNDER'S JOURNEY · JODHPUR</span>
+              <h2 class="ed-h2">Welcome to D’ÉSHME.<br /><em>Wear your story.</em></h2>
+              <p class="p-muted">
+                Every great fragrance leaves a lasting impression, and so does the journey behind it. For D'ÉSHME, that journey did not begin in a corporate boardroom—it began with a bold leap away from competitive exams, rooted in a father and son's shared love for fine perfumery and mastered note by note from scratch.
+              </p>
+              <div class="manifesto-actions">
+                <a href="/pages/about" class="btn-pine-pill">Read Full Story &amp; Founder Note →</a>
+                <a href="/collections/all" class="ht-text-link">Explore Non-Toxic Creations</a>
+              </div>
+            </div>
+
+            <div class="manifesto-cards-col reveal-up">
+              <article class="manifesto-plaque">
+                <small>01 / MISSION STATEMENT</small>
+                <p>To craft uncompromised, high-concentration luxury fragrances born from true passion and artisanal dedication—empowering individuals to wear their confidence, heritage, and story in every single note.</p>
+              </article>
+              <article class="manifesto-plaque accent">
+                <small>02 / BRAND MISSION</small>
+                <p><strong>Providing the world to enjoy non-toxic fragrances at an affordable price</strong> — crafted cleanly in Jodhpur and delivered across India.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
 </main>
-<div id="site-footer"><footer class="ftr"><div class="wrap"><div class="ftr__legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
-<script src="/deshme/js/products.js?v=4"></script>
-<script src="/deshme/js/app.js?v=8"></script>
-<script src="/deshme/js/hero.js?v=3"></script>
-<script>
-(function () {
-  var D = window.Deshme;
-  D.load().then(function (data) {
-    var P = data.products.slice();
-    var best = P.slice().sort(function (a, b) { return (b.sold || b.reviews || 0) - (a.sold || a.reviews || 0); }).slice(0, 8);
-    document.getElementById('bestGrid').innerHTML = best.slice(0, 4).map(D.card).join('');
-    document.getElementById('storyArt').innerHTML = P[0] ? D.pic(P[0], 'bottle', true) : '';
-    var colors = ['#141414', '#ff3131', '#8a877f'];
-    var cols = data.collections.filter(function (c) { return c.count > 0; }).slice(0, 3);
-    var catSec = document.getElementById('catSec');
-    if (!cols.length) { catSec.hidden = true; return; }
-    document.getElementById('cats').innerHTML = cols.map(function (c, i) {
-      var p = P.filter(function (x) { return x.collections.indexOf(c.handle) >= 0; })[0];
-      return '<a class="cat" href="/collections/' + D.esc(c.handle) + '" style="--c:' + colors[i % 3] + '">' + (p ? D.pic(p, 'bottle') : '') + '<h3>' + D.esc(c.title) + '</h3><span>' + c.count + ' perfume' + (c.count === 1 ? '' : 's') + ' →</span></a>';
-    }).join('');
-  });
-  document.getElementById('newsForm').addEventListener('submit', function (e) { e.preventDefault(); this.reset(); D.toast('Thank you! You are on the list.'); });
-})();
-</script>
+<div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
+<script src="/deshme/js/app.js?v=9"></script>
+<script src="/deshme/js/hero-rain.js?v=1"></script>
+<script src="/deshme/js/home.js?v=1"></script>
+<script src="/deshme/js/ana-bottle.js?v=1"></script>
 <script src="/store/js/track.js?v=2" data-p="home" defer></script>
 </body>
 </html>

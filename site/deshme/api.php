@@ -3,7 +3,8 @@
  * d'eshme storefront API (read-only JSON). The website pages in /deshme read the products from here.
  *
  *   /deshme/api.php?a=catalog   every Active product: sizes (variants) with prices, pictures, collections, tags
- *   /deshme/api.php?a=product&handle=oud-royale   one Active product (with the full description)
+ *   /deshme/api.php?a=product&handle=oud-royale   one Active product (with the full description and its reviews)
+ *   /deshme/api.php?a=reviews   the newest published reviews of Active products (home page)
  *
  * Only products with status Active in Admin > Products are shown. Sizes marked "Admin only" are left out.
  * Prices are in rupees. A size is "available" unless stock is tracked, at 0, and selling at 0 is not allowed.
@@ -117,6 +118,16 @@ function ds_products(array $rows, bool $full): array
     return $out;
 }
 
+/** Published reviews only, newest first. No e-mail addresses. @return list<array<string,mixed>> */
+function ds_reviews(?int $productId, int $limit): array
+{
+    $rows = Database::all("SELECT r.author, r.rating, r.title, r.body, r.is_verified, r.created_at, p.title AS product, p.handle FROM reviews r
+            JOIN products p ON p.id = r.product_id AND p.status = 'active'
+            WHERE r.status = 'published' AND COALESCE(r.body, '') <> ''" . ($productId ? ' AND r.product_id = ?' : '') . ' ORDER BY r.created_at DESC, r.id DESC LIMIT ' . $limit, $productId ? [$productId] : []);
+    return array_map(static fn($r): array => ['author' => (string) $r['author'], 'rating' => (int) $r['rating'], 'title' => (string) $r['title'], 'text' => ds_text((string) $r['body'], 800),
+        'verified' => (int) $r['is_verified'] === 1, 'date' => substr((string) $r['created_at'], 0, 10), 'product' => (string) $r['product'], 'handle' => (string) $r['handle']], $rows);
+}
+
 $fields = 'id, handle, title, description_html, vendor, product_type, seo_title, seo_description, rating, rating_count, units_sold, created_at';
 try {
     $a = (string) ($_GET['a'] ?? '');
@@ -126,11 +137,14 @@ try {
                 JOIN collection_products cp ON cp.collection_id = c.id JOIN products p ON p.id = cp.product_id AND p.status = 'active'
                 WHERE c.is_published = 1 GROUP BY c.id, c.handle, c.title ORDER BY c.title");
         $shipFrom = 0;
+        $cod = false;
         try {
-            $shipFrom = (int) (\App\Services\Checkout::settings()['ship_from'] ?? 0);    // Settings > Payments & checkout: free shipping above
+            $set = \App\Services\Checkout::settings();                                   // Settings > Payments & checkout
+            $shipFrom = (int) ($set['ship_from'] ?? 0);                                   // free shipping above
+            $cod = (bool) ($set['cod_on'] ?? false);
         } catch (\Throwable) {
         }
-        echo json_encode(['ship_from' => $shipFrom, 'products' => ds_products($rows, false), 'collections' => array_map(static fn($c): array => ['handle' => $c['handle'], 'title' => $c['title'], 'count' => (int) $c['n']], $collections)],
+        echo json_encode(['ship_from' => $shipFrom, 'cod' => $cod, 'products' => ds_products($rows, false), 'collections' => array_map(static fn($c): array => ['handle' => $c['handle'], 'title' => $c['title'], 'count' => (int) $c['n']], $collections)],
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
@@ -143,7 +157,11 @@ try {
             echo '{"error":"not_found"}';
             exit;
         }
-        echo json_encode(['product' => $list[0]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        echo json_encode(['product' => $list[0], 'reviews' => ds_reviews((int) $row['id'], 30)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+    if ($a === 'reviews') {
+        echo json_encode(['reviews' => ds_reviews(null, 9)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
     http_response_code(404);

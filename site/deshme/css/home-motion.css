@@ -1,0 +1,104 @@
+/* d'eshme home motion: palette around the fixed logo red #FF2E23, opening-bottle section, fruit-rain hero.
+   Load after styles.css. */
+:root{
+  --alabaster:#FBF1E3; --cream-reviews:#F6E5D0; --beige:#EFD9BD; --beige-line:#E3C9A8;
+  --black:#1F0C09; --espresso:#2A110C; --footer-slate:#1F0C09; --stone-muted:#6E4A3C;
+  --blush:#FBE2DA; --wood:#35130B; --honey:#F2C67E;
+}
+body{font-variant-numeric:lining-nums}
+#appMain h1,#appMain h2,#appMain h3,#appMain strong{font-variant-numeric:lining-nums}
+
+/* header: see-through everywhere, rules are in shop-pages.css */
+.parfs-header{transition:color .3s}
+body.in-zoom .parfs-header{filter:none}
+.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#FF2E23}
+.hdr-icon{width:40px;height:40px}
+
+/* section colours follow the new palette */
+.nocturne-section{background:var(--wood)}
+.noct-card{background-color:var(--black)}
+.reviews-watermark{color:var(--black)}
+.scent-backdrop-scrim{background:rgba(31,12,9,.6)}
+.scroll-velocity-ribbon{background:var(--black)}
+.spotlight-wordmark{color:var(--beige-line)}
+
+/* small labels were 9-10px */
+.parfs-kicker,.ing-card h4,.ing-caption,.callout-pin small,.callout-pin strong,.ritual-chrome,.sl-text-btn,.noct-bag-btn,.reviews-pager button,.paper-review small,.sf-opt,.parfs-foot-right a,.foot-contact-col a,.foot-bot,.maison-sub-box small,.manifesto-plaque small,.manifesto-taglines span,.parfs-rect-btn,.scroll-velocity-ribbon span{font-size:13px;letter-spacing:.06em}
+.parfs-spotlight .callout-pin small,.reviews-linger-band .sig-script,.manifesto-plaque small,.manifesto-taglines span,.sf-result strong{color:var(--gold-deep)}
+.noct-card.flank{opacity:.72}
+
+/* ---------- shared ---------- */
+.mz-cp{position:absolute;z-index:20;left:max(36px,calc(50% - 624px));bottom:clamp(30px,7vh,72px);max-width:min(400px,calc(100% - 72px));text-align:left}
+.mz-cp h1,.mz-cp h2{font:500 clamp(32px,3.7vw,54px)/1.02 var(--font-serif);text-wrap:balance}
+.mz-cp p{margin:10px 0 18px;font-size:16px;line-height:1.5}
+.mz-btn{display:inline-block;background:#FF2E23;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
+.mz-btn:hover{background:#D41C12;transform:translateY(-2px)}
+.mz-btn:focus-visible{outline:3px solid #FF2E23;outline-offset:3px}
+
+.mz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* ---------- opening bottle ---------- */
+.mz-ana{position:relative;height:420vh;background:var(--black);color:#fff;overflow:visible!important}
+.mz-ana .mz-stage{background:radial-gradient(circle at 50% 48%,#6b2a12 0,#35130b 26%,var(--black) 58%)}
+.mz-rig{position:absolute;left:50%;top:51%;width:0;height:0}
+.mz-rig img{position:absolute;max-width:none;transform-origin:0 0;will-change:transform}
+.mz-note{position:absolute;width:min(300px,28vw)}
+.mz-note.l{right:calc(50% + 190px);text-align:right}.mz-note.r{left:calc(50% + 190px)}
+.mz-note b{display:block;font:500 clamp(24px,2.4vw,34px)/1.05 var(--font-serif)}
+.mz-note span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
+.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:#FF2E23}
+.mz-note.l s{left:calc(100% + 16px);transform-origin:100% 0}.mz-note.r s{right:calc(100% + 16px);transform-origin:0 0}
+
+@media(max-width:800px){
+ .mz-ana{height:380vh}
+ .mz-cp{left:20px;right:84px;bottom:26px;max-width:none}
+ .mz-cp h1,.mz-cp h2{font-size:32px}.mz-cp p{margin:6px 0 12px;font-size:15px}
+ .mz-note{width:calc(50% - var(--gap,80px) - 12px)}.mz-note.l{right:calc(50% + var(--gap,80px))}.mz-note.r{left:calc(50% + var(--gap,80px))}
+ .mz-note b{font-size:21px}.mz-note span{font-size:14px;line-height:1.35}.mz-note s{display:none}
+ .mz-rig{top:45%}
+}
+
+/* ---------- fruit-rain hero ---------- */
+#hero{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;height:540vh;overflow:visible!important;font:16px/1.5 var(--sans)}
+#hero button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#hero :focus-visible{outline:3px solid #FF2E23;outline-offset:3px}
+#hero #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#26040a;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#hero #stage.lt{color:#2b1504}
+#hero .bg,#hero #scene{position:absolute;inset:0}
+#hero #scene{overflow:hidden}
+#hero #floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffffff38,#ffffff0d 14%,#0003 100%);border-top:1px solid #ffffff59}
+#hero .b{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 100%}
+#hero .b img{display:block;width:100%;height:auto;aspect-ratio:348/861;object-fit:contain;object-position:50% 100%;position:relative}
+#hero .b::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-3%;height:9%;border-radius:50%;background:#0008;filter:blur(9px)}
+#hero .i{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;filter:drop-shadow(0 6px 6px #0005)}
+#hero .i img{display:block;width:100%;height:100%}
+#hero .sh{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,#000000b0,#00000050 55%,#0000);will-change:transform;pointer-events:none}
+#hero .n{position:absolute;left:0;top:0;z-index:50;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;background:#fff;color:#2b1504;padding:5px 11px;border-radius:99px;opacity:0}
+#hero .t{position:absolute;z-index:30;left:clamp(18px,4vw,60px);right:18px;top:74px;will-change:transform}
+#hero .t h1,#hero .t h2{font:500 clamp(44px,6.4vw,92px)/.9 var(--serif)}
+#hero .t h1 span,#hero .t h2 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.06em}
+#hero .t span+span{font-style:italic;padding-left:.55em}
+#hero .t b{font-weight:inherit;display:inline-block}
+#hero .t p{max-width:36ch;margin:12px 0 16px}
+#hero .buy{display:flex;align-items:center;gap:16px}
+#hero .buy a{background:#FF2E23;color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
+#hero .buy strong{font-size:20px;line-height:1.2;display:block}#hero .buy small{font-size:14px}
+#hero #prog{position:absolute;z-index:60;left:clamp(18px,4vw,60px);right:clamp(18px,4vw,60px);bottom:4px;display:flex;gap:8px}
+#hero #prog [data-s]{flex:1;height:44px;display:grid;align-items:center}
+#hero #play{width:44px;height:44px;flex:none;display:grid;place-items:center}
+#hero #prog i{display:block;height:3px;border-radius:3px;background:rgba(150,150,150,.55);background:color-mix(in srgb,currentColor 35%,transparent);overflow:hidden}
+#hero #prog u{display:block;height:100%;background:currentColor;transform-origin:0 0}
+#hero #hint{position:absolute;z-index:60;pointer-events:none;left:50%;bottom:44px;transform:translateX(-50%);font-weight:600;font-size:15px;white-space:nowrap}
+#hero #hint svg{display:block;margin:0 auto}
+@media(min-width:900px){#hero .t{top:24vh;right:auto;width:36vw}#hero .t p{font-size:18px;margin:20px 0 26px}}
+@media(max-width:899px){#hero .t p{margin:8px 0 12px;font-size:15px;line-height:1.4}}
+@media(min-width:900px){#hero #prog{right:230px}}
+
+/* ---------- cut-out bottle photos inside photo frames ---------- */
+.noct-img-wrap img[src*="bottles/"]{object-fit:contain;padding:18px 0;background:radial-gradient(circle at 50% 55%,#8a4524,#260f0c 72%)}
+.p-thumb img[src*="bottles/"],.detail-img-box img[src*="bottles/"]{object-fit:contain;padding:22px 0;background:radial-gradient(circle at 50% 55%,#fffaf1,#efd9bd 80%)}
+.cart-row-card img[src*="bottles/"],.drawer-body img[src*="bottles/"]{object-fit:contain;background:#f6e5d0}
+.spotlight-bottle-wrap img{mix-blend-mode:normal;filter:none;width:auto;height:min(430px,52vh);margin:auto;object-fit:contain}
+
+/* inner pages: .page-pad and the product grid had wiped out the side padding of .container */
+.container.page-pad,.container.col-grid-stage{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}

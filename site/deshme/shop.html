@@ -3,105 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#efeee9">
+<meta name="theme-color" content="#FBF1E3">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/deshme/css/app.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/deshme/css/styles.css?v=1"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=1"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=1"><link rel="stylesheet" href="/deshme/css/site.css?v=1">
 <title>Shop perfumes | d'eshme</title>
+<meta name="description" content="Shop long-lasting d'eshme perfumes, made in India.">
 </head>
 <body>
 <div id="site-header"></div>
-<main class="wrap">
-  <div class="page-head"><div class="crumbs"><a href="/">Home</a> / <span id="crumb">Shop all</span></div><h1 id="title">All perfumes</h1><p id="sub">Long-lasting perfumes for every mood.</p></div>
-  <div class="toolbar">
-    <div class="chips" id="chips"></div>
-    <div class="tools">
-      <input class="select search-in" id="q" type="search" placeholder="Search perfumes" aria-label="Search">
-      <button class="select filter-btn" type="button" id="fBtn" aria-expanded="false">Filters <span id="fCount"></span></button>
-      <select class="select" id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select>
+<main>
+  <div class="col-hero-band"><div class="container"><span class="ed-kicker">THE COLLECTION · EST. 2026</span><h1 class="col-hero-title" id="title">Every <em>d'eshme</em> fragrance</h1><p class="col-hero-sub">Long-lasting perfumes, made in India.</p></div></div>
+  <div class="container col-grid-stage"><div class="shop-layout">
+    <details class="shop-filters" id="shopFilters">
+      <summary><span id="filterTitle">Filters</span><span aria-hidden="true">+</span></summary>
+      <fieldset><legend>Collection</legend><div class="filter-chips" id="categoryFilterBar"></div></fieldset>
+      <fieldset id="scentSet" hidden><legend>Scent</legend><div class="filter-chips" id="scentFilterBar"></div></fieldset>
+      <fieldset id="sizeSet" hidden><legend>Size</legend><div class="filter-chips" id="sizeFilterBar"></div></fieldset>
+      <fieldset id="priceSet" hidden><legend>Price: up to <span id="priceNow"></span></legend><input type="range" id="priceRange" step="10" aria-label="Highest price"><div class="price-ends"><span id="priceLow"></span><span id="priceHigh"></span></div></fieldset>
+      <fieldset><label class="stock-check"><input type="checkbox" id="stockOnly"> In stock only</label><button type="button" class="clear-link" data-clear-filters hidden>Clear all filters</button></fieldset>
+    </details>
+    <div class="shop-main">
+      <div class="shop-bar"><span id="collectionCountLabel" role="status"></span><div class="col-tools">
+        <div class="col-search-wrap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="productSearchInput" class="lux-input col-search-input" placeholder="Search oud, citrus, vanilla..." aria-label="Search perfumes"></div>
+        <select id="sortSelect" class="lux-input col-sort-select" aria-label="Sort"><option value="featured">Sort: Most popular</option><option value="new">Newest</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top rated</option></select>
+      </div></div>
+      <div class="cards-grid" id="collectionGrid"><p class="shop-empty">Loading the collection…</p></div>
     </div>
-  </div>
-  <div class="filters" id="filters" hidden>
-    <div class="fgroup"><b>Size</b><div class="chips" id="fSize"></div></div>
-    <div class="fgroup"><b>Price</b><div class="chips" id="fPrice"></div></div>
-    <div class="fgroup"><b>Availability</b><div class="chips"><label class="chip chk"><input type="checkbox" id="fStock"> In stock only</label></div></div>
-    <button class="link" type="button" id="fClear">Clear filters</button>
-  </div>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid" style="margin-bottom:80px"></div>
+  </div></div>
 </main>
-<div id="site-footer"><footer class="ftr"><div class="wrap"><div class="ftr__legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
-<script src="/deshme/js/products.js?v=4"></script>
-<script src="/deshme/js/app.js?v=8"></script>
-<script>
-(function () {
-  var D = window.Deshme, data, cat = 'all', sizes = {}, price = '', stock = false;
-  var PRICES = [['0-500', 'Under ₹500'], ['500-1000', '₹500 – ₹1,000'], ['1000-2000', '₹1,000 – ₹2,000'], ['2000-', 'Above ₹2,000']];
-  var qs = new URLSearchParams(location.search), qIn = document.getElementById('q');
-  qIn.value = qs.get('q') || '';
-  if (qs.get('focus') === 'search') setTimeout(function () { qIn.focus(); }, 50);
-  function fromPath() { var m = location.pathname.match(/^\/collections\/([a-z0-9-]+)/); cat = m && m[1] !== 'all' ? m[1] : 'all'; }
-  function title() { return cat === 'all' ? 'All perfumes' : (D.colTitle(cat) || 'Perfumes'); }
-  function match(p) {
-    if (cat !== 'all' && p.collections.indexOf(cat) < 0) return false;
-    var q = qIn.value.trim().toLowerCase();
-    if (q && (p.title + ' ' + p.short + ' ' + p.tags.join(' ') + ' ' + p.type).toLowerCase().indexOf(q) < 0) return false;
-    var sel = Object.keys(sizes).filter(function (k) { return sizes[k]; });
-    var vs = p.variants.filter(function (v) { return (!sel.length || sel.indexOf(v.title) >= 0) && (!stock || v.available); });
-    if (price) { var r = price.split('-'), lo = Number(r[0]), hi = r[1] ? Number(r[1]) : Infinity; vs = vs.filter(function (v) { return v.price >= lo && v.price < hi; }); }
-    return vs.length > 0;
-  }
-  function render() {
-    var list = data.products.filter(match), s = document.getElementById('sort').value;
-    list.sort(function (a, b) {
-      if (s === 'low') return D.mainVariant(a).price - D.mainVariant(b).price;
-      if (s === 'high') return D.mainVariant(b).price - D.mainVariant(a).price;
-      if (s === 'new') return String(b.created).localeCompare(String(a.created));
-      if (s === 'az') return a.title.localeCompare(b.title);
-      return (b.sold || b.reviews || 0) - (a.sold || a.reviews || 0);
-    });
-    document.getElementById('grid').innerHTML = list.length ? list.map(D.card).join('') : '<div class="empty" style="grid-column:1/-1"><p>No perfumes match these filters.</p></div>';
-    document.getElementById('count').textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
-    document.getElementById('title').textContent = title();
-    document.getElementById('crumb').textContent = title();
-    document.getElementById('sub').textContent = cat === 'all' ? 'Long-lasting perfumes for every mood.' : data.products.filter(function (p) { return p.collections.indexOf(cat) >= 0; }).length + ' long-lasting perfumes';
-    document.title = title() + " | d'eshme";
-    var cols = [{ handle: 'all', title: 'All' }].concat(data.collections.filter(function (c) { return c.count > 0; }));
-    document.getElementById('chips').innerHTML = cols.map(function (c) {
-      return '<a class="chip' + (c.handle === cat ? ' on' : '') + '" href="/collections/' + D.esc(c.handle) + '" data-cat="' + D.esc(c.handle) + '">' + D.esc(c.title) + '</a>';
-    }).join('');
-    var n = Object.keys(sizes).filter(function (k) { return sizes[k]; }).length + (price ? 1 : 0) + (stock ? 1 : 0);
-    document.getElementById('fCount').textContent = n ? '(' + n + ')' : '';
-  }
-  function drawFilters() {
-    var all = {};
-    data.products.forEach(function (p) { p.variants.forEach(function (v) { if (v.title) all[v.title] = 1; }); });
-    var list = Object.keys(all).sort(function (a, b) { return (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b); });
-    document.getElementById('fSize').innerHTML = list.length ? list.map(function (t) { return '<button type="button" class="chip' + (sizes[t] ? ' on' : '') + '" data-size="' + D.esc(t) + '">' + D.esc(t) + '</button>'; }).join('') : '<span class="count">One size</span>';
-    document.getElementById('fPrice').innerHTML = PRICES.map(function (r) { return '<button type="button" class="chip' + (price === r[0] ? ' on' : '') + '" data-price="' + r[0] + '">' + r[1] + '</button>'; }).join('');
-  }
-  document.getElementById('sort').addEventListener('change', render);
-  qIn.addEventListener('input', render);
-  document.getElementById('fBtn').addEventListener('click', function () { var f = document.getElementById('filters'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); });
-  document.getElementById('filters').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-size],[data-price]'); if (!b) return;
-    if (b.hasAttribute('data-size')) { var t = b.getAttribute('data-size'); sizes[t] = !sizes[t]; }
-    else { price = price === b.getAttribute('data-price') ? '' : b.getAttribute('data-price'); }
-    drawFilters(); render();
-  });
-  document.getElementById('fStock').addEventListener('change', function () { stock = this.checked; render(); });
-  document.getElementById('fClear').addEventListener('click', function () { sizes = {}; price = ''; stock = false; document.getElementById('fStock').checked = false; qIn.value = ''; drawFilters(); render(); });
-  document.getElementById('chips').addEventListener('click', function (e) {
-    var a = e.target.closest('[data-cat]'); if (!a) return;
-    e.preventDefault(); cat = a.getAttribute('data-cat'); history.pushState(null, '', '/collections/' + cat); render();
-  });
-  window.addEventListener('popstate', function () { fromPath(); render(); });
-  fromPath();
-  D.load().then(function (d) { data = d; drawFilters(); render(); });
-})();
-</script>
+<div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
+<script src="/deshme/js/app.js?v=9"></script>
+<script src="/deshme/js/shop.js?v=1"></script>
 <script src="/store/js/track.js?v=2" data-p="collection" defer></script>
 </body>
 </html>
