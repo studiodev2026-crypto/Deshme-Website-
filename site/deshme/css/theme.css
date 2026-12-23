@@ -137,7 +137,7 @@ body:not(:has(#hero)) .parfs-header .parfs-burger span{background:var(--black)}b
 /* profile page (/account): login with OTP, orders, tracking */
 /* login: big red name behind the bottle, on ivory */
 body:has(#acc .ac-stage) .parfs-header{background:none;border-color:transparent}body:has(#acc .ac-stage) .ask-deshme-pill{display:none}
-.ac-stage{position:relative;overflow:hidden;min-height:max(100svh,660px);display:flex;flex-direction:column;background:linear-gradient(#FBF9F5,#F1EBE2);color:var(--espresso)}
+.ac-stage{position:relative;overflow:hidden;min-height:max(100svh,560px);display:flex;flex-direction:column;background:linear-gradient(#FBF9F5,#F1EBE2);color:var(--espresso)}
 .ac-scene{position:absolute;inset:0}.ac-name{position:absolute;top:15svh;left:50%;transform:translateX(-50%);width:min(94vw,960px);color:var(--logo);transition:opacity .5s,top .7s cubic-bezier(.2,.8,.3,1);animation:acIn .8s backwards}.ac-name svg{display:block;width:100%;height:auto}
 .ac-bottle{--h:43svh;position:absolute;left:50%;top:9svh;height:var(--h);width:auto;margin-left:calc(var(--h)*-.202);filter:drop-shadow(0 24px 16px #6b4a1f55);transition:opacity .4s;animation:acIn 1s .1s cubic-bezier(.2,.8,.3,1) backwards}
 .otp .ac-name{top:34svh;opacity:.07}.otp .ac-bottle{opacity:0}
@@ -152,7 +152,13 @@ body:has(#acc .ac-stage) .parfs-header{background:none;border-color:transparent}
 .ac-body .ac-say{margin:0 0 10px;font-weight:600;min-height:1.6em;transition:color .2s}.ac-body .ac-say.ok{color:var(--pine)}.ac-body .ac-say.bad{color:#B4241A}
 .ac-code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:340px;margin:0 auto}.ac-code input{position:absolute;inset:0;z-index:1;width:100%;opacity:0;font-size:16px;border:0;cursor:text}
 .ac-code i{display:grid;place-items:center;aspect-ratio:50/58;border-radius:13px;background:#fff;border:1px solid #D9C7AA;font:600 1.5rem/1 var(--font-sans)}.ac-code input:focus~.on{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
-@media(min-width:900px){.ac-name{top:14svh}.ac-bottle{--h:50svh}}@media(prefers-reduced-motion:reduce){.ac-name,.ac-bottle{animation:none}}
+@media(min-width:900px){.ac-name{top:14svh}.ac-bottle{--h:50svh}}
+/* no footer on the login; keyboard open: header, small bottle and form share the visible part */
+body:has(#acc:not(.in)) .parfs-footer{display:none}
+.ac-stage.kb{min-height:0;height:var(--vv)}.kb .ac-name,.kb .ac-bottle{animation:none;transition:opacity .2s}
+.phone.kb .ac-bottle{--h:max(0px,calc(var(--vv) - 282px));top:60px}.phone.kb .ac-name{--h:max(0px,calc(var(--vv) - 282px));width:min(94vw,calc(var(--h)*2.1));top:calc(60px + var(--h)*.2)}
+.kb .ac-body{padding-bottom:12px}.kb h1{font-size:2rem}.phone.kb .ac-body p:not(.ac-err){display:none}.phone.kb label{margin:8px 0 5px}.kb .ac-phone,.kb .ac-pine{min-height:52px}.kb .ac-phone input{padding-block:11px}.kb .ac-pine{margin-top:9px}
+body:has(.otp.kb) .parfs-header{visibility:hidden}.otp.kb .ac-body{margin:0 auto;padding-top:4px}.otp.kb h1{display:none}.otp.kb .ac-head>p{margin:0}.otp.kb .ac-rope{width:auto;max-width:100%;height:calc(var(--vv) - 192px);margin:0 auto}.otp.kb .ac-say{margin-bottom:6px}.otp.kb .ac-code{max-width:310px}.otp.kb .ac-tray .ac-link{min-height:38px;margin-top:4px}.otp.kb .ac-name{top:26%}body:has(.ac-stage.low) .parfs-header,.low .ac-scene,.phone.low h1{display:none}@media(prefers-reduced-motion:reduce){.ac-name,.ac-bottle{animation:none}}
 
 .ac-page{max-width:820px;min-height:78vh}.ac-page h1{font:500 clamp(2rem,7vw,2.6rem)/1.1 var(--font-serif)}.ac-page h1 em{font-style:italic;color:#80603A}
 .ac-card{max-width:440px;margin:0 auto;background:#fff;border:1px solid #DFD5C7;border-radius:22px;padding:28px 22px 24px;text-align:center}
