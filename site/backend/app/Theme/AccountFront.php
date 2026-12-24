@@ -5,7 +5,7 @@
  *   POST /tm-account/otp       {phone}          send the login code
  *   POST /tm-account/verify    {phone, code}    check it, log in (sets the tm_cust cookie)
  *   GET  /tm-account/me                         profile + order history (401 when not logged in)
- *   POST /tm-account/profile   {first_name, last_name, email}
+ *   POST /tm-account/profile   {first_name, last_name, email, avatar?}
  *   POST /tm-account/return    multipart: order, reason, note, items (JSON), file (the unboxing video, compulsory)   ask to send a delivered order back (when returns are switched on)
  *   POST /tm-account/return-cancel {id}                                  take the request back (before the owner decided)
  *   POST /tm-account/logout    {everywhere?}

@@ -258,5 +258,5 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 
   chrome(); onScroll();
-  window.Deshme = { $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
+  window.Deshme = { contact: { whatsapp: WA_SHOW, email: EMAIL }, $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
 })();

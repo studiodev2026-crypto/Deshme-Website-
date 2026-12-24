@@ -1,6 +1,5 @@
-/* The two moving pictures of the profile page.
-   DeshmeRope(canvas): the OTP numbers drop on a rope. Wrong OTP: it snaps. Right OTP: it throws them up, they make one round and become the tick.
-   DeshmeFace(canvas): the round profile picture that fills with perfume after login. */
+/* The moving picture of the login.
+   DeshmeRope(canvas): the OTP numbers drop on a rope. Wrong OTP: it snaps. Right OTP: it throws them up, they make one round and become the tick. */
 (() => {
   const TAU = Math.PI * 2, GOLD = '#C4A47C', DEEP = '#A9824C', OK = '#0F4B3C', BAD = '#D8342B';
   const DROP = { amber: ['#FFE3A0', '#EDB145', '#C07F1C', '#4A2A08'], pine: ['#4E9C85', '#1B6B56', '#0F4B3C', '#FFFFFF'], red: ['#FF9A8F', '#E8483D', '#BE2A20', '#FFFFFF'] };      // light, body, edge, number
@@ -112,18 +111,5 @@
       set(code) { const now = b.map((o) => o.ch).join(''); if (r || !code.startsWith(now)) { let k = 0; while (!r && k < now.length && now[k] === code[k]) k++; if (r) reset(); else b.length = k; } [...code.slice(b.length)].forEach((ch) => { const i = b.length; b.push({ ch, i, x: sx(i), y: -20, vx: 0, vy: 260 }); }); },
       end(ok) { r = ok ? 1 : -1; t = 0; }, reset, okSeconds: PULL + .2 + FLY + ROUND + TICK + .55, badSeconds: 2.3,
     };
-  };
-
-  window.DeshmeFace = (canvas) => {
-    const Q = 75, R = 58; let T = 0, k = 0, to = 0, ch = '';
-    run(canvas, 150, 150, (g, dt) => {
-      T += dt; k += clamp(to - k, -dt / 1.5, dt / 1.5); const e = soft(k);
-      g.fillStyle = '#EAE0D2'; g.beginPath(); g.arc(Q, Q, R, 0, TAU); g.fill(); g.save(); g.beginPath(); g.arc(Q, Q, R, 0, TAU); g.clip();
-      g.globalAlpha = 1 - clamp(e * 1.6); g.fillStyle = '#A9987F'; g.beginPath(); g.arc(Q, Q - 14 + Math.sin(T * 1.6) * 1.5, 17, 0, TAU); g.fill(); g.beginPath(); g.ellipse(Q, Q + 46, 34, 32, 0, Math.PI, TAU); g.fill(); g.globalAlpha = 1;
-      for (const [c, o, d] of [['#D9BE95', 1.6, 6], ['#A57E48', 0, 0]]) { g.fillStyle = c; g.beginPath(); g.moveTo(0, 150); for (let x = 0; x <= 150; x += 3) g.lineTo(x, lerp(Q + R - 8, Q - R + 20, e) - d + Math.sin(x * .06 + T * 2.6 + o) * lerp(3, 5, e)); g.lineTo(150, 150); g.fill(); }
-      const f = clamp(e * 2 - 1); if (f) { g.globalAlpha = f; g.fillStyle = '#fff'; g.font = '600 58px "Cormorant Garamond",Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, Q, Q + 3); } g.restore();
-      const a = T * .9; g.strokeStyle = GOLD; g.lineCap = 'round'; g.globalAlpha = .35; g.lineWidth = 1.5; g.beginPath(); g.arc(Q, Q, R + 8, 0, TAU); g.stroke(); g.globalAlpha = 1; g.lineWidth = 3; g.beginPath(); g.arc(Q, Q, R + 8, a, a + lerp(1, 2.4, e)); g.stroke(); g.fillStyle = OK; g.beginPath(); g.arc(Q + Math.cos(a + lerp(1, 2.4, e)) * (R + 8), Q + Math.sin(a + lerp(1, 2.4, e)) * (R + 8), 4, 0, TAU); g.fill();
-    });
-    return { fill(letter) { ch = letter; to = 1; }, empty() { to = 0; } };
   };
 })();

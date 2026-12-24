@@ -23,7 +23,10 @@ use App\Core\Database;
 
 final class CustomerAuth
 {
-    private const SCHEMA = '1';
+    /** The characters a customer can choose as the profile picture (drawn in deshme/js/avatar.js). */
+    public const AVATARS = ['bottle', 'woman', 'bun', 'man', 'safa'];
+
+    private const SCHEMA = '1-avatar';
     public const COOKIE = 'tm_cust';
     private const DAYS = 30;
     private const CODE_MINUTES = 10;
@@ -74,6 +77,9 @@ final class CustomerAuth
                 PRIMARY KEY (id),
                 KEY idx_clf_ip (ip, created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+            if (!(int) Database::value("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'customers' AND COLUMN_NAME = 'avatar'")) {
+                Database::execute('ALTER TABLE customers ADD COLUMN avatar VARCHAR(10) NULL');
+            }
             Orders::set('custauth.schema', self::SCHEMA);
         }
         self::$ready = true;
@@ -299,7 +305,7 @@ final class CustomerAuth
     public static function account(): array
     {
         $me = self::need();
-        $c = Database::one('SELECT id, first_name, last_name, email, phone, reward_points, created_at FROM customers WHERE id = ?', [$me['id']]) ?? [];
+        $c = Database::one('SELECT id, first_name, last_name, email, phone, avatar, reward_points, created_at FROM customers WHERE id = ?', [$me['id']]) ?? [];
         $rows = Database::all("SELECT * FROM orders WHERE is_draft = 0 AND (customer_id = ? OR RIGHT(REPLACE(REPLACE(phone, ' ', ''), '+', ''), 10) = ?) ORDER BY placed_at DESC, id DESC LIMIT 100", [$me['id'], $me['phone']]);
         $ids = array_map(static fn($r) => (int) $r['id'], $rows);
         $items = $sr = [];
@@ -356,7 +362,7 @@ final class CustomerAuth
         return [
             'customer' => [
                 'first_name' => (string) ($c['first_name'] ?? ''), 'last_name' => (string) ($c['last_name'] ?? ''),
-                'email' => (string) ($c['email'] ?? ''), 'phone' => $me['phone'], 'points' => (int) ($c['reward_points'] ?? 0), 'wishlist' => (function () use ($me): array { try { return CustomerExtras::wishlist((string) $me['phone']); } catch (\Throwable) { return []; } })(),
+                'email' => (string) ($c['email'] ?? ''), 'phone' => $me['phone'], 'avatar' => (string) ($c['avatar'] ?? ''), 'points' => (int) ($c['reward_points'] ?? 0), 'wishlist' => (function () use ($me): array { try { return CustomerExtras::wishlist((string) $me['phone']); } catch (\Throwable) { return []; } })(),
                 'addresses' => (function () use ($me): array { try { return CustomerExtras::addresses((string) $me['phone']); } catch (\Throwable) { return []; } })(),
                 'credit' => (function () use ($me): array { try { return StoreCredit::forCustomer((string) $me['phone']); } catch (\Throwable) { return ['balance' => 0, 'history' => []]; } })(),
                 'since' => (string) ($c['created_at'] ?? ''),
@@ -414,6 +420,9 @@ final class CustomerAuth
             throw new ApiException('This email is already used by another account.', 409);
         }
         Database::execute('UPDATE customers SET first_name = ?, last_name = ?, email = ? WHERE id = ?', [$first, $last ?: null, $email ?: null, $me['id']]);
+        if (in_array($in['avatar'] ?? null, self::AVATARS, true)) {
+            Database::execute('UPDATE customers SET avatar = ? WHERE id = ?', [$in['avatar'], $me['id']]);
+        }
         return self::account();
     }
 
