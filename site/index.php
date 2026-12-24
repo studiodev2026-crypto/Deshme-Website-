@@ -58,12 +58,24 @@ if ($path === '/' || $path === '/index.html') {
     $page = 'about.html';
 }
 
-http_response_code($page === '404.html' ? 404 : 200);
+$status = $page === '404.html' ? 404 : 200;
+$html = null;
+if ($method === 'GET' || $method === 'HEAD') {
+    try {                                                            // the owner's wording, Google / WhatsApp facts, Pixel and Analytics
+        require_once __DIR__ . '/backend/app/bootstrap.php';
+        [$status, $html] = \App\Theme\Storefront::render($page, $path);
+    } catch (\Throwable $e) {                                         // e.g. the database is away: the page itself still opens
+        error_log('storefront: ' . $e->getMessage());
+        $html = null;
+    }
+}
+header_remove('X-Robots-Tag');                                       // pages that Google must not list say so themselves
+http_response_code($status);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 if ($method === 'GET') {
-    readfile(__DIR__ . '/deshme/' . $page);
+    echo $html ?? file_get_contents(__DIR__ . '/deshme/' . $page);
 }

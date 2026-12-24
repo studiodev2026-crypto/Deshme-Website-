@@ -75,7 +75,8 @@
       { key: 'marketing.ga',      label: 'Google Analytics',   href: 'online-store/google-analytics.html', need: 'marketing.view' }
     ] },
     // Online Store in 3 small groups (owner, 3 Dec 2026); `group` shows a small heading in the menu
-    { key: 'store',     label: 'Online Store', href: 'online-store/themes.html', need: 'store.view', children: [
+    { key: 'store',     label: 'Online Store', href: 'online-store/home-page.html', need: 'store.view', children: [
+      { key: 'store.home',        label: 'Home page',          href: 'online-store/home-page.html', need: 'store.view', group: 'Look' },
       { key: 'store.themes',      label: 'Themes',             href: 'online-store/themes.html', need: 'store.view', group: 'Look' },
       { key: 'store.page',        label: 'Store page',         href: 'online-store/store-page.html', need: 'store.view', group: 'Look' },
       { key: 'store.menu',        label: 'Menu circles',       href: 'online-store/menu-circles.html', need: 'store.view', group: 'Look' },

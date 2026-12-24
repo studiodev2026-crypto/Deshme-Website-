@@ -21,6 +21,7 @@ final class ActivityLog
         'orders.change_size' => ['Orders', 'Changed the size of a line'],
         'products.save' => ['Products', 'Edited product'], 'products.media_upload' => ['Products', 'Added a picture to product'], 'products.duplicate' => ['Products', 'Duplicated a product'],
         'products.import' => ['Products', 'Imported products from CSV'], 'collections.save_products' => ['Products', 'Changed products in collection'],
+        'sitehome.save' => ['Online store', 'Changed the home page'], 'sitehome.reset' => ['Online store', 'Put the original home page back'], 'sitehome.upload' => ['Online store', 'Uploaded a slider photo'],
         'menu.save' => ['Online store', 'Changed the menu'], 'menu.upload' => ['Online store', 'Uploaded a menu picture'],
         'themes.import_start' => ['Online store', 'Started a theme import'], 'themes.import_step' => ['Online store', 'Theme import step'],
         'themes.publish' => ['Online store', 'Published a theme'], 'themes.duplicate' => ['Online store', 'Duplicated a theme'],

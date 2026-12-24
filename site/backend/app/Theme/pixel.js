@@ -45,7 +45,9 @@
   function viewContent() {
     var m = location.pathname.match(/^\/products\/([^\/?#.]+)\/?$/);
     if (!m || !ofetch) { return; }
-    ofetch('/products/' + m[1] + '.js', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+    var P = window.__TM_PRODUCT;                                           // written into the page by the server (prices in rupees)
+    (P && P.variants ? Promise.resolve({ title: P.title, type: P.type, variants: P.variants.map(function (x) { return { id: x.id, available: x.available, price: x.price * 100 }; }) })
+      : ofetch('/products/' + m[1] + '.js', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; })).then(function (p) {
       if (!p || !p.variants || !p.variants.length) { return; }
       var want = new URLSearchParams(location.search).get('variant'), v = null;
       p.variants.forEach(function (x) { if (String(x.id) === want) { v = x; } });

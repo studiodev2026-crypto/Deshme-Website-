@@ -61,7 +61,7 @@ final class Seo
         }
         header('Content-Type: application/xml; charset=utf-8');
         if ($method === 'GET') {
-            echo (string) Cache::remember('seo.sitemap', 3600, static fn(): string => self::sitemap());
+            echo (string) Cache::remember('seo.sitemap2', 3600, static fn(): string => self::sitemap());
         }
         exit;
     }
@@ -138,19 +138,15 @@ TXT;
 
     private static function sitemap(): string
     {
-        $urls = [['/', date('Y-m-d'), '1.0', ''], ['/collections/all', date('Y-m-d'), '0.8', ''], ['/pages/about_us', '', '0.4', ''], ['/pages/help_desk', '', '0.4', ''], ['/pages/store', '', '0.5', '']];
-        try {
-            foreach (Database::all("SELECT handle FROM offer_pages WHERE is_active = 1") as $r) {
-                $urls[] = ['/pages/' . $r['handle'], '', '0.6', ''];
-            }
-        } catch (\Throwable) {
-            // no offer pages table yet
+        $urls = [['/', date('Y-m-d'), '1.0', ''], ['/collections/all', date('Y-m-d'), '0.8', '']];
+        foreach (['about', 'contact', 'shipping-policy', 'return-exchange', 'terms', 'privacy-policy'] as $pg) {
+            $urls[] = ['/pages/' . $pg, '', '0.4', ''];
         }
         foreach (Database::all("SELECT handle, updated_at FROM collections WHERE is_published = 1 AND handle <> 'all' ORDER BY id") as $r) {
             $urls[] = ['/collections/' . $r['handle'], substr((string) $r['updated_at'], 0, 10), '0.7', ''];
         }
         foreach (Database::all("SELECT p.handle, p.updated_at, (SELECT COALESCE(NULLIF(pi.src_local, ''), pi.src_original) FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.position, pi.id LIMIT 1) img
-                FROM products p WHERE p.status = 'active' ORDER BY p.units_sold DESC, p.id") as $r) {
+                FROM products p WHERE p.status = 'active' AND (SELECT MIN(v.price) FROM product_variants v WHERE v.product_id = p.id) >= " . Storefront::TEST_PRICE . ' ORDER BY p.units_sold DESC, p.id') as $r) {
             $urls[] = ['/products/' . $r['handle'], substr((string) $r['updated_at'], 0, 10), '0.9', self::abs((string) ($r['img'] ?? ''))];
         }
         $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"

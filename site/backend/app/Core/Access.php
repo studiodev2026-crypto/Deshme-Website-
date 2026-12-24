@@ -45,7 +45,7 @@ final class Access
         'returns' => 'orders',
         'credit' => 'orders',
         'themes' => 'store', 'themefiles' => 'store', 'menu' => 'store', 'filters' => 'store', 'cards' => 'store', 'cartbuilder' => 'store',
-        'facts' => 'store', 'offerlock' => 'store', 'poptimes' => 'store', 'btnlinks' => 'store', 'favicon' => 'store', 'iceimg' => 'store', 'storepage' => 'store', 'speed' => 'store',
+        'facts' => 'store', 'offerlock' => 'store', 'poptimes' => 'store', 'btnlinks' => 'store', 'favicon' => 'store', 'sitehome' => 'store', 'iceimg' => 'store', 'storepage' => 'store', 'speed' => 'store',
         'pixel' => 'marketing', 'ga' => 'marketing', 'import' => 'import',
         'checkout' => 'settings', 'shiprocket' => 'settings', 'whatsapp' => 'settings', 'push' => 'settings', 'reviews' => 'settings',
         'taxes' => 'settings', 'invoice' => 'settings', 'customerlogin' => 'settings', 'integrations' => 'settings', 'activity' => 'settings',

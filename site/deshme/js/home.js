@@ -3,7 +3,7 @@
   'use strict';
   const D = window.Deshme, { $, esc, inr } = D, wide = () => innerWidth > 1024, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const B = '/deshme/img/bottles/';
-  /* The five signature perfumes. As soon as Admin has an Active product with the same name, its price, link and "Add to bag" appear here. */
+  /* The slider: the owner's slides (Admin > Online Store > Home page), else the five signature perfumes. As soon as Admin has an Active product with the same name, its price, link and "Add to bag" appear here. */
   const SLIDES = [
     ['ruby', 'Ruby', 'Spice', 'Crisp red apple and blood orange over cinnamon and star anise, settling into soft vanilla.'],
     ['azure', 'Azure', 'Citrus', 'Sparkling lemon and lime with green leaves, resting on a smooth sandalwood base.'],
@@ -21,14 +21,15 @@
   D.load().then((data) => {
     P = data.products;
     const matched = [];
-    const slides = SLIDES.map(([rain, a, b, desc]) => {
-      const p = D.byName(`${a} ${b}`), v = p && D.mainVariant(p);
+    const own = window.DESHME_SITE?.slides?.map((s) => [s.look, s.a, s.b, s.d, s.p, s.img]);
+    const slides = (own || SLIDES).map(([rain, a, b, desc, handle, img]) => {
+      const p = D.find(handle) || D.byName(`${a} ${b}`.trim()), v = p && D.mainVariant(p);
       if (p) matched.push({ id: p.id, url: p.url, price: v.price, variant: v.title || 'In stock' });
-      return { rain, titleLine1: a, titleLine2Italic: b, desc, image: `${B}${rain}.webp`, productId: p ? p.id : null };
+      return { rain, titleLine1: a, titleLine2Italic: b, desc, image: img || `${B}${rain}.webp`, productId: p ? p.id : null };
     });
     window.deshmeHero(slides, matched, inr);
 
-    document.querySelectorAll('[data-sig]').forEach((el) => { const p = D.byName(el.dataset.sig); if (p) el.href = p.url; });
+    document.querySelectorAll('[data-sig]').forEach((el) => { const p = D.byName(el.querySelector('strong').textContent.trim()) || D.byName(el.dataset.sig); if (p) el.href = p.url; });
     const gold = D.byName('Golden Vanilla');
     if (gold && D.inStock(gold)) {
       const v = D.mainVariant(gold);

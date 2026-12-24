@@ -20,7 +20,7 @@ const THEME={
  violet:{bg:['#4d2085','#1a0838'],i:['apple','flower','wood','pod']}};
 const P=slides.map(s=>({...(THEME[s.rain]||THEME.ruby),a:s.titleLine1||'',b:[s.titleLine2Italic,s.titleLine2Plain].filter(Boolean).join(' '),d:s.desc||'',img:s.image,cta:s.ctaPrimary||'Discover the scent',p:products.find(p=>p.id===s.productId)}));
 const N=P.length,WORD=['','One','Two','Three','Four','Five','Six','Seven','Eight'][N]||String(N);
-const END={a:`${WORD} scent${N>1?'s':''}.`,b:'One bottle.',bg:['#fffaf0','#f8e4c8'],lt:1};
+const TXT=window.DESHME_SITE?.text||{},END={a:TXT.endA||`${WORD} scent${N>1?'s':''}.`,b:TXT.endB||'One bottle.',bg:['#fffaf0','#f8e4c8'],lt:1};
 const NAME={apple:'Red apple',blood:'Blood orange',cinnamon:'Cinnamon',anise:'Star anise',flower:'Vanilla orchid',leaf:'Green leaf',lemon:'Lemon',lime:'Lime',wood:'Sandalwood',pod:'Vanilla bean'};
 
 const PIC=window.deshmeNotes,src=(k,v)=>`/deshme/img/notes/${k}${v}.webp`,nth={};
@@ -35,7 +35,7 @@ const stage=$('#stage'),scene=$('#scene'),RATIO=861/348;
 const add=(c,h,to=scene)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;to.append(e);return e};
 const B=P.map(p=>({e:add('b',`<img src="${esc(p.img)}" alt="${esc(p.a+' '+p.b)} bottle">`)}));
 const letters=s=>[...s].map(c=>`<b>${c===' '?'&nbsp;':esc(c)}</b>`).join('');
-const X=[...P,END].map((p,i)=>{const h=i?'h2':'h1',e=add('t',`<${h} aria-label="${esc(p.a+' '+p.b)}"><span>${letters(p.a)}</span><span>${letters(p.b)}</span></${h}>`+(i<N?`<p>${esc(p.d)}</p><div class="buy">`+(p.p?`<a href="${esc(p.p.url)}">${esc(p.cta)}</a><div><strong>${fmt(p.p.price)}</strong><small>${esc(p.p.variant)}</small></div>`:`<a href="/collections/all">Explore the collection</a>`)+`</div>`:`<p>Pick the one that feels like you.</p><div class="buy"><a href="/collections/all">Shop the collection</a></div>`),stage);return{e,b:[...e.querySelectorAll('b')],r:[...e.children].slice(1)}});
+const X=[...P,END].map((p,i)=>{const h=i?'h2':'h1',e=add('t',`<${h} aria-label="${esc(p.a+' '+p.b)}"><span>${letters(p.a)}</span><span>${letters(p.b)}</span></${h}>`+(i<N?`<p>${esc(p.d)}</p><div class="buy">`+(p.p?`<a href="${esc(p.p.url)}">${esc(p.cta)}</a><div><strong>${fmt(p.p.price)}</strong><small>${esc(p.p.variant)}</small></div>`:`<a href="/collections/all">Explore the collection</a>`)+`</div>`:`<p>${esc(TXT.endC||'Pick the one that feels like you.')}</p><div class="buy"><a href="/collections/all">Shop the collection</a></div>`),stage);return{e,b:[...e.querySelectorAll('b')],r:[...e.children].slice(1)}});
 $('#prog').innerHTML=P.map((p,i)=>`<button data-s="${i}" aria-label="${esc(p.a+' '+p.b)}"><i><u></u></i></button>`).join('');
 const U=[...document.querySelectorAll('#prog u')];
 

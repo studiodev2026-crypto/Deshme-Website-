@@ -20,7 +20,8 @@ final class Database
 {
     private static ?PDO $pdo = null;
 
-    public static function pdo(): PDO
+    /** @param bool $quick give up after half a second (pages that can also open without the database) */
+    public static function pdo(bool $quick = false): PDO
     {
         if (self::$pdo === null) {
             $dsn = sprintf(
@@ -32,7 +33,7 @@ final class Database
             );
 
             // Shared hosting sometimes refuses a connection for a moment (too many at once). Try again a few times.
-            $wait = [0, 400000, 1200000, 2500000];     // microseconds before each attempt
+            $wait = $quick ? [0, 400000] : [0, 400000, 1200000, 2500000];     // microseconds before each attempt
             foreach ($wait as $i => $us) {
                 if ($us > 0) {
                     usleep($us);

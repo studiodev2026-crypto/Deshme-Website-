@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("tm_admin_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<link rel="manifest" href="/admin/manifest.json">
+<link rel="apple-touch-icon" href="/admin/assets/app/apple-180.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Home page - Deshme Admin</title>
+<link rel="stylesheet" href="../assets/admin.css?v=20261304">
+<style>
+  /* Home page: big slider, side menu and every wording of the website's home page. */
+  .hp{max-width:860px;padding-bottom:90px}
+  .hp h2{font-size:16px;margin:0}
+  .hp-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hp-top h2{flex:1}
+  .hp-note{color:var(--text-2);font-size:13px;line-height:1.5;margin:0 0 12px}
+  .hp-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;gap:8px}
+  .hp-row.off{opacity:.55}
+  .hp-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hp-bar b{flex:1;min-width:90px;font-size:14px;overflow-wrap:anywhere}
+  .hp-bar label{display:flex;align-items:center;gap:6px;font-size:13px;min-height:34px;padding-right:6px}
+  .hp-slide{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px}
+  .hp-pic{height:190px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hp-pic img{max-width:100%;max-height:100%;object-fit:contain}
+  .hp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .hp .adm-lab{margin:0 0 4px}
+  .hp-file input{position:absolute;width:1px;height:1px;opacity:0}
+  .hp details{border-top:1px solid var(--line);padding:4px 0}.hp summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:14px}
+  .hp-f{margin-bottom:12px}.hp-f .hp-bar{justify-content:space-between}
+  .hp-f textarea{min-height:42px}
+  .hp-save{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:10px 14px}
+  .hp-save span{flex:1;font-size:13px;color:var(--text-2)}.hp-save span.bad{color:var(--bad)}.hp-save span.good{color:var(--ok)}
+  body.has-bnav .hp-save{bottom:calc(72px + env(safe-area-inset-bottom))}
+  @media (max-width:560px){.hp-two{grid-template-columns:1fr}.hp-slide{grid-template-columns:1fr}.hp-pic{height:150px}}
+</style>
+</head>
+<body class="adm pending" data-nav="store.home">
+<main class="adm-main">
+ <div class="hp">
+  <div class="adm-head"><h1>Home page</h1><span class="adm-sp"></span><a class="adm-btn" href="/" target="_blank" rel="noopener">Open website</a></div>
+  <section class="adm-card">
+    <div class="hp-top"><h2>Big slider</h2><button type="button" class="adm-btn sm" id="addSlide">Add slide</button></div>
+    <p class="hp-note">The perfumes at the top of the home page. The price and the button come from the product you choose.</p>
+    <div id="slides"></div>
+    <button type="button" class="adm-btn sm" data-reset="slides">Original slider</button>
+  </section>
+  <section class="adm-card">
+    <div class="hp-top"><h2>Side menu</h2><button type="button" class="adm-btn sm" id="addMenu">Add line</button></div>
+    <p class="hp-note">The menu that opens from the top left on every page. Start a link with / for a page of your shop, for example /collections/all, or paste a full https:// address.</p>
+    <div id="menu"></div>
+    <button type="button" class="adm-btn sm" data-reset="menu">Original menu</button>
+  </section>
+  <section class="adm-card">
+    <h2>Words on the home page</h2>
+    <p class="hp-note">Put *stars* around words for slanted letters, **two stars** for bold. A new line stays a new line. Empty a box to get the original back.</p>
+    <div id="text"></div>
+  </section>
+  <div class="hp-save"><span id="say" role="status">Nothing changed yet.</span><button type="button" class="adm-btn primary" id="save" disabled>Save</button></div>
+ </div>
+</main>
+<script src="../assets/api.js?v=20261304"></script>
+<script src="../assets/shell.js?v=20261305"></script>
+<script>
+document.addEventListener('tm:ready', function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, D = null, dirty = { slides: false, menu: false, text: {} };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
+  function say(t, kind) { $('say').textContent = t; $('say').className = kind || ''; }
+  function changed() { $('save').disabled = false; say('Not saved yet.'); }
+  function isDirty() { return dirty.slides || dirty.menu || Object.keys(dirty.text).length > 0; }
+  function field(label, input) { var l = el('label'); l.appendChild(el('span', 'adm-lab', label)); l.appendChild(input); return l; }
+  function input(value, max, on) { var i = el('input', 'adm-inp'); i.value = value; i.maxLength = max; i.addEventListener('input', function () { on(i.value); changed(); }); return i; }
+  function select(options, value, on) {
+    var s = el('select', 'adm-inp');
+    options.forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; s.appendChild(x); });
+    s.value = value; s.addEventListener('change', function () { on(s.value); changed(); }); return s;
+  }
+
+  /* one line of a list: name, on/off, up, down, delete */
+  function bar(kind, list, i, name, paint) {
+    var b = el('div', 'hp-bar'), title = el('b', '', name), lab = el('label'), c = el('input');
+    b.appendChild(title);
+    c.type = 'checkbox'; c.checked = !!list[i].on; c.addEventListener('change', function () { list[i].on = c.checked; touch(); });
+    lab.appendChild(c); lab.appendChild(document.createTextNode('Show')); b.appendChild(lab);
+    function touch() { dirty[kind] = true; changed(); paint(); }
+    function btn(t, label, off, fn) { var x = el('button', 'adm-btn sm', t); x.type = 'button'; x.title = label; x.setAttribute('aria-label', label + ': ' + name); x.disabled = off; x.addEventListener('click', fn); b.appendChild(x); }
+    function move(to) { var x = list.splice(i, 1)[0]; list.splice(to, 0, x); touch(); }
+    btn('↑', 'Move up', i === 0, function () { move(i - 1); });
+    btn('↓', 'Move down', i === list.length - 1, function () { move(i + 1); });
+    btn('Delete', 'Delete', list.length < 2, function () { if (window.confirm('Delete "' + name + '"?')) { list.splice(i, 1); touch(); } });
+    return { el: b, title: title };
+  }
+
+  function paintSlides() {
+    var box = $('slides'); box.textContent = '';
+    D.slides.forEach(function (s, i) {
+      var mark = function (k) { return function (v) { s[k] = v; dirty.slides = true; }; };
+      var row = el('div', 'hp-row' + (s.on ? '' : ' off')), b = bar('slides', D.slides, i, (s.a + ' ' + s.b).trim() || 'New slide', paintSlides);
+      row.appendChild(b.el);
+      var g = el('div', 'hp-slide'), left = el('div'), pic = el('div', 'hp-pic'), im = el('img'), right = el('div', 'hp-two');
+      im.alt = ''; im.src = api.asset(s.img || '/deshme/img/bottles/' + s.look + '.webp'); pic.appendChild(im); left.appendChild(pic); g.appendChild(left);
+      right.appendChild(field('First line', input(s.a, 24, mark('a'))));
+      right.appendChild(field('Second line', input(s.b, 24, mark('b'))));
+      var d = el('textarea', 'adm-inp'); d.value = s.d; d.maxLength = 200; d.addEventListener('input', function () { mark('d')(d.value); changed(); });
+      var fd = field('Text', d); fd.style.gridColumn = '1/-1'; right.appendChild(fd);
+      right.appendChild(field('Product (price and button)', select([['', 'The product with the same name']].concat(D.products.map(function (p) { return [p.handle, p.title]; })), s.p, mark('p'))));
+      right.appendChild(field('Colours and fruit', select(Object.keys(D.looks).map(function (k) { return [k, D.looks[k]]; }), s.look, function (v) { mark('look')(v); paintSlides(); })));
+      var act = el('div', 'hp-bar'); act.style.gridColumn = '1/-1';
+      var up = el('label', 'adm-btn sm hp-file', s.img ? 'Change bottle photo' : 'Own bottle photo'), f = el('input'); f.type = 'file'; f.accept = 'image/png,image/webp';
+      f.addEventListener('change', function () {
+        if (!f.files[0]) { return; }
+        say('Uploading the photo…');
+        api.upload('sitehome.upload', {}, f.files[0]).then(function (r) { s.img = r.url; dirty.slides = true; paintSlides(); changed(); }, function (e) { f.value = ''; say(e.message || 'The photo could not be uploaded.', 'bad'); });
+      });
+      up.appendChild(f); act.appendChild(up);
+      if (s.img) { var rm = el('button', 'adm-btn sm', 'Use the original bottle'); rm.type = 'button'; rm.addEventListener('click', function () { mark('img')(''); paintSlides(); changed(); }); act.appendChild(rm); }
+      act.appendChild(el('span', 'hp-note', 'PNG with a see-through background')).style.margin = 0;
+      right.appendChild(act); g.appendChild(right); row.appendChild(g); box.appendChild(row);
+    });
+    $('addSlide').disabled = D.slides.length >= 8;
+  }
+
+  function paintMenu() {
+    var box = $('menu'); box.textContent = '';
+    D.menu.forEach(function (m, i) {
+      var row = el('div', 'hp-row' + (m.on ? '' : ' off'));
+      row.appendChild(bar('menu', D.menu, i, m.t || 'New line', paintMenu).el);
+      var auto = { '#collections': 'Shows your first 4 collections by itself.', '#track': 'Opens WhatsApp to ask about an order.' }[m.u], two = el('div', 'hp-two');
+      if (m.u !== '#collections') { two.appendChild(field('Name', input(m.t, 40, function (v) { m.t = v; dirty.menu = true; }))); }
+      if (auto) { two.appendChild(el('p', 'hp-note', auto)); } else {
+        var u = input(m.u, 300, function (v) { m.u = v; dirty.menu = true; }); u.setAttribute('list', 'links'); u.placeholder = '/collections/all'; two.appendChild(field('Link', u));
+      }
+      row.appendChild(two); box.appendChild(row);
+    });
+    $('addMenu').disabled = D.menu.length >= 15;
+  }
+
+  function paintText() {
+    var box = $('text'), open = Array.prototype.map.call(box.querySelectorAll('details[open]'), function (d) { return d.dataset.g; }); box.textContent = '';
+    D.groups.forEach(function (g) {
+      var d = el('details'); d.dataset.g = g.name; d.open = open.indexOf(g.name) > -1; d.appendChild(el('summary', '', g.name));
+      g.rows.forEach(function (r) {
+        var t = el('textarea', 'adm-inp'), long = r.value.length > 70 || r.value.indexOf('\n') > -1; t.value = r.value; t.rows = long ? 3 : 1; t.maxLength = 1200; t.placeholder = r.original;
+        t.addEventListener('input', function () { dirty.text[r.key] = t.value; changed(); });
+        var f = field(r.label, t); f.className = 'hp-f'; f.style.display = 'block'; d.appendChild(f);
+      });
+      box.appendChild(d);
+    });
+  }
+  function paint(r) { D = r; dirty = { slides: false, menu: false, text: {} }; paintSlides(); paintMenu(); paintText(); $('save').disabled = true; }
+
+  $('addSlide').addEventListener('click', function () { D.slides.push({ look: 'ruby', a: '', b: '', d: '', p: '', img: '', on: true }); dirty.slides = true; changed(); paintSlides(); });
+  $('addMenu').addEventListener('click', function () { D.menu.push({ t: '', u: '', on: true }); dirty.menu = true; changed(); paintMenu(); });
+  $('save').addEventListener('click', function () {
+    var out = {}; if (dirty.slides) { out.slides = D.slides; } if (dirty.menu) { out.menu = D.menu; } if (Object.keys(dirty.text).length) { out.text = dirty.text; }
+    $('save').disabled = true; say('Saving…');
+    api.post('sitehome.save', out).then(function (r) { paint(r); say('Saved. The website shows it now.', 'good'); }, function (e) { $('save').disabled = false; say(e.message || 'Could not save.', 'bad'); });
+  });
+  document.querySelectorAll('[data-reset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!window.confirm('Bring back the original ' + (b.dataset.reset === 'menu' ? 'menu' : 'slider') + '? Your own version is removed, and changes on this page that are not saved are lost.')) { return; }
+      api.post('sitehome.reset', { part: b.dataset.reset }).then(function (r) { paint(r); say('The original is back.', 'good'); }, function (e) { say(e.message, 'bad'); });
+    });
+  });
+  window.addEventListener('beforeunload', function (e) { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  var links = el('datalist'); links.id = 'links';
+  ['/', '/collections/all', '/account', '/pages/about', '/pages/contact', '/pages/shipping-policy', '/pages/return-exchange', '/cart'].forEach(function (u) { var o = el('option'); o.value = u; links.appendChild(o); });
+  document.body.appendChild(links);
+  api.get('sitehome.get').then(paint, function (e) { say(e.message, 'bad'); });
+});
+</script>
+</body>
+</html>
