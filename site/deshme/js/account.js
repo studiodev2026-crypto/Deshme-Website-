@@ -16,12 +16,17 @@
   const show = (html, cls = '') => { clearInterval(timer); box.className = 'container page-pad inner-top ac-page ' + cls; box.innerHTML = html; };
   const say = (text) => { const e = $('acErr'); e.textContent = text; e.hidden = !text; };
 
-  /* ---------- login: the big red name behind the bottle. The picture stays while the steps change ---------- */
+  /* ---------- login: the bottle on the water (login-scene.js). The picture stays while the steps change ---------- */
   function room(step, html) {
     clearInterval(timer); let s = box.querySelector('.ac-stage');
     if (!s) {
-      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-scene" aria-hidden="true"><div class="ac-name">${document.querySelector('.center-brand-link svg').outerHTML}</div><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt=""></div><div class="ac-body"></div><div class="ac-foot" aria-hidden="true"><img src="/deshme/img/bottles/golden.webp" alt=""></div></section>`;
+      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-scene" aria-hidden="true"><canvas class="ac-live"></canvas></div><div class="ac-body"></div><div class="ac-foot" aria-hidden="true"><img src="/deshme/img/bottles/golden.webp" alt=""></div></section>`;
       s = box.firstElementChild;
+      const c = s.querySelector('.ac-live'), st = s;
+      DeshmeWater(c, {
+        digits: () => ($('acPhone')?.value || '').replace(/\D/g, '').slice(0, 10).length,
+        box: () => { const h = st.querySelector('h1'), kb = st.matches('.kb'); return st.matches('.phone') && h && { top: kb ? 6 : 62, bottom: h.getBoundingClientRect().top - c.getBoundingClientRect().top - (kb ? 4 : 12) }; },
+      });
     }
     s.className = 'ac-stage ' + step; s.querySelector('.ac-body').innerHTML = html; if (scrollY > 60) scrollTo({ top: 0, behavior: 'instant' }); fit();
   }
