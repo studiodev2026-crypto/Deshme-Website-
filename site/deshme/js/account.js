@@ -20,10 +20,10 @@
   function room(step, html) {
     clearInterval(timer); let s = box.querySelector('.ac-stage');
     if (!s) {
-      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-scene" aria-hidden="true"><div class="ac-name">${document.querySelector('.center-brand-link svg').outerHTML}</div><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt=""></div><div class="ac-body"></div></section>`;
+      box.className = ''; box.innerHTML = `<section class="ac-stage"><div class="ac-scene" aria-hidden="true"><div class="ac-name">${document.querySelector('.center-brand-link svg').outerHTML}</div><img class="ac-bottle" src="/deshme/img/bottles/golden.webp" alt=""></div><div class="ac-body"></div><div class="ac-foot" aria-hidden="true"><img src="/deshme/img/bottles/golden.webp" alt=""></div></section>`;
       s = box.firstElementChild;
     }
-    s.className = 'ac-stage ' + step; s.lastElementChild.innerHTML = html; if (scrollY > 60) scrollTo({ top: 0, behavior: 'instant' }); fit();
+    s.className = 'ac-stage ' + step; s.querySelector('.ac-body').innerHTML = html; if (scrollY > 60) scrollTo({ top: 0, behavior: 'instant' }); fit();
   }
 
   /* The phone's keyboard covers the lower half: draw the whole login again inside the part that is still visible */
