@@ -1,35 +1,68 @@
-/* The moving characters of the profile page, drawn in SVG: they blink, sway and wave (the movement is in css/theme.css, .av).
-   DeshmeAvatar('bottle') returns the markup. The same names are allowed in backend/app/Services/CustomerAuth.php. */
+/* The profile picture: a small round face with the d'eshme bottle cap. It looks around, smells the perfume and smiles.
+   DeshmeAvatar(canvas) starts it. Box 120x120, face centre 60,66. */
 (() => {
-let avN = 0;
-const avatar = (kind) => {
-  const k = 'v' + (++avN), g = (id, a, b, c) => `<radialGradient id="${k}${id}" cx=".38" cy=".3" r=".85"><stop stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`, u = (id) => `url(#${k}${id})`;
-  const eye = (x, y, s = 1) => `<g class="ey" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="${6.2 * s}" ry="${7.6 * s}" fill="#2B1A12"/><circle cx="${x + 2}" cy="${y - 2.800}" r="${2.300 * s}" fill="#fff"/><circle cx="${x - 2}" cy="${y + 3}" r="${1.100 * s}" fill="#fff" opacity=".7"/></g>`;
-  const wrap = (d, body) => `<svg class="av" viewBox="0 0 200 200" aria-hidden="true"><defs>${d}<clipPath id="${k}c"><circle cx="100" cy="100" r="98"/></clipPath></defs><circle cx="100" cy="100" r="98" fill="${u('bg')}"/><g clip-path="url(#${k}c)">${body}</g></svg>`;
-  if (kind === 'bottle') return wrap(g('bg', '#FFF8EA', '#F5E0B8', '#E6C68C') + g('gl', '#FFE6A8', '#F4B94A', '#D18A1E') + g('cp', '#6b6b70', '#1d1d20', '#050506') + g('lb', '#fff', '#FFFBF2', '#EEE4D2'),
-    `<g class="pf"><circle cx="150" cy="42" r="5"/><circle cx="163" cy="32" r="7"/><circle cx="166" cy="50" r="4"/></g><g class="hd" style="transform-origin:100px 180px"><path d="M52 122Q30 132 34 152" class="arm"/><g class="hn" style="transform-origin:148px 124px"><path d="M148 124Q172 114 170 90" class="arm"/><circle cx="170" cy="88" r="8" fill="#F4B94A"/></g><circle cx="34" cy="154" r="8" fill="#F4B94A"/><circle cx="100" cy="42" r="27" fill="${u('cp')}"/><ellipse cx="90" cy="31" rx="8" ry="5" fill="#fff" opacity=".45" transform="rotate(-30 90 31)"/><rect x="82" y="65" width="36" height="11" rx="3" fill="#F5EFE3" stroke="#D9C39A"/><rect x="48" y="75" width="104" height="112" rx="26" fill="#fff" opacity=".85"/><rect x="54" y="81" width="92" height="98" rx="20" fill="${u('gl')}"/><rect x="64" y="98" width="72" height="62" rx="9" fill="${u('lb')}"/>${eye(85, 121, .9)}${eye(115, 121, .9)}<path d="M88 137Q100 150 112 137Q100 142 88 137Z" fill="#C2362B" stroke="#C2362B" stroke-width="2" stroke-linejoin="round"/><circle cx="74" cy="135" r="5.500" fill="#FF9B86" opacity=".65"/><circle cx="126" cy="135" r="5.500" fill="#FF9B86" opacity=".65"/><path d="M62 92v70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/></g>`);
-  const P = {
-    woman: { bg: ['#FFF1E9', '#F9D3C3', '#EDB19C'], sk: ['#F8CFA8', '#E8AE7E', '#CC8656'], hr: ['#6b4232', '#3a2118', '#1f110c'], sh: ['#2b8a6c', '#0F5F49', '#0a4334'] },
-    man: { bg: ['#F2F6FF', '#CFDDF6', '#A5BDE6'], sk: ['#F0C196', '#DB9E6C', '#B97845'], hr: ['#4e352b', '#271712', '#130a08'], sh: ['#fff', '#F3EADB', '#D8C7AA'] },
-    safa: { bg: ['#FFF7E3', '#F7DDA4', '#E3B968'], sk: ['#E9B689', '#CE8D5C', '#A96B3E'], hr: ['#4a342b', '#241612', '#120a08'], sh: ['#fff', '#FAF3E6', '#E2D3B8'] },
-    bun: { bg: ['#F8F0FF', '#E2CFF3', '#C4A5DF'], sk: ['#FBD9B9', '#EDB98C', '#D1925F'], hr: ['#845236', '#4c2a19', '#2a150c'], sh: ['#FFCF72', '#EDB145', '#C88A20'] },
-  }[kind], she = kind === 'woman' || kind === 'bun';
-  const back = { woman: `<path d="M50 96Q42 30 100 28Q158 30 150 96Q148 140 164 164Q130 178 100 170Q70 178 36 164Q52 140 50 96Z" fill="${u('hr')}"/>`, bun: `<circle cx="100" cy="24" r="20" fill="${u('hr')}"/><path d="M84 38Q100 46 116 38" stroke="#FF5A4E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 98Q46 34 100 34Q154 34 148 98L140 112H60Z" fill="${u('hr')}"/>`, man: '', safa: '' }[kind];
-  const front = {
-    woman: `<path d="M54 92Q52 40 100 38Q148 40 146 92Q140 66 112 56Q96 74 66 78Q57 82 54 92Z" fill="${u('hr')}"/><path d="M66 58Q84 42 108 46" stroke="#a06a50" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>`,
-    bun: `<path d="M54 92Q52 42 100 40Q148 42 146 92Q142 70 124 60Q108 66 98 56Q80 72 62 74Q56 82 54 92Z" fill="${u('hr')}"/><path d="M68 58Q84 47 100 47" stroke="#c08a62" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>`,
-    man: `<path d="M53 92Q44 52 68 40Q84 22 116 30Q156 30 147 92Q143 80 140 70Q118 72 104 62Q88 72 62 70Q56 80 53 92Z" fill="${u('hr')}"/><path d="M76 44Q96 32 118 40" stroke="#8a6350" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>`,
-    safa: `<path d="M148 62Q172 70 166 118Q160 128 152 118Q156 90 142 76Z" fill="#C91F2B"/><path d="M46 74Q36 24 100 18Q164 24 154 74Q128 60 100 62Q72 60 46 74Z" fill="#E8303A"/><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M50 66Q78 20 128 26" stroke="#F7B93C"/><path d="M62 65Q96 34 146 44" stroke="#C91F2B"/><path d="M84 61Q114 46 151 62" stroke="#F7B93C"/><path d="M150 66Q112 30 66 30" stroke="#FF6A5E" opacity=".75" stroke-width="5"/></g><circle cx="100" cy="46" r="8" fill="#FFF3CF" stroke="#C4933A" stroke-width="3"/><circle cx="100" cy="46" r="3" fill="#0F6B52"/>`,
-  }[kind];
-  const beard = kind === 'man' ? `<path d="M55 104Q58 150 100 154Q142 150 145 104Q138 122 122 122Q100 114 78 122Q62 122 55 104Z" fill="${u('hr')}" opacity=".93"/>` : '', tache = kind === 'safa' ? `<path d="M100 119Q86 112 74 122Q66 128 60 118Q64 136 82 131Q94 130 100 124Q106 130 118 131Q136 136 140 118Q134 128 126 122Q114 112 100 119Z" fill="${u('hr')}"/>` : '';
-  const glasses = kind === 'bun' ? '<g fill="#fff" fill-opacity=".18" stroke="#8B5A2B" stroke-width="3.500"><circle cx="80" cy="98" r="15"/><circle cx="120" cy="98" r="15"/><path d="M95 96Q100 92 105 96" fill="none"/></g>' : '';
-  const my = kind === 'man' ? 128 : kind === 'safa' ? 134 : 124;
-  return wrap(g('bg', ...P.bg) + g('sk', ...P.sk) + g('hr', ...P.hr) + g('sh', ...P.sh),
-    `<g class="hd" style="transform-origin:100px 165px">${back}</g><path d="M84 136h32v30q-16 14-32 0Z" fill="${P.sk[2]}"/><path class="bd" d="M28 214Q30 168 78 160Q100 180 122 160Q170 168 172 214Z" fill="${u('sh')}"/>${kind === 'man' || kind === 'safa' ? '<path d="M78 160L100 184L122 160M100 184V210" fill="none" stroke="#C4A47C" stroke-width="3" stroke-linejoin="round"/>' : ''}
-    <g class="hd" style="transform-origin:100px 165px"><ellipse cx="53" cy="102" rx="8" ry="11" fill="${P.sk[1]}"/><ellipse cx="147" cy="102" rx="8" ry="11" fill="${P.sk[1]}"/>${she ? '<circle cx="52" cy="116" r="4" fill="#F2C14E"/><circle cx="148" cy="116" r="4" fill="#F2C14E"/>' : ''}<path d="M54 88Q54 46 100 46Q146 46 146 88Q148 150 100 152Q52 150 54 88Z" fill="${u('sk')}"/>${beard}${front}
-    <path d="M70 84Q80 77 89 83M111 83Q120 77 130 84" fill="none" stroke="${P.hr[1]}" stroke-width="${she ? 3.4 : 5}" stroke-linecap="round" class="br"/>${eye(80, 99)}${eye(120, 99)}${she ? `<path d="M72 93L67 89M128 93L133 89" stroke="#2B1A12" stroke-width="2.600" stroke-linecap="round"/>` : ''}${glasses}<path d="M97 108Q100 113 104 109" fill="none" stroke="${P.sk[2]}" stroke-width="3.200" stroke-linecap="round"/><circle cx="68" cy="116" r="7" fill="#FF7D66" opacity="${she ? .38 : .22}"/><circle cx="132" cy="116" r="7" fill="#FF7D66" opacity="${she ? .38 : .22}"/>${tache}<path d="M86 ${my}Q100 ${my + 4} 114 ${my}Q110 ${my + 14} 100 ${my + 14}Q90 ${my + 14} 86 ${my}Z" fill="#8E2A25"/><path d="M89 ${my + 1.500}Q100 ${my + 4.500} 111 ${my + 1.500}L109 ${my + 5}Q100 ${my + 7} 91 ${my + 5}Z" fill="#fff"/></g>
-    <g class="hn" style="transform-origin:166px 200px"><path d="M158 206L163 170" stroke="${kind === 'man' || kind === 'safa' ? P.sh[1] : P.sh[1]}" stroke-width="22" stroke-linecap="round"/><g fill="none" stroke="${P.sk[1]}" stroke-linecap="round"><path d="M164 157V152" stroke-width="21"/><path d="M156 148L153 134M163 146L162 129M170 147L171 131M176 151L179 138" stroke-width="6.500"/><path d="M156 158L147 150" stroke-width="7"/></g></g>`);
-};
-window.DeshmeAvatar = (kind) => avatar(NAMES[kind] ? kind : 'bottle');
-const NAMES = window.DeshmeAvatar.names = { bottle: 'Perfume bottle', woman: 'Long hair', bun: 'Bun and glasses', man: 'Beard', safa: 'Safa' };
+  'use strict';
+  const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, R = 44;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const back = (u) => u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2, soft = (u) => u * u * (3 - 2 * u);
+  /* lx,ly look · el,er eyes open · h closed-eye curve · sm smile · mo mouth open · mw mouth width · o round mouth · br brows · rot tilt · x,y move · sq squash · ch cheeks · one loop is F.len seconds */
+  const BASE = { lx: 0, ly: 0, el: 1, er: 1, h: 1, sm: 1, mo: 0, mw: 11, o: 0, br: 0, rot: 0, x: 0, y: 0, sq: 0, ch: .55 };
+  const blink = (t) => [[t, { el: 0, er: 0, h: 0 }, .07], [t + .13, { el: 1, er: 1, h: 1 }, .1]];
+  const happy = { el: 0, er: 0, h: 1, mo: .75, mw: 14, ch: 1 };
+
+  const P = (g, f, d) => { g.fillStyle = f; g.fill(new Path2D(d)); };
+  const dot = (g, f, x, y, rx, ry = rx, a = 0) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), a, 0, TAU); g.fill(); };
+  /* skin light, skin, skin edge, hair, hair light, ink */
+  const F = {
+    c: ['#FFF0C9', '#F9CE74', '#E3A63A', '#26262A', '#55555C', '#4A2C0C'], len: 6.4,
+      out(g, c) { P(g, '#D9A441', 'M-12-46H12V-38H-12Z'); const q = g.createRadialGradient(-6, -58, 1, 0, -53, 14); q.addColorStop(0, '#8A8A92'); q.addColorStop(.4, '#2E2E33'); q.addColorStop(1, '#17171A'); dot(g, q, 0, -52, 11.5); },
+      hair(g) { P(g, '#FFF9E8', 'M-50-24Q0-38 50-24V-60H-50Z'); P(g, '#EBC06A', 'M-50-24Q0-38 50-24V-20Q0-34-50-20Z'); },
+      k: [...blink(.4), [1, { lx: .8, ly: -.3 }], [1.6, { el: 0, er: 0, h: .9, sm: .7, mw: 7, lx: .5, ly: -.5, sq: -.07, y: -4, rot: 6, br: .7 }, .7], [2.7, { sq: .03, y: 0 }, .3], [2.9, { sq: -.07, y: -4 }, .6], [3.8, { ...happy, sq: 0, y: 0, lx: 0, ly: 0, rot: -5, br: 0 }, .3], [4.3, { rot: 5 }], [4.8, { rot: 0 }], [5.3, { el: 1, er: 1, mo: 0, mw: 11, ch: .7, sm: 1 }]],
+      fx(g, T) { for (let i = 0; i < 9; i++) { const u = (T - .9 - i * .24) / 1.5; if (u <= 0 || u >= 1) continue; const x = lerp(52, 12, soft(u)), y = lerp(-20 + (i % 3) * 14, 4, soft(u)) + Math.sin(u * 8 + i) * 3; g.globalAlpha = Math.sin(u * Math.PI) * .9; dot(g, ['#EDB145', '#F58CA6', '#69BE9E'][i % 3], x, y, 3.2 * (1 - u * .5)); } g.globalAlpha = 1; },
+  };
+  const at = (T) => { const s = { ...BASE }; for (const [t, to, d = .28] of F.k) { if (T <= t) break; const u = back(clamp((T - t) / d)); for (const p in to) s[p] = lerp(s[p], to[p], u); } return s; };
+
+  function draw(g, time) {
+    const c = F.c, T = time % F.len, s = at(T), ink = c[5];
+    s.y += Math.sin(time * 2.1) * .7;
+    g.save(); g.translate(60, 118); g.scale(.91, .91); g.translate(-60, -116); g.save(); g.translate(60 + s.x, 66 + s.y); g.rotate(s.rot * Math.PI / 180); g.translate(0, R); g.scale(1 + s.sq, 1 - s.sq); g.translate(0, -R);
+    F.out(g, c);
+    g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); const q = g.createRadialGradient(-12, -8, 6, 0, 0, R * 1.05); q.addColorStop(0, c[0]); q.addColorStop(.6, c[1]); q.addColorStop(1, c[2]); g.fillStyle = q; g.fill(); g.clip();
+    const X = s.lx * 7, Y = s.ly * 6;
+    for (const m of [-1, 1]) { const x = m * 26 + X * .8, y = 10 + Y * .8, z = g.createRadialGradient(x, y, 0, x, y, 10); z.addColorStop(0, '#FF6B78'); z.addColorStop(1, '#FF6B7800'); g.globalAlpha = clamp(.55 * s.ch); g.fillStyle = z; g.fillRect(x - 10, y - 10, 20, 20); g.globalAlpha = 1; }
+    g.save(); g.translate(s.lx * 2.5, s.ly * 1.5); F.hair(g); g.restore();
+    /* eyes */
+    g.lineCap = g.lineJoin = 'round';
+    [[-1, s.el], [1, s.er]].forEach(([m, e]) => {
+      const x = m * 15 + X, y = -2 + Y;
+      g.save(); g.translate(x, y);
+      if (e > .16) { dot(g, ink, 0, 0, 4.9 * Math.min(1.12, .85 + e * .15), 6.2 * e); if (e > .5) { dot(g, '#fff', 1.6 + s.lx, -2.2 * e + s.ly, 1.75); dot(g, '#ffffffa0', -1.6, 2.4 * e, .9); } }
+      else { g.strokeStyle = ink; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-6, s.h * 2); g.quadraticCurveTo(0, -s.h * 6.5, 6, s.h * 2); g.stroke(); }
+      g.restore();
+      if (s.br > .05) { g.strokeStyle = ink; g.lineWidth = 2.6; g.globalAlpha = clamp(s.br * 2); const b = y - 11 - s.br * 3; g.beginPath(); g.moveTo(x - 5, b + 1); g.quadraticCurveTo(x, b - 3, x + 5, b + 1); g.stroke(); g.globalAlpha = 1; }
+    });
+    /* mouth */
+    const w = s.mw * (1 - s.o * .25), my = 13 + Y * .9 - s.o * -2, u = s.sm * 7 * (1 - s.o) - s.o * s.mo * 16, l = s.sm * 7 * (1 - s.o) + s.mo * lerp(20, 18, s.o); g.save(); g.translate(X * .9, my - s.sm * 1.5 * (1 - s.o));
+    const mouth = new Path2D(s.o > .5 ? `M${-w} 0C${-w} ${u} ${w} ${u} ${w} 0C${w} ${l} ${-w} ${l} ${-w} 0Z` : `M${-w} 0Q0 ${lerp(u, 2.5, clamp(s.mo * 2))} ${w} 0Q0 ${l} ${-w} 0Z`);
+    g.fillStyle = g.strokeStyle = ink; g.lineWidth = 3.2; if (s.mo > .06) g.fill(mouth);
+    if (s.mo > .25) { g.save(); g.clip(mouth); dot(g, '#F2566B', 0, l * .62, w * .62, 5 + s.mo * 2); if (s.o < .5) { g.fillStyle = '#fff'; g.fillRect(-w, -2, w * 2, 3.6 + s.mo * 1.5); } g.restore(); }
+    g.stroke(mouth); g.restore();
+    dot(g, '#ffffff55', -24, -30, 8, 4, -.7); g.restore();
+    g.restore();
+    g.save(); g.translate(60, 66); F.fx(g, T); g.restore(); g.restore();
+  }
+
+  const all = new Set(); let on = false;
+  const seen = new IntersectionObserver((e) => e.forEach((x) => { x.target.show = x.isIntersecting; }));
+  function loop(now) {
+    if (!all.size) { on = false; return; }
+    for (const a of all) {
+      const v = a.canvas; if (!v.isConnected) { all.delete(a); seen.unobserve(v); continue; }
+      if (v.show === false || !v.clientWidth) continue;
+      if (calm && a.done) continue; const px = Math.round(v.clientWidth * Math.min(3, devicePixelRatio || 1)); if (v.width !== px) v.width = v.height = px;
+      const g = v.getContext('2d'); g.setTransform(px / 120, 0, 0, px / 120, 0, 0); g.clearRect(0, 0, 120, 120); draw(g, calm ? 0 : (now - a.t0) / 1000); a.done = true;
+    }
+    requestAnimationFrame(loop);
+  }
+  window.DeshmeAvatar = (canvas) => { all.add({ canvas, t0: performance.now() }); seen.observe(canvas); if (!on) { on = true; requestAnimationFrame(loop); } };
 })();

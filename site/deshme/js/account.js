@@ -90,7 +90,7 @@
 
   const home = () => {
     const c = me.customer, name = [c.first_name, c.last_name].filter(Boolean).join(' '), moving = me.orders.filter((o) => !WORD[o.status]), n = me.orders.length;
-    return `<section class="pf-me"><div class="pf-face">${window.DeshmeAvatar(c.avatar)}</div><div><h1>${esc(name || 'Welcome')}</h1><p>+91 ${esc(c.phone.slice(0, 5) + ' ' + c.phone.slice(5))}</p></div></section>
+    return `<section class="pf-me"><div class="pf-face"><canvas id="acFace" aria-hidden="true"></canvas></div><div><h1>${esc(name || 'Welcome')}</h1><p>+91 ${esc(c.phone.slice(0, 5) + ' ' + c.phone.slice(5))}</p></div></section>
       ${moving.map((o) => `<a class="pf-parcel" href="#track-${key(o)}" aria-label="Track order ${esc(o.number)}: ${stateOf(o)}">${pics(o)}<div><b>${stateOf(o)}</b><span>${when(o)}</span></div>${go}<div class="pf-bar">${STEPS.map((_, i) => `<i${i <= stepOf(o) ? ' class="on"' : ''}></i>`).join('')}</div></a>`).join('')}
       ${n ? '' : '<div class="pf-none"><p>Your first order will show here.</p><a class="pf-btn" href="/collections/all">See the perfumes</a></div>'}
       <nav class="pf-list" aria-label="Your profile">${n ? row('#orders', 'box', 'My orders', n + (n === 1 ? ' order' : ' orders')) : ''}${c.credit?.balance > 0 ? `<p class="pf-row">${icon('gift')}<b>Store credit</b><span>${inr(c.credit.balance)}</span></p>` : ''}
@@ -106,7 +106,7 @@
       ${o.address.length ? `<h2>Delivery address</h2><p class="pf-mu">${esc(o.address.join(', '))}</p>` : ''}<div class="pf-list plain">${WORD[o.status] ? '' : row('#track-' + key(o), '', 'Track my parcel')}${row(wa(`Hi d'eshme, I need help with order ${o.number}.`), '', 'Help with this order', '', true)}</div>`, '#orders');
   const helpPage = () => page('Help', `<div class="pf-list plain">${row(wa("Hi d'eshme, I have a problem with my order. Order number:"), '', 'Problem with an order', 'WhatsApp', true)}${row('/pages/return-exchange', '', 'Return or exchange')}${row('/pages/shipping-policy', '', 'Delivery time')}</div>`);
   const contact = () => page('Contact us', `<div class="pf-list plain">${row(wa("Hi d'eshme, I need help."), '', 'WhatsApp', window.Deshme.contact.whatsapp, true)}${row('mailto:' + window.Deshme.contact.email, '', 'Email', window.Deshme.contact.email)}</div>`);
-  const edit = () => { const c = me.customer, now = window.DeshmeAvatar.names[c.avatar] ? c.avatar : 'bottle'; return page('Edit profile', `<form class="pf-form" id="acForm" novalidate><fieldset><legend>Your character</legend><div class="pf-kinds">${Object.entries(window.DeshmeAvatar.names).map(([k, label]) => `<label><input type="radio" name="avatar" value="${k}" aria-label="${label}"${k === now ? ' checked' : ''}>${window.DeshmeAvatar(k)}</label>`).join('')}</div></fieldset>
+  const edit = () => { const c = me.customer; return page('Edit profile', `<form class="pf-form" id="acForm" novalidate>
       <label for="acFirst">First name</label><input id="acFirst" autocomplete="given-name" maxlength="100" value="${esc(c.first_name)}"><label for="acLast">Last name</label><input id="acLast" autocomplete="family-name" maxlength="100" value="${esc(c.last_name)}">
       <label for="acMail">Email (optional)</label><input id="acMail" type="email" inputmode="email" autocomplete="email" maxlength="200" value="${esc(c.email)}"><p class="pf-err" id="acErr" role="alert" hidden></p><button class="pf-btn" id="acSave">Save</button></form>`); };
 
@@ -116,11 +116,11 @@
     if (!me) return;
     const [, what, no] = location.hash.match(/^#(\w+)(?:-(.+))?$/) || [], o = no && find(no);
     const html = what === 'orders' ? orders() : what === 'track' && o ? track(o) : what === 'order' && o ? order(o) : what === 'help' ? helpPage() : what === 'contact' ? contact() : what === 'edit' ? edit() : home();
-    show(`<div class="pf ac-in">${html}</div>`, 'in'); scrollTo({ top: 0, behavior: 'instant' });
+    show(`<div class="pf ac-in">${html}</div>`, 'in'); if ($('acFace')) window.DeshmeAvatar($('acFace')); scrollTo({ top: 0, behavior: 'instant' });
     if ($('acOut')) $('acOut').onclick = async () => { $('acOut').disabled = true; try { await api('logout', {}); } catch (err) { toast(err.message); $('acOut').disabled = false; return; } gone(); toast('You are logged out'); };
     if ($('acForm')) $('acForm').onsubmit = async (e) => {
       e.preventDefault(); say(''); $('acSave').disabled = true;
-      try { me = await api('profile', { first_name: $('acFirst').value.trim(), last_name: $('acLast').value.trim(), email: $('acMail').value.trim(), avatar: box.querySelector('[name=avatar]:checked').value }); plain(); draw(); toast('Your details are saved'); }
+      try { me = await api('profile', { first_name: $('acFirst').value.trim(), last_name: $('acLast').value.trim(), email: $('acMail').value.trim() }); plain(); draw(); toast('Your details are saved'); }
       catch (err) { if (err.status === 401) { gone(); toast(err.message); return; } say(err.message); $('acSave').disabled = false; }
     };
   }

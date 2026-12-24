@@ -23,7 +23,7 @@ use App\Core\Database;
 
 final class CustomerAuth
 {
-    /** The characters a customer can choose as the profile picture (drawn in deshme/js/avatar.js). */
+    /** Names the avatar column accepts. The profile page shows one face to everyone at present and does not send it. */
     public const AVATARS = ['bottle', 'woman', 'bun', 'man', 'safa'];
 
     private const SCHEMA = '1-avatar';
