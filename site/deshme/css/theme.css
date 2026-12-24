@@ -89,7 +89,9 @@ em{color:inherit}
 .rv-stars{color:#B45309}
 
 /* menu, footer */
-.nav-drawer-panel{background:var(--black);color:#fff}
+/* side menu: ivory, with the logo red for the page you are on */
+.nav-drawer-panel{background:linear-gradient(#FBF9F5,#F1E8DB);color:var(--espresso)}.nav-drawer-top{color:#80603A;border-bottom-color:#E0D3BF}.nav-drawer-top button{color:var(--espresso)}
+.drawer-links a{color:var(--espresso)}.drawer-links a:hover{color:var(--pine)}.drawer-links a[aria-current]{color:var(--logo)}.nav-drawer-foot small{color:#80603A}.nav-drawer-foot p{color:#574f45}
 .parfs-footer{background:var(--footer-slate);color:#D5D8DC}
 .parfs-footer h4{color:#B79A72}
 .foot-legal{color:#B9BEC6}.sub-wa{color:var(--footer-gold)}
