@@ -25,15 +25,31 @@
     });
   }
 
+  function paper(near) {                     /* celebration: two poppers, from the left and the right edge of the screen */
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const c = document.createElement('canvas'), g = c.getContext('2d'), w = document.documentElement.clientWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), box = near.getBoundingClientRect();
+    c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:fixed;left:0;top:0;width:' + w + 'px;height:' + h + 'px;pointer-events:none;z-index:300'; c.width = w * d; c.height = h * d; g.scale(d, d); document.body.append(c);
+    const reach = Math.min(w / 2, 420), y0 = box.top + box.height * .72, COL = ['#EDB145', '#FFDE95', '#C4A47C', '#0F4B3C', '#5FA88F', '#FF3131', '#FF8A80'], all = [];
+    for (let i = 0; i < 120; i++) { const m = i % 2 ? -1 : 1, a = (38 + Math.random() * 44) * Math.PI / 180, v = 1 + Math.random() * 1.6; all.push({ x: m > 0 ? -8 : w + 8, y: y0 + Math.random() * 30, vx: m * Math.cos(a) * reach * v * 2.1, vy: -Math.sin(a) * 430 * v, z: 4 + Math.random() * 4, k: i % 5 === 0, c: COL[i % 7], a: Math.random() * TAU, s: Math.random() * 10 - 5, f: Math.random() * TAU, q: 7 + Math.random() * 8, t: -Math.floor(i / 2) * .006 }); }
+    let last = 0, age = 0;
+    requestAnimationFrame(function loop(now) {
+      const dt = Math.min(.04, (now - last) / 1000 || 0); last = now; age += dt; g.clearRect(0, 0, w, h);
+      for (const p of all) {
+        p.t += dt; if (p.t < 0) continue; const e = Math.exp(-2.6 * dt); p.vx *= e; p.vy = p.vy * e + 520 * dt; p.x += (p.vx + Math.sin(p.f) * 26) * dt; p.y += p.vy * dt; p.f += p.q * dt * .6; p.a += p.s * dt;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, Math.cos(p.f)); g.globalAlpha = clamp((3.2 - age) * 1.6); g.fillStyle = p.c;
+        if (p.k) { g.beginPath(); g.arc(0, 0, p.z * .75, 0, TAU); g.fill(); } else g.fillRect(-p.z, -p.z * .6, p.z * 2, p.z * 1.2); g.restore();
+      }
+      if (age < 3.2) requestAnimationFrame(loop); else c.remove();
+    });
+  }
+
   window.DeshmeRope = (canvas) => {
     const W = 360, H = 350, N = 61, X0 = 24, X1 = 336, Y = 206, DX = (X1 - X0) / (N - 1), C = [W / 2, 98], R = 68;
     const M = 14, T = 20000, G = 1500, h = 1 / 240, mid = (N - 1) / 2, PULL = .42;       // M: weight of a number, T: how tight the rope is
-    const SPIN = 4.2, FLY = .66, ROUND = Math.PI / SPIN, TICK = .62;                      // half a turn: the six arcs close the round exactly once
-    const at = [1, .7777, .5555, 1 / 3, 0, 1 / 6], order = [0, 1, 2, 3, 5, 4];            // where on the tick each number lands
-    const tickAt = (t) => { const p = [-.5, .02], q = [-.14, .36], r = [.54, -.36]; return t < 1 / 3 ? p.map((v, i) => lerp(v, q[i], t * 3)) : q.map((v, i) => lerp(v, r[i], (t - 1 / 3) * 1.5)); };
-    const nx = (i) => X0 + i * DX, sx = (i) => 62 + i * 47.2, ang = (i) => (120 + i * 60) * Math.PI / 180;
-    let b, y, v, r, t, cut, thrown, L, left = 0;
-    const reset = () => { b = []; y = new Float64Array(N); v = new Float64Array(N); r = t = L = 0; cut = null; thrown = false; };
+    const FLY = .62;
+    const nx = (i) => X0 + i * DX, sx = (i) => 62 + i * 47.2;
+    let b, y, v, r, t, cut, thrown, L, party, left = 0;
+    const reset = () => { b = []; y = new Float64Array(N); v = new Float64Array(N); r = t = L = 0; cut = null; thrown = party = false; };
     reset();
     const under = (o) => { const f = (o.x - X0) / DX, i = Math.floor(f); return Y + lerp(y[i], y[i + 1], f - i); };
 
@@ -45,7 +61,7 @@
     function step() {
       if (r) t += h;
       const f = new Float64Array(N), go = r > 0 && t >= PULL, pull = r && t < PULL ? Math.sin(t / PULL * Math.PI / 2) ** 2 * (r > 0 ? 26000 : 12000) : 0;
-      if (go && !thrown) { b.forEach((o) => { o.y = under(o) - 17; }); if (y[mid] <= 6) { thrown = true; L = t; b.forEach((o) => { o.sy = o.y; o.sv = Math.min(-260, v[Math.round((o.x - X0) / DX)]); }); } }
+      if (go && !thrown) { b.forEach((o) => { o.y = under(o) - 17; }); if (y[mid] <= 6) { thrown = true; L = t; b.forEach((o) => { o.sx = o.x; o.sy = o.y; o.sv = Math.min(-260, v[Math.round((o.x - X0) / DX)]); }); } }
       if (r < 0 && t >= PULL && !cut) snap();
       if (!go) for (const o of b) {
         if (o.free) continue;
@@ -70,16 +86,10 @@
       for (const o of b) if (o.free) { o.vy += G * h; o.x += o.vx * h; o.y += o.vy * h; o.a = (o.a || 0) + o.vx * h / 17; if (o.y > F) { o.y = F; o.vy *= -.5; o.vx *= .82; if (Math.abs(o.vy) < 40) o.vy = 0; } if (o.x < 18 || o.x > W - 18) { o.x = clamp(o.x, 18, W - 18); o.vx *= -.6; } }
       for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const p = b[i], q = b[j]; if (!p.free || !q.free) continue; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1; if (d >= 34) continue; const k = (34 - d) / 2 / d; p.x -= dx * k; p.y -= dy * k; q.x += dx * k; q.y += dy * k; const u = ((q.vx - p.vx) * dx + (q.vy - p.vy) * dy) / d * .8; if (u < 0) { p.vx += u * dx / d; p.vy += u * dy / d; q.vx -= u * dx / d; q.vy -= u * dy / d; } }
     }
-    function place(o, s) {                   /* s: seconds since the rope let go */
-      const a = ang(o.i), V = R * SPIN, vx = -Math.sin(a) * V, vy = Math.cos(a) * V; o.r = 17;
-      if (s < FLY) { const u = s / FLY; o.x = herm(sx(o.i), 0, C[0] + Math.cos(a) * R, vx, u, FLY); o.y = herm(o.sy, o.sv, C[1] + Math.sin(a) * R, vy, u, FLY); return; }
-      s -= FLY; if (s < ROUND) { o.x = C[0] + Math.cos(a + s * SPIN) * R; o.y = C[1] + Math.sin(a + s * SPIN) * R; return; }
-      const u = clamp((s - ROUND) / TICK), [x, z] = tickAt(at[o.i]); o.x = herm(C[0] - Math.cos(a) * R, -vx, C[0] + x * 74, 0, u, TICK); o.y = herm(C[1] - Math.sin(a) * R, -vy, C[1] + z * 74, 0, u, TICK); o.r = lerp(17, 7, soft((u - .3) / .7));
-    }
     const line = (g, p, c, w = 3) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...p[0]); for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); g.lineTo(...p.at(-1)); g.stroke(); };
     const ring = (g, rad, from, to) => { g.beginPath(); g.arc(...C, rad, from, to); };
     function ball(g, o, to, k) {             /* a drop of perfume: amber, turning green or red */
-      const q = o.r || 17, [hi, body, edge, ink] = DROP.amber.map((c, i) => mix(c, DROP[to][i], k));
+      if (o.r < 2) return; const q = o.r || 17, [hi, body, edge, ink] = DROP.amber.map((c, i) => mix(c, DROP[to][i], k));
       if (o.free) { const z = clamp(1 - (H - 25 - o.y) / 90); g.fillStyle = '#5A3A12'; g.globalAlpha = .22 * z; g.beginPath(); g.ellipse(o.x, H - 7, q * (1.3 - .4 * z), 3.5, 0, 0, TAU); g.fill(); g.globalAlpha = 1; }
       g.save(); g.translate(o.x, o.y); const s = g.createRadialGradient(-q * .3, -q * .35, q * .1, 0, 0, q); s.addColorStop(0, hi); s.addColorStop(.55, body); s.addColorStop(1, edge); g.fillStyle = s; g.beginPath(); g.arc(0, 0, q, 0, TAU); g.fill();
       g.strokeStyle = '#ffffff88'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, q - 1, 0, TAU); g.stroke(); g.fillStyle = '#ffffffb0'; g.beginPath(); g.ellipse(-q * .38, -q * .6, q * .26, q * .12, -.6, 0, TAU); g.fill();
@@ -93,13 +103,7 @@
       for (const x of [X0, X1]) { g.fillStyle = GOLD; g.beginPath(); g.arc(x, Y, 7, 0, TAU); g.fill(); g.fillStyle = '#FBF6EC'; g.beginPath(); g.arc(x, Y, 2.6, 0, TAU); g.fill(); }
       if (!thrown) b.forEach((o) => ball(g, o, 'red', cut ? lost : 0));
       else {
-        const s = t - L, turn = clamp((s - FLY) / ROUND), e = soft((s - FLY - ROUND + .1) / .5), join = soft((s - FLY - ROUND - TICK + .28) / .32);
-        b.forEach((o) => place(o, s)); g.lineCap = 'round';
-        if (e) { g.globalAlpha = .13 * e; g.fillStyle = OK; ring(g, R, 0, TAU); g.fill(); g.globalAlpha = 1; }
-        if (turn) { g.strokeStyle = OK; g.lineWidth = lerp(3, 5, e); for (let i = 0; i < 6; i++) { const a = ang(i) + turn * Math.PI; ring(g, R, a - turn * TAU / 6, a); g.stroke(); } }
-        if (join) { g.strokeStyle = OK; g.lineJoin = 'round'; g.lineWidth = 14 * join; g.beginPath(); order.forEach((i) => g.lineTo(b[i].x, b[i].y)); g.stroke(); }
-        if (join < 1) b.forEach((o) => ball(g, o, 'pine', soft((s - .15) / .55)));
-        const w = clamp((s - FLY - ROUND - TICK) * 1.5); if (w > 0 && w < 1) { g.globalAlpha = .4 * (1 - w); g.strokeStyle = OK; g.lineWidth = 3; ring(g, R + 4 + 20 * ease(w), 0, TAU); g.stroke(); g.globalAlpha = 1; }
+        g.save(); write(g, t - L); g.restore();
       }
       const x = r < 0 ? t - PULL - .3 : 0;
       if (x > 0) {
@@ -107,9 +111,20 @@
         [clamp((x - .25) * 5), clamp((x - .45) * 5)].forEach((k, i) => { if (!k) return; const m = i ? -1 : 1; g.beginPath(); g.moveTo(C[0] - z * m, C[1] - z); g.lineTo(C[0] - z * m + 2 * z * k * m, C[1] - z + 2 * z * k); g.stroke(); });
       }
     });
+    /* ---- right OTP: the rope throws the numbers up, one after another they write the tick, then paper flies in from both sides ---- */
+    const [CX, CY] = C, Z = 92, P = [[-.42, .02], [-.12, .32], [.46, -.34]].map(([a, q]) => [CX + a * Z, CY + q * Z]);
+    const on = (u) => u < 1 / 3 ? [lerp(P[0][0], P[1][0], u * 3), lerp(P[0][1], P[1][1], u * 3)] : [lerp(P[1][0], P[2][0], (u - 1 / 3) * 1.5), lerp(P[1][1], P[2][1], (u - 1 / 3) * 1.5)], SPOT = [0, 1 / 6, 1 / 3, .5555, .7777, 1];
+    const up = (t, a, d) => clamp((t - a) / d), back = (u) => { u = clamp(u); return 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; };
+    const fly = (o, x, y, s, d = FLY, vx = 0, vy = 0) => { const u = clamp(s / d); return s < 0 ? [o.sx, under(o) - 17] : [herm(o.sx, 0, x, vx, u, d), herm(o.sy, Math.max(o.sv, -900), y, vy, u, d)]; };
+    const put = (g, o, [x, y], q = 17, k = 0) => ball(g, { ch: o.ch, i: o.i, x, y, r: q }, 'pine', k);
+    const mark = (g, k, c = '#fff', w = 13) => { if (k <= 0) return; const m = clamp(k * 3), n = clamp((k - 1 / 3) * 1.5); g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...P[0]); g.lineTo(lerp(P[0][0], P[1][0], m), lerp(P[0][1], P[1][1], m)); if (n) g.lineTo(lerp(P[1][0], P[2][0], n), lerp(P[1][1], P[2][1], n)); g.stroke(); };
+    const halo = (g, u, q = 62) => { if (u <= 0) return; g.globalAlpha = .13 * clamp(u); g.fillStyle = OK; ring(g, q * (1 + 2.4 * (Math.min(u, 1) - 1) ** 3 + 1.4 * (Math.min(u, 1) - 1) ** 2), 0, TAU); g.fill(); g.globalAlpha = 1; };
+    const wave = (g, u, q = 62) => { if (u <= 0 || u >= 1) return; g.globalAlpha = .4 * (1 - u); g.strokeStyle = OK; g.lineWidth = 3; ring(g, q + 22 * ease(u), 0, TAU); g.stroke(); g.globalAlpha = 1; };
+    const DONE = 1.26;                       // the tick is fully written
+    const write = (g, s) => { halo(g, up(s, .3, .5)); const D = .13, k = b.map((o) => up(s, .55 + o.i * D - .08, .16)), n = k.filter((v) => v >= 1).length, f = n ? SPOT[n - 1] : 0, e = n && n < 6 ? lerp(f, SPOT[n], k[n]) : f; if (n) mark(g, e || .01, OK); b.forEach((o) => { const v = s - o.i * D; if (k[o.i] < 1) put(g, o, fly(o, ...on(SPOT[o.i]), v, .56), lerp(17, 7, soft(k[o.i])), soft(up(v, .2, .3))); }); wave(g, up(s, 1.28, .6)); if (s > DONE && !party) { party = true; paper(canvas); } };
     return {
       set(code) { const now = b.map((o) => o.ch).join(''); if (r || !code.startsWith(now)) { let k = 0; while (!r && k < now.length && now[k] === code[k]) k++; if (r) reset(); else b.length = k; } [...code.slice(b.length)].forEach((ch) => { const i = b.length; b.push({ ch, i, x: sx(i), y: -20, vx: 0, vy: 260 }); }); },
-      end(ok) { r = ok ? 1 : -1; t = 0; }, reset, okSeconds: PULL + .2 + FLY + ROUND + TICK + .55, badSeconds: 2.3,
+      end(ok) { r = ok ? 1 : -1; t = 0; }, reset, okSeconds: PULL + .2 + DONE, badSeconds: 2.3,
     };
   };
 })();

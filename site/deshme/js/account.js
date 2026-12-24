@@ -69,7 +69,7 @@
       const code = input.value = input.value.replace(/\D/g, '').slice(0, 6); rope?.set(code); cells(); tell(code.length < 6 ? 'Type the 6 digits' : 'Checking…'); if (code.length < 6) return;
       busy = true; input.dataset.code = code;
       const job = api('verify', { phone, code }).then((d) => ({ d }), (err) => ({ err })); await wait(rope ? .95 : 0); const { d, err } = await job; if (!input.isConnected) return;
-      if (d) { clearInterval(timer); $('acAgain').style.visibility = 'hidden'; $('acEdit').hidden = true; rope?.end(true); await wait(rope ? rope.okSeconds - .75 : 0); tell('Verified. Welcome!', 'ok'); input.blur(); await wait(rope ? .75 : .4); if (input.isConnected) profile(d); return; }
+      if (d) { clearInterval(timer); $('acAgain').style.visibility = 'hidden'; $('acEdit').hidden = true; rope?.end(true); await wait(rope ? rope.okSeconds : 0); tell('Verified. Welcome!', 'ok'); input.blur(); await wait(rope ? 1.9 : .4); if (input.isConnected) profile(d); return; }
       if (err.status) { rope?.end(false); await wait(rope ? .55 : 0); tell(err.message, 'bad'); await wait(rope ? rope.badSeconds - .55 : 0); if (!input.isConnected) return; rope?.reset(); input.value = ''; cells(); tell('Type the 6 digits'); } else tell(err.message, 'bad');
       busy = false; if (!err.status) { input.value = input.value.slice(0, 5); rope?.set(input.value); cells(); }
     };
