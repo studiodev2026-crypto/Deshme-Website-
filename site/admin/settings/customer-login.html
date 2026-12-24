@@ -73,7 +73,7 @@ document.addEventListener('tm:ready', function () {
     var p = P[pick];
     $('app').innerHTML =
       '<div class="cl-card"><label class="cl-tg"><input type="checkbox" id="en"' + (D.enabled ? ' checked' : '') + '><span><b>Customers can log in to "My account"</b>' +
-        '<small>The Account button in the shop menu opens a login page: mobile number → OTP by SMS → their orders, tracking and details. When off, the Account page says "coming soon" and offers order tracking on WhatsApp.</small></span></label></div>' +
+        '<small>The Account button in the shop menu opens a login page: mobile number → OTP by SMS → their orders, tracking and details. When off, the login page still shows, but no OTP is sent: it says "OTP login is starting soon".</small></span></label></div>' +
       '<div class="cl-card"><h2>SMS company for the OTP</h2>' + (s.test_mode ? '<div class="cl-test">Test mode is on in this server\'s config: no SMS is sent, the code is written to the log.</div>' : '') +
         '<div class="cl-pro">' + Object.keys(P).map(function (k) { return '<label class="' + (k === pick ? 'on' : '') + '"><input type="radio" name="pro" value="' + k + '"' + (k === pick ? ' checked' : '') + '> ' + esc(P[k].label) + '</label>'; }).join('') + '</div>' +
         (p ? '<ol class="cl-steps">' + HELP[pick].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +

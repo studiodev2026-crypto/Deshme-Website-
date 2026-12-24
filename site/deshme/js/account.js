@@ -38,7 +38,6 @@
 
   /* ---------- 1. mobile number ---------- */
   function guest() {
-    if (!loginOpen) return room('phone', `<div class="ac-in"><h1>Welcome</h1><p>Login opens soon. Until then we will gladly check your order on WhatsApp.</p><a class="ac-pine" href="${esc(waLink("Hi d'eshme, where is my order? Order number:"))}" target="_blank" rel="noopener">Track my order on WhatsApp</a></div>`);
     room('phone', `<form class="ac-in" novalidate><h1>Welcome <em>back</em></h1><p>Enter your mobile number to see your orders.</p>
       <label for="acPhone">Mobile number</label><div class="ac-phone"><span>+91</span><input id="acPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(phone)}"></div>
       <p class="ac-err" id="acErr" role="alert" hidden></p><button class="ac-pine" id="acSend">Send OTP</button></form>`);
@@ -47,7 +46,8 @@
       e.preventDefault(); phone = $('acPhone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
       if (!/^[6-9]\d{9}$/.test(phone)) return say('Enter your 10-digit mobile number.');
       say(''); $('acSend').disabled = true; $('acSend').textContent = 'Sending…';
-      try { askCode((await api('otp', { phone })).wait || 30); } catch (err) { if (!loginOpen) return guest(); say(err.message); $('acSend').disabled = false; $('acSend').textContent = 'Send OTP'; }
+      if (!loginOpen) await api('me').catch(() => {});            // opened in Admin since this page was loaded?
+      try { if (!loginOpen) throw new Error('OTP login is starting soon. Please try again later.'); askCode((await api('otp', { phone })).wait || 30); } catch (err) { say(err.message); $('acSend').disabled = false; $('acSend').textContent = 'Send OTP'; }
     };
   }
 
