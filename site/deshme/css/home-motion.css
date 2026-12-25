@@ -1,10 +1,10 @@
 /* d'eshme home motion: palette, opening-bottle section, fruit-rain hero.
    Load after styles.css. */
 :root{
-  /* colours of the owner's reference video */
+  /* Jodhpur heritage palette: warm ivory, deep indigo-teal ("blue city"), brass gold */
   --alabaster:#F3EEE8; --cream-reviews:#E9E4DF; --beige:#E9E0D2; --beige-line:#DDD3C4;
-  --black:#060607; --espresso:#1A1613; --footer-slate:#212936; --footer-gold:#D9C09A; --stone-muted:#625A51;
-  --gold:#C4A47C; --gold-deep:#80603A; --pine:#0F4B3C; --blush:#EFE7DA; --wood:#060607; --honey:#D9BE97;
+  --black:#0A1C1F; --espresso:#1A1613; --footer-slate:#15343B; --footer-gold:#C9A368; --stone-muted:#625A51;
+  --gold:#BD7D3F; --gold-deep:#8E5B28; --pine:#1C4A52; --blush:#EFE7DA; --wood:#0A1C1F; --honey:#D8B077;
 }
 body{font-variant-numeric:lining-nums}
 #appMain h1,#appMain h2,#appMain h3,#appMain strong{font-variant-numeric:lining-nums}
@@ -12,7 +12,7 @@ body{font-variant-numeric:lining-nums}
 /* header: see-through everywhere, rules are in shop-pages.css */
 .parfs-header{transition:color .3s}
 body.in-zoom .parfs-header{filter:none}
-.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#C4A47C}
+.parfs-header .center-brand-link,.parfs-header.over-dark .center-brand-link,.parfs-header.scrolled.over-dark .center-brand-link,body.on-dark-hero .center-brand-link{color:#BD7D3F}
 .hdr-icon{width:40px;height:40px}
 
 /* section colours follow the new palette */
@@ -32,9 +32,9 @@ body.in-zoom .parfs-header{filter:none}
 .mz-cp{position:absolute;z-index:20;left:max(36px,calc(50% - 624px));bottom:clamp(30px,7vh,72px);max-width:min(400px,calc(100% - 72px));text-align:left}
 .mz-cp h1,.mz-cp h2{font:500 clamp(32px,3.7vw,54px)/1.02 var(--font-serif);text-wrap:balance}
 .mz-cp p{margin:10px 0 18px;font-size:16px;line-height:1.5}
-.mz-btn{display:inline-block;background:#C4A47C;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
-.mz-btn:hover{background:#A98A60;transform:translateY(-2px)}
-.mz-btn:focus-visible{outline:3px solid #C4A47C;outline-offset:3px}
+.mz-btn{display:inline-block;background:#BD7D3F;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:99px;transition:transform .25s,background .25s}
+.mz-btn:hover{background:#9C7A42;transform:translateY(-2px)}
+.mz-btn:focus-visible{outline:3px solid #BD7D3F;outline-offset:3px}
 
 .mz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
@@ -47,7 +47,7 @@ body.in-zoom .parfs-header{filter:none}
 .mz-note.l{right:calc(50% + 196px);text-align:right}.mz-note.r{left:calc(50% + 196px)}
 .mz-note b{display:block;font:500 clamp(24px,2.4vw,34px)/1.05 var(--font-serif)}
 .mz-note span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
-.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:#C4A47C}
+.mz-note s{position:absolute;top:18px;height:1px;width:var(--w,90px);background:#BD7D3F}
 .mz-note.l s{left:calc(100% + 16px);transform-origin:100% 0}.mz-note.r s{right:calc(100% + 16px);transform-origin:0 0}
 
 @media(max-width:800px){
@@ -62,7 +62,7 @@ body.in-zoom .parfs-header{filter:none}
 /* ---------- fruit-rain hero ---------- */
 #hero{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;height:540vh;overflow:visible!important;font:16px/1.5 var(--sans)}
 #hero button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-#hero :focus-visible{outline:3px solid #C4A47C;outline-offset:3px}
+#hero :focus-visible{outline:3px solid #BD7D3F;outline-offset:3px}
 #hero #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F3EEE8;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #hero #stage.lt{color:#1A1613}
 #hero .bg,#hero #scene{position:absolute;inset:0}
@@ -82,7 +82,7 @@ body.in-zoom .parfs-header{filter:none}
 #hero .t b{font-weight:inherit;display:inline-block}
 #hero .t p{max-width:36ch;margin:12px 0 16px}
 #hero .buy{display:flex;align-items:center;gap:16px}
-#hero .buy a{background:#C4A47C;color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
+#hero .buy a{background:#BD7D3F;color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
 #hero .buy strong{font-size:20px;line-height:1.2;display:block}#hero .buy small{font-size:14px}
 #hero #prog{position:absolute;z-index:60;left:clamp(18px,4vw,60px);right:clamp(18px,4vw,60px);bottom:4px;display:flex;gap:8px}
 #hero #prog [data-s]{flex:1;height:44px;display:grid;align-items:center}
