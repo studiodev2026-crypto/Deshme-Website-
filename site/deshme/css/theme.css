@@ -11,16 +11,16 @@ em{color:inherit}
 .pre-wordmark{color:var(--logo);margin:0}.pre-svg{width:min(74vw,520px);height:auto}
 .pre-est{display:block;width:min(17vw,120px);height:auto;margin:clamp(56px,11vw,96px) auto 0;color:var(--logo)}.pre-bar{display:none}
 
-/* hero slider: the fruit slider, on the video's ivory wall with its lettering */
-#hero #stage,#hero #stage.lt{background:linear-gradient(110deg,#EDE7DD,#F7F4EE 55%,#F0EBE3);color:var(--espresso)}
+/* hero slider: the fruit slider, on a champagne-gold editorial wall with its lettering */
+#hero #stage,#hero #stage.lt{background:linear-gradient(110deg,#F6ECD9,#FBF3E3 55%,#F2E6CC);color:#3A2E1A}
 #hero .bg{display:none}
-#hero #floor{background:var(--gold);border:0}
-#hero .t,#hero .t p,#hero .t small,#hero .t strong{color:var(--espresso)}
-#hero .t h1,#hero .t h2{font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:.94;color:#0E0D0C}
-#hero .t span+span{font-style:normal;padding-left:0}#hero .t h1 span+span,#hero .t h2 span+span{color:var(--pine);font-style:italic;text-transform:none}
+#hero #floor{background:#D8B077;border:0}
+#hero .t,#hero .t p,#hero .t small,#hero .t strong{color:#3A2E1A}
+#hero .t h1,#hero .t h2{font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:.94;color:#3A2E1A}
+#hero .t span+span{font-style:normal;padding-left:0}#hero .t h1 span+span,#hero .t h2 span+span{color:#8E5B28;font-style:italic;text-transform:none}
 #hero .t strong{font:600 26px/1.1 var(--serif)}
-#hero .buy a{background:var(--pine);color:#fff}#hero .buy a:hover{background:var(--black)}
-#hero #prog,#hero #hint{color:var(--black)}#hero #prog i{background:rgba(6,6,7,.25)}
+#hero .buy a{background:#3A2E1A;color:#F6ECD9}#hero .buy a:hover{background:#000}
+#hero #prog,#hero #hint{color:#3A2E1A}#hero #prog i{background:rgba(58,46,26,.25)}
 .scroll-velocity-ribbon{background:var(--pine);color:#fff}.scroll-velocity-ribbon i{color:var(--gold)}
 
 /* signature bottle */
