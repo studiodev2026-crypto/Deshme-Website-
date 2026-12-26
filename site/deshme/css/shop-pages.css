@@ -113,7 +113,13 @@
  .col-metrics-strip{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
  .col-metric-pill{min-width:0;padding:9px 10px}
  .shop-bar .col-tools,.shop-bar .col-search-wrap,.shop-bar .lux-input{width:100%}
- .shop-main .cards-grid{grid-template-columns:minmax(0,1fr)}
+ .shop-main .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .shop-main .p-card{padding:10px}
+ .shop-main .p-title{font-size:1.04rem}
+ .shop-main .p-price{font-size:1rem}
+ .shop-main .p-desc{display:none}
+ .shop-main .p-btns{flex-direction:column;width:100%}
+ .shop-main .p-footer{flex-direction:column;align-items:flex-start;gap:8px}
  .help-tile{grid-column:auto}
  .detail-page-pad{padding-top:74px}
  .detail-trail{display:none}

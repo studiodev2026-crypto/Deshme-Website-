@@ -41,7 +41,7 @@
     secs.forEach((s) => {
       const top = s.el.offsetTop, h = s.el.offsetHeight;
       if (!h || y + H < top - 40 || y > top + h + 40) { s.p = null; return; }
-      const goal = cl((y - top) / (h - H));
+      const goal = cl((y - top) / Math.max(1, h - H));
       s.p = calm || s.p == null ? goal : s.p + (goal - s.p) * 0.12;
       s.run(s.p, ms / 1000);
     });
