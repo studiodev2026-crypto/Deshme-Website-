@@ -124,13 +124,19 @@ body.in-zoom .parfs-header{filter:none}
 .tsd.on{background:var(--gold);transform:scale(1.35)}
 @media(max-width:640px){.trust-swipe-band{padding:44px 0 34px}.trust-swipe-track{padding-left:7vw;padding-right:7vw}}
 
-/* founder promise band: a real, named pledge, standing in for reviews until they exist */
-.founder-promise-band{padding:52px 0;background:var(--pine);color:#fff}
-.fp-grid{display:flex;gap:40px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.fp-quote{flex:1 1 360px;max-width:560px}
-.fp-quote .parfs-kicker{color:var(--honey)}
-.fp-quote p{font:500 italic clamp(19px,2.1vw,25px)/1.45 var(--font-serif);margin:12px 0 10px;color:#fff}
-.fp-quote cite{display:block;font-style:normal;font-size:.84rem;color:#D8E2E0}
-.fp-pledges{flex:1 1 260px;display:flex;flex-direction:column;gap:12px;max-width:320px}
-.fp-pledge{font-size:.86rem;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.06)}
-@media(max-width:780px){.fp-grid{flex-direction:column;align-items:flex-start}}
+/* trust strip: compact single-row checkout-confidence band, placed right after the trust swipe cards */
+.trust-strip{padding:26px 0;background:var(--pine);color:#fff}
+.ts-row{display:flex;justify-content:center;flex-wrap:wrap;gap:28px 40px}
+.ts-item{display:flex;align-items:center;gap:10px;font-size:.82rem;letter-spacing:.02em;white-space:nowrap}
+.ts-ic{width:24px;height:24px;flex:none;color:var(--honey)}
+.ts-ic svg{width:100%;height:100%}
+@media(max-width:640px){.ts-row{gap:16px 22px;justify-content:flex-start}.ts-item{font-size:.78rem}}
+
+/* founder promise band: a real, named pledge, standing in for reviews until they exist; placed just before the fuller founder story band */
+.founder-promise-band{padding:58px 0;background:var(--alabaster)}
+.fp-wrap{max-width:640px;margin:0 auto;text-align:center}
+.fp-wrap .parfs-kicker{color:var(--gold-deep)}
+.fp-quote-text{font:500 italic clamp(19px,2.2vw,26px)/1.48 var(--font-serif);margin:14px 0 10px;color:var(--black)}
+.fp-wrap cite{display:block;font-style:normal;font-size:.84rem;color:var(--stone-muted);margin-bottom:24px}
+.fp-pledges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+.fp-pledge{font-size:.8rem;padding:9px 16px;border:1px solid var(--beige-line);border-radius:999px;background:#fff;color:var(--pine)}
