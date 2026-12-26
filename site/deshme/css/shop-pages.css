@@ -118,8 +118,9 @@
  .shop-main .p-title{font-size:1.04rem}
  .shop-main .p-price{font-size:1rem}
  .shop-main .p-desc{display:none}
- .shop-main .p-btns{flex-direction:column;width:100%}
- .shop-main .p-footer{flex-direction:column;align-items:flex-start;gap:8px}
+ .shop-main .p-btns{width:100%;gap:8px}
+ .shop-main .p-btns .p-btn-add,.shop-main .p-btns .p-btn-buy{flex:1;text-align:center;padding:10px 8px;font-size:.7rem}
+ .shop-main .p-footer{flex-direction:column;align-items:stretch;gap:8px}
  .help-tile{grid-column:auto}
  .detail-page-pad{padding-top:74px}
  .detail-trail{display:none}
