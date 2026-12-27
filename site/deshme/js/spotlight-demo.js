@@ -37,7 +37,9 @@
   const pin = (v, a, b) => { if (v.k1 !== a) { v.k1 = a; v.el.querySelector('.a small').textContent = a; v.el.querySelector('.a strong').textContent = b; } };
   const FIVE = [['golden', '[01] SIGNATURE', 'GOLDEN VANILLA', '#ECE1C9'], ['ruby', '[02] SPICY', 'RUBY SPICE', '#F0CDC3'], ['azure', '[03] CITRUS', 'AZURE CITRUS', '#C9DCEB'], ['emerald', '[04] WOODY', 'EMERALD WOODS', '#CBE2CF'], ['violet', '[05] FLORAL', 'VELVET ORCHID', '#DDCFEC']];
 
-  const VIEWS = [
+  // fill-demo.js (loaded first on fill-demo.html) brings its own list of views and uses the same tools
+  const FROM = window.SPOT_VIEWS ? 10 : 0;
+  const VIEWS = window.SPOT_VIEWS ? window.SPOT_VIEWS({ TAU, cl, ss, rg, mix, out, rnd, bounce, IMG, NOTE, made, PUFF, DROP, word, ground, pin, FIVE }) : [
     ['Spray', 'The cap lifts, the pump presses and a soft mist comes out.', 5.6, (v, t) => {
       const { c, bh, u, cx, cy } = v, e = ss(rg(t, .2, 1.1)) * (1 - ss(rg(t, 4.5, 5.4))), press = ss(rg(t, 1.35, 1.5)) * (1 - ss(rg(t, 2.6, 2.8))), rot = -.15 * e, x = cx - bh * .06 * e, y = cy + bh * .05 * e;
       word(v); ground(v, cy + bh * .52, 1, .28 * (1 - e * .4));
@@ -125,10 +127,10 @@
     }],
   ];
 
-  document.getElementById('nav').innerHTML = VIEWS.map((_, i) => `<a href="#v${i + 1}" aria-label="View ${i + 1}">${i + 1}</a>`).join('');
-  document.getElementById('views').innerHTML = VIEWS.map(([n, d], i) => `<article id="v${i + 1}"><div class="cap"><b>${i + 1}</b><div><h2>${n}</h2><p>${d}</p></div></div><div class="stage"><canvas></canvas><div class="pin a"><small>[01] SIGNATURE</small><strong>GOLDEN VANILLA</strong></div><div class="pin z"><small>[02] FLORAL</small><strong>VELVET ORCHID</strong></div></div></article>`).join('');
+  document.getElementById('nav').innerHTML = VIEWS.map((_, i) => `<a href="#v${i + 1 + FROM}" aria-label="View ${i + 1 + FROM}">${i + 1 + FROM}</a>`).join('');
+  document.getElementById('views').innerHTML = VIEWS.map(([n, d], i) => `<article id="v${i + 1 + FROM}"><div class="cap"><b>${i + 1 + FROM}</b><div><h2>${n}</h2><p>${d}</p></div></div><div class="stage"><canvas></canvas><div class="pin a"><small>[01] SIGNATURE</small><strong>GOLDEN VANILLA</strong></div><div class="pin z"><small>[02] FLORAL</small><strong>VELVET ORCHID</strong></div></div></article>`).join('');
   const nav = [...document.querySelectorAll('nav a')], S = [...document.querySelectorAll('.stage')].map((el, i) => ({ el, i, t: 0, on: false, cv: el.firstChild, c: el.firstChild.getContext('2d') }));
-  [3, 8].forEach((i) => S[i].el.querySelector('.z').remove());      // these two show every name in the top line
+  (FROM ? [2] : [3, 8]).forEach((i) => S[i].el.querySelector('.z').remove());      // these two show every name in the top line
 
   function draw(v, t) {
     const d = Math.min(devicePixelRatio || 1, 2), W = v.cv.clientWidth, H = v.cv.clientHeight; if (v.W !== W || v.H !== H || v.d !== d) { v.W = W; v.H = H; v.d = d; v.cv.width = W * d; v.cv.height = H * d; }
@@ -137,11 +139,11 @@
   ready.then(() => {
     prepare();
     if (/[?&]rec/.test(location.search)) { document.body.className = 'rec'; window.demo = { len: VIEWS.map((x) => x[2]), show: (i) => S.forEach((s, j) => s.el.parentNode.classList.toggle('show', i === j)), draw: (i, t) => draw(S[i], t) }; return; }
-    if (calm) { const still = () => S.forEach((v) => draw(v, [2.4, 3.4, 2, .5, 5.3, 3.2, 4.4, 1, .5, 3.6][v.i])); still(); addEventListener('resize', still); return; }
+    if (calm) { const still = () => S.forEach((v) => draw(v, FROM ? VIEWS[v.i][2] * .8 : [2.4, 3.4, 2, .5, 5.3, 3.2, 4.4, 1, .5, 3.6][v.i])); still(); addEventListener('resize', still); return; }
     S.forEach((v) => (v.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !v.on) v.t = 0; v.on = e.isIntersecting; }, { threshold: .15 })).observe(v.el));
     S.forEach((v) => { draw(v, 0); v.el.onclick = () => { v.t = 0; }; });
-    let last = 0; requestAnimationFrame(function f(ms) { const dt = Math.min(.05, (ms - last) / 1000); last = ms; let best = 0, near = 1e9;
+    let shown = -1, last = 0; requestAnimationFrame(function f(ms) { const dt = Math.min(.05, (ms - last) / 1000); last = ms; let best = 0, near = 1e9;
       S.forEach((v) => { if (!v.on) return; v.t += dt; draw(v, v.t); const r = v.el.getBoundingClientRect(), q = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (q < near - 1) { near = q; best = v.i; } });
-      nav.forEach((a, i) => a.classList.toggle('on', i === best)); requestAnimationFrame(f); });
+      if (best !== shown) { shown = best; nav.forEach((a, i) => a.classList.toggle('on', i === best)); const bar = nav[0].parentNode; bar.scrollLeft = nav[best].offsetLeft - bar.clientWidth / 2 + 22; } requestAnimationFrame(f); });
   });
 })();
