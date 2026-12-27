@@ -38,7 +38,7 @@
   const FIVE = [['golden', '[01] SIGNATURE', 'GOLDEN VANILLA', '#ECE1C9'], ['ruby', '[02] SPICY', 'RUBY SPICE', '#F0CDC3'], ['azure', '[03] CITRUS', 'AZURE CITRUS', '#C9DCEB'], ['emerald', '[04] WOODY', 'EMERALD WOODS', '#CBE2CF'], ['violet', '[05] FLORAL', 'VELVET ORCHID', '#DDCFEC']];
 
   // fill-demo.js (loaded first on fill-demo.html) brings its own list of views and uses the same tools
-  const FROM = window.SPOT_RECIPES ? 29 : window.SPOT_VIEWS ? 10 : 0;
+  const FROM = window.SPOT_RECIPES ? window.SPOT_FROM || 29 : window.SPOT_VIEWS ? 10 : 0;
   const VIEWS = window.SPOT_VIEWS ? window.SPOT_VIEWS({ TAU, cl, ss, rg, mix, out, rnd, bounce, IMG, NOTE, made, PUFF, DROP, word, ground, pin, FIVE }) : [
     ['Spray', 'The cap lifts, the pump presses and a soft mist comes out.', 5.6, (v, t) => {
       const { c, bh, u, cx, cy } = v, e = ss(rg(t, .2, 1.1)) * (1 - ss(rg(t, 4.5, 5.4))), press = ss(rg(t, 1.35, 1.5)) * (1 - ss(rg(t, 2.6, 2.8))), rot = -.15 * e, x = cx - bh * .06 * e, y = cy + bh * .05 * e;
