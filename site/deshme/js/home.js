@@ -1,4 +1,4 @@
-/* d'eshme home page: fruit-rain hero, collection slider, reviews, scent finder and the scroll movement between them. */
+/* d'eshme home page: pouring hero, collection slider, reviews, scent finder and the scroll movement between them. */
 (function () {
   'use strict';
   const D = window.Deshme, { $, esc, inr } = D, wide = () => innerWidth > 1024, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -17,7 +17,7 @@
   let seen = false; try { seen = !!sessionStorage.getItem('deshme_seen'); sessionStorage.setItem('deshme_seen', '1'); } catch { /* private mode */ }
   if (seen) pre.remove(); else { requestAnimationFrame(() => { $('preBarFill').style.width = '100%'; }); setTimeout(() => pre.classList.add('done'), 450); setTimeout(() => pre.remove(), 1600); }
 
-  let P = [], idx = 0;
+  let P = [], idx = 0, showBottle = () => {};
   D.load().then((data) => {
     P = data.products;
     const matched = [];
@@ -28,6 +28,7 @@
       return { rain, titleLine1: a, titleLine2Italic: b, desc, image: img || `${B}${rain}.webp`, productId: p ? p.id : null };
     });
     window.deshmeHero(slides, matched, inr);
+    showBottle = window.deshmeFinder($('sfBottle'), slides);
 
     document.querySelectorAll('[data-sig]').forEach((el) => { const p = D.byName(el.querySelector('strong').textContent.trim()) || D.byName(el.dataset.sig); if (p) el.href = p.url; });
     const gold = D.byName('Golden Vanilla');
@@ -107,10 +108,9 @@
     const pick = (i) => {
       const { p } = opts[i], v = D.mainVariant(p);
       $('quizOptions').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-pressed', k === i); });
-      $('quizResultBox').innerHTML = `<a href="${esc(p.url)}"><strong>Match: ${esc(p.title)} · ${inr(v.price)}</strong></a>`; $('quizGoBtn').href = p.url;
+      $('quizResultBox').innerHTML = `<a href="${esc(p.url)}"><strong>Match: ${esc(p.title)} · ${inr(v.price)}</strong></a>`; $('quizGoBtn').href = p.url; showBottle(p.id);
     };
     $('quizOptions').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); };
-    pick(0);
   }
 
   /* ---------- scroll movement ---------- */

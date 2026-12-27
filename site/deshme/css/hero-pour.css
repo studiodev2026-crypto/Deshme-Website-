@@ -1,0 +1,51 @@
+/* Home page slider (js/hero-pour.js) and the scent finder beside its bottle. Loads after theme.css. */
+@font-face{font-family:"Deshme Display";src:url(../fonts/bodoni-display.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Deshme Text";src:url(../fonts/bodoni-text.woff2) format("woff2");font-weight:500;font-display:swap}
+#hero{height:490vh}
+.pour{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dcc3ae;color:#1b120c;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pour.dk{color:#fbf3e6}
+.pour canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pour-texts{position:absolute;left:clamp(20px,3.4vw,56px);bottom:clamp(26px,5vh,48px);right:20px;pointer-events:none}
+.pt{position:absolute;left:0;bottom:0}
+.pour h1,.pour h2{font:500 clamp(34px,3.7vw,60px)/1.06 "Deshme Text",Didot,serif;letter-spacing:-.01em;margin:0;color:inherit}
+.pour .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.1em}.pour .ln>span{display:block}
+.pour .ps{font-size:15px;font-weight:600;margin:0 0 10px}
+.pour .pb{display:flex;align-items:center;gap:14px;margin:14px 0 0;font-size:16px;pointer-events:auto;white-space:nowrap}
+.pour .pb a{background:#1b120c;color:#fbf3e6;font-weight:600;padding:12px 22px;border-radius:99px;text-decoration:none}
+.pour.dk .pb a{background:#fbf3e6;color:#1b120c}
+.pour .pb a:hover{transform:translateY(-1px)}.pour .pb b{font-size:19px}
+.pour .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pour-nav{position:absolute;right:clamp(10px,2.4vw,40px);bottom:clamp(20px,4.4vh,42px);display:flex;align-items:center}
+.pour-nav button{width:44px;height:44px;display:grid;place-items:center;color:inherit;background:none;border:0;cursor:pointer}
+.pour-nav .dot{width:24px}.pour-nav i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.4;transition:width .35s,opacity .35s}
+.pour-nav .dot[aria-current=true] i{width:20px;opacity:1}
+.pour :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* the header sits in cream pills over the colours */
+body.in-zoom .parfs-header{color:#1b120c}
+body.in-zoom .parfs-header .center-brand-link,body.in-zoom .parfs-header .parfs-burger,body.in-zoom .hdr-nav-right{background:#fbf4e7;border-radius:99px;box-shadow:0 0 0 1px #1b120c}
+body.in-zoom .parfs-header .center-brand-link{padding:8px 18px}body.in-zoom .hdr-nav-right{padding:3px 8px}
+body.in-zoom .parfs-header .parfs-burger{width:44px;height:38px;padding:0;align-items:center;justify-content:center}
+body.in-zoom .parfs-header .parfs-burger,body.in-zoom .parfs-header .hdr-icon>svg{filter:none!important}
+@media(max-width:899px){
+ .pour-texts{bottom:66px;right:20px}.pour h1,.pour h2{font-size:clamp(32px,9vw,44px)}
+ .pour-nav{left:0;right:0;bottom:10px;justify-content:center}
+ .pour .pb{margin-top:8px;gap:12px}
+ .pour .ps{margin-bottom:6px}
+ body.in-zoom .header-svg{height:17px}body.in-zoom .parfs-header .center-brand-link{padding:10px 12px;margin-right:10px}body.in-zoom .hdr-nav-right{gap:0;padding:3px 5px}body.in-zoom .hdr-icon{width:30px}body.in-zoom .parfs-header .parfs-burger{width:40px}}
+@media(min-width:900px){.pour-nav{right:190px;bottom:18px}}
+
+/* scent finder */
+.scent-finder-band{background:#fbf4e7;color:#1b120c;padding:96px 0}
+.scent-backdrop-img,.scent-backdrop-scrim,.sf-monogram{display:none}
+.scent-finder-grid{display:grid;grid-template-columns:1fr minmax(320px,.82fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1160px}
+.sf-side{display:none}
+.sf-quiz-card{background:none;box-shadow:none;border:0;padding:0;max-width:none;width:auto;text-align:left;color:inherit;transform:none!important;opacity:1!important}
+.sf-quiz-card h3{font:500 clamp(38px,4.6vw,68px)/1.02 "Deshme Text",Didot,serif;margin:0 0 28px;color:inherit}
+.sf-options{flex-direction:row;flex-wrap:wrap;gap:10px;border:0;margin:0 0 20px}
+.sf-opt,.sf-opt:hover{width:auto;border:1.500px solid #1b120c;border-radius:12px;padding:13px 20px;background:none;color:#1b120c;font-weight:600;font-size:14px;transition:background .25s,color .25s}
+.sf-opt span{display:none}.sf-opt:hover{background:#1b120c12}.sf-opt.active,.sf-opt.active:hover{background:#1b120c;color:#fbf4e7}
+.sf-result{min-height:44px;margin-bottom:16px;font-size:18px}.sf-result strong{color:#1b120c;font-weight:600}
+.sf-quiz-card .parfs-cta-wrap{width:auto;max-width:360px}.sf-quiz-card .light-outline{color:#1b120c;border-color:#1b120c}
+.sf-bottle{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#dcc3ae}
+.sf-bottle canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:899px){.scent-finder-band{padding:64px 0}.scent-finder-grid{grid-template-columns:1fr}.sf-bottle{order:-1;aspect-ratio:5/4;border-radius:22px}.sf-quiz-card h3{margin-bottom:20px}.sf-opt,.sf-opt:hover{padding:12px 11px;font-size:12px;letter-spacing:.02em}.sf-options{gap:8px}}
