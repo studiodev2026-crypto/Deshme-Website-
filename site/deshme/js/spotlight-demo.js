@@ -34,11 +34,11 @@
     } else c.drawImage(IMG[o.img || 'golden'], 0, 0, 348, 861);
     c.restore();
   }
-  const pin = (v, a, b) => { if (v.k1 !== a) { v.k1 = a; v.el.querySelector('.a small').textContent = a; v.el.querySelector('.a strong').textContent = b; } };
+  const pin = (v, a, b) => { if (v.k1 !== a + b) { v.k1 = a + b; v.el.querySelector('.a small').textContent = a; v.el.querySelector('.a strong').textContent = b; } };
   const FIVE = [['golden', '[01] SIGNATURE', 'GOLDEN VANILLA', '#ECE1C9'], ['ruby', '[02] SPICY', 'RUBY SPICE', '#F0CDC3'], ['azure', '[03] CITRUS', 'AZURE CITRUS', '#C9DCEB'], ['emerald', '[04] WOODY', 'EMERALD WOODS', '#CBE2CF'], ['violet', '[05] FLORAL', 'VELVET ORCHID', '#DDCFEC']];
 
   // fill-demo.js (loaded first on fill-demo.html) brings its own list of views and uses the same tools
-  const FROM = window.SPOT_VIEWS ? 10 : 0;
+  const FROM = window.SPOT_RECIPES ? 29 : window.SPOT_VIEWS ? 10 : 0;
   const VIEWS = window.SPOT_VIEWS ? window.SPOT_VIEWS({ TAU, cl, ss, rg, mix, out, rnd, bounce, IMG, NOTE, made, PUFF, DROP, word, ground, pin, FIVE }) : [
     ['Spray', 'The cap lifts, the pump presses and a soft mist comes out.', 5.6, (v, t) => {
       const { c, bh, u, cx, cy } = v, e = ss(rg(t, .2, 1.1)) * (1 - ss(rg(t, 4.5, 5.4))), press = ss(rg(t, 1.35, 1.5)) * (1 - ss(rg(t, 2.6, 2.8))), rot = -.15 * e, x = cx - bh * .06 * e, y = cy + bh * .05 * e;
@@ -130,7 +130,7 @@
   document.getElementById('nav').innerHTML = VIEWS.map((_, i) => `<a href="#v${i + 1 + FROM}" aria-label="View ${i + 1 + FROM}">${i + 1 + FROM}</a>`).join('');
   document.getElementById('views').innerHTML = VIEWS.map(([n, d], i) => `<article id="v${i + 1 + FROM}"><div class="cap"><b>${i + 1 + FROM}</b><div><h2>${n}</h2><p>${d}</p></div></div><div class="stage"><canvas></canvas><div class="pin a"><small>[01] SIGNATURE</small><strong>GOLDEN VANILLA</strong></div><div class="pin z"><small>[02] FLORAL</small><strong>VELVET ORCHID</strong></div></div></article>`).join('');
   const nav = [...document.querySelectorAll('nav a')], S = [...document.querySelectorAll('.stage')].map((el, i) => ({ el, i, t: 0, on: false, cv: el.firstChild, c: el.firstChild.getContext('2d') }));
-  (FROM ? [2] : [3, 8]).forEach((i) => S[i].el.querySelector('.z').remove());      // these two show every name in the top line
+  (FROM > 10 ? S.map((_, i) => i) : FROM ? [2] : [3, 8]).forEach((i) => S[i].el.querySelector('.z').remove());      // these two show every name in the top line
 
   function draw(v, t) {
     const d = Math.min(devicePixelRatio || 1, 2), W = v.cv.clientWidth, H = v.cv.clientHeight; if (v.W !== W || v.H !== H || v.d !== d) { v.W = W; v.H = H; v.d = d; v.cv.width = W * d; v.cv.height = H * d; }

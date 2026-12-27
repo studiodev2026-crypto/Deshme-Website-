@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>d'eshme recipe views</title>
+<meta name="claude:search" content="Five looping animations that show how a d'eshme perfume is made, step by step: notes, perfume oil, alcohol, mixing and bottling. Told inside the bottle, in a lab beaker, with a copper still, from small vials, and in a steeping jar, on the site's beige background.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:#ECE1C9;color:#0A1C1F;font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:#1C4A52;scrollbar-width:none}
+nav a{flex:1 0 44px;height:44px;display:grid;place-items:center;color:#ECE1C9;text-decoration:none;font-weight:600;border-radius:8px}
+nav a.on{background:#ECE1C9;color:#1C4A52}
+:focus-visible{outline:2px solid #BD7D3F;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2px;background:#1C4A52}
+article{background:#ECE1C9;display:flex;flex-direction:column}
+.cap{display:flex;gap:14px;align-items:center;padding:16px 20px 14px;background:#fff8}
+.cap b{font-size:34px;line-height:1;color:#FF3131;min-width:44px}
+.cap h2{margin:0;font-size:18px;line-height:1.25}.cap p{margin:2px 0 0;font-size:14px;color:#4c4437}
+.stage{position:relative;height:min(82vh,690px);min-height:520px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:0;right:0;text-align:center;pointer-events:none;letter-spacing:.06em}
+.pin small{display:block;font-size:14px;color:#8E5B28}.pin strong{display:inline-block;font-size:15px;font-weight:500;padding:4px 0 10px;border-bottom:1px solid #cbbb94}
+.pin.a{top:3.5%}.pin.z{bottom:2%}
+body.rec nav{display:none}body.rec article{display:none}body.rec article.show{display:flex}body.rec .stage{height:calc(100vh - 95px)}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Views"></nav>
+<main id="views"></main>
+<script src="js/spotlight-data.js?v=1"></script>
+<script src="js/recipe-demo.js?v=1"></script>
+<script src="js/fill-demo.js?v=2"></script>
+<script src="js/spotlight-demo.js?v=4"></script>
+</body>
+</html>

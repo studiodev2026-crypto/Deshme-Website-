@@ -32,6 +32,9 @@ window.SPOT_VIEWS = ({ TAU, cl, ss, rg, mix, out, rnd, bounce, IMG, NOTE, made, 
   const bubbles = (g, t, lv, n = 22, a = 1) => { g.strokeStyle = '#fff3cf'; g.lineWidth = 2; for (let i = 0; i < n; i++) { const q = (t * (.4 + rnd(i, 5) * .4) + rnd(i, 1)) % 1, y = mix(730, lv + 14, q); if (lv > 690) return; const low = i % 3 === 0; g.globalAlpha = a * .75 * Math.sin(q * Math.PI); g.beginPath(); g.arc(low ? 40 + rnd(i, 2) * 268 : i % 2 ? 14 + rnd(i, 2) * 18 : 318 + rnd(i, 2) * 16, y, 2.5 + rnd(i, 3) * 4.5, 0, TAU); g.stroke(); } };
   const tear = (v, x, y, r, k = 'golden', st = 1) => { const { c } = v; c.fillStyle = INK[k][2]; c.beginPath(); c.moveTo(x, y - r * 2.3 * st); c.quadraticCurveTo(x + r * .35, y - r, x + r * .92, y - r * .25); c.lineTo(x - r * .92, y - r * .25); c.quadraticCurveTo(x - r * .35, y - r, x, y - r * 2.3 * st); c.fill(); c.drawImage(bead(k), x - r * 1.07, y - r * 1.07, r * 2.14, r * 2.14); };
 
+  // recipe-demo.js (loaded before this file on recipe-demo.html) uses the same glass, pouring and bubbles for its own views
+  if (window.SPOT_RECIPES) return window.SPOT_RECIPES({ TAU, cl, ss, rg, mix, out, rnd, bounce, IMG, NOTE, made, PUFF, DROP, word, ground, pin, INK, LOW, TOP, glass, ripple, mouth, pour, line, inner, bubbles, tear });
+
   return [
     ['Drop by drop', 'Big golden drops fall in one at a time; the level jumps with each one.', 6.2, (v, t) => {
       const N = 6, my = mouth(v), r = v.bh * .026; let f = 0, amp = 0; for (let i = 0; i < N; i++) { const a = t - .75 - i * .5; if (a > 0) { f += ss(rg(a, 0, .4)) / N; amp += 15 * Math.exp(-a * 3.4); } }
