@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>d'eshme motion demo</title>
+<meta name="claude:search" content="A dark, gold-lit perfume home page demo for d'eshme. Scroll through a hero with a lifting cap and golden smoke, a swipeable perfume slider, a bottle that sprays mist, fragrance notes that slide into the collection, and gold ribbons that wrap the signature bottle.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/motion-demo.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a href="#hero"><img src="img/logo-white.png" alt="d'eshme" width="609" height="128"></a>
+  <nav><a href="#cards">Perfumes</a><a href="#motion">The spray</a><a href="#notes">Notes</a><a href="#signature">Signature</a></nav>
+</header>
+<main>
+
+<section class="scene" id="hero" data-scene="hero">
+  <canvas class="back"></canvas>
+  <div class="bottle" data-b><img class="open" src="img/bottles/golden-open.webp" alt="Golden Vanilla perfume bottle"><img class="cap" src="img/bottles/cap.webp" alt=""></div>
+  <canvas class="front"></canvas>
+  <div class="copy"><h1>The art of invisible luxury</h1><p>A fragrance that leaves a presence.</p><a class="btn" href="#cards">Discover the collection</a></div>
+</section>
+
+<section class="cards" id="cards">
+  <h2>Five signatures, one house</h2>
+  <div class="rail" id="rail" tabindex="0" aria-label="Perfumes"></div>
+  <div class="ctrl"><button id="prev" aria-label="Previous perfume">&#8592;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next perfume">&#8594;</button></div>
+</section>
+
+<section class="scene" id="motion" data-scene="spray">
+  <canvas class="back"></canvas>
+  <img class="bit" data-bit="0" src="img/bottles/part-ball.webp" alt="">
+  <img class="bit" data-bit="1" src="img/notes/flower0.webp" alt="">
+  <img class="bit" data-bit="2" src="img/notes/anise0.webp" alt="">
+  <div class="bottle" data-b><img class="pump" src="img/bottles/pump.webp" alt=""><img class="open" src="img/bottles/golden-open.webp" alt="Golden Vanilla bottle spraying"><img class="cap" src="img/bottles/cap.webp" alt=""></div>
+  <canvas class="front"></canvas>
+  <div class="copy"><h2>The perfume in motion</h2><p>One press. A mist as light as air.</p><button class="btn" id="press">Spray again</button></div>
+</section>
+
+<section class="pin" id="notes">
+  <div class="view"><div class="track" id="track">
+    <div class="panel notes">
+      <div class="copy"><h2>Notes and materials</h2><p>Cinnamon, star anise, vanilla pod, sandalwood and orchid.</p></div>
+      <div class="heap" id="heap"></div>
+    </div>
+    <div class="panel shelf"><h2>Discover the collection</h2><div class="row" id="shelf"></div></div>
+  </div></div>
+</section>
+
+<section class="scene" id="signature" data-scene="ribbon">
+  <div class="beam"></div><div class="podium"></div>
+  <canvas class="back"></canvas>
+  <div class="bottle" data-b><img class="open" src="img/bottles/golden.webp" alt="Golden Vanilla perfume bottle"></div>
+  <canvas class="front"></canvas>
+  <div class="copy"><h2>The d'eshme signature</h2><p>22% extrait de parfum.</p><a class="btn" href="#cards">See the perfumes</a></div>
+</section>
+
+<section class="end"><h2>Find your signature</h2><p>Five perfumes, made in India.</p><a class="btn gold" href="#cards">Choose a perfume</a></section>
+</main>
+<script src="js/motion-demo.js?v=1"></script>
+</body>
+</html>

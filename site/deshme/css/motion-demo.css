@@ -1,0 +1,75 @@
+/* Motion demo page only (motion-demo.html). Nothing on the live pages loads this file. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#0b0705;color:#f6ecdc;font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:none}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,68px)}h2{font-size:clamp(31px,4.2vw,56px)}
+p{margin:16px 0 26px;color:#d9c7aa}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1px solid #cfa765;background:#0b070566;color:#f6ecdc;font:500 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn.gold{background:#d9b26c;color:#1b1008}
+:focus-visible{outline:2px solid #f1cf8d;outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0b0705f2 45%,#0b070500)}
+.top img{height:21px;width:auto}.top nav{display:flex;gap:30px;font-size:14px}.top nav a:hover{color:#eec47c}
+
+.scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene .copy{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(36vw,520px);z-index:5}
+#hero{background:radial-gradient(60% 75% at 72% 58%,#5e3112,#241208 58%,#0b0705)}
+#motion{background:radial-gradient(60% 80% at 66% 46%,#4a3520,#1d130b 62%,#0b0705)}
+#signature{background:linear-gradient(90deg,#0b0705,#1d1510 35%,#2b2018 60%,#0b0705)}
+/* --h = bottle height; the closed bottle photo is 348 x 861 */
+.bottle{--h:min(66vh,620px);position:absolute;left:70%;top:54%;height:var(--h);width:calc(var(--h)*348/861);margin:calc(var(--h)/-2) 0 0 calc(var(--h)*-174/861);will-change:transform}
+.bottle img{position:absolute;left:0;top:0;width:100%}
+.bottle .pump{width:29%;left:35.5%;top:15.2%}
+.bottle .cap{will-change:transform}
+#hero .open,#signature .open{filter:drop-shadow(0 22px 30px #000a)}
+.bit{position:absolute;will-change:transform;left:0;top:0}
+.podium{position:absolute;left:60%;top:calc(54% + min(31vh,290px));width:min(48vh,440px);height:60vh;transform:translateX(-50%);background:linear-gradient(90deg,#080504,#33261b 45%,#110b07);border-radius:50%/40px}
+.podium::before{content:"";position:absolute;inset:0 0 auto;height:min(8vh,70px);border-radius:50%;background:radial-gradient(#6a4f33,#2c2017 72%);box-shadow:inset 0 0 0 1px #a27d4a55}
+#signature .bottle{left:60%;top:52%}
+.beam{position:absolute;inset:0;background:conic-gradient(from 197deg at 78% -12%,#0000,#f7d79a2b 7deg,#0000 20deg)}
+
+.cards{padding:104px 0 84px;background:#0b0705;text-align:center}
+.rail{display:flex;gap:18px;margin:44px 0 26px;padding:10px 5vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(29vw,390px);scroll-snap-align:center;overflow:hidden}
+.card>div{position:relative;height:min(58vh,460px);background:linear-gradient(115deg,var(--a) 0 46%,var(--b) 46.3%);overflow:hidden}
+.card>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(#0000,#0008)}
+.card img{position:absolute;left:50%;bottom:8%;height:76%;transform:translateX(-50%);transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(16px 12px 14px #0009)}
+.card:hover img,.card.on img{transform:translateX(-50%) translateY(-10px) scale(1.05)}
+.card h3{margin:18px 0 0;font:500 22px "Playfair Display",Georgia,serif}.card span{color:#d9b987}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px}
+.ctrl button{width:46px;height:46px;border:1px solid #cfa76588;border-radius:50%;background:none;color:inherit;font-size:18px;cursor:pointer}.ctrl button:hover{background:#d9b26c;color:#1b1008}
+.dots{display:flex;gap:7px}.dots i{width:16px;height:2px;background:#6d5a42;transition:.4s}.dots i.on{width:34px;background:#eec47c}
+
+.pin{height:320vh;position:relative}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#17120f}
+.track{display:flex;height:100%;width:max-content;will-change:transform}
+.panel{position:relative;height:100%;width:100vw}
+.notes{background:radial-gradient(70% 80% at 70% 50%,#40342b,#17120f)}
+.notes .copy{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(33vw,460px);z-index:2}
+.heap{position:absolute;left:68%;top:52%}.heap img{position:absolute;filter:drop-shadow(0 18px 16px #0009);will-change:transform}
+.shelf{width:auto;padding:0 6vw;background:#0b0705;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.row{display:flex;gap:20px}
+.item{width:min(27vw,320px);min-width:240px;padding:26px 24px 28px;background:#f3ebdf;color:#26180d;text-align:center}
+.item img{height:min(38vh,310px);margin:0 auto 18px;filter:drop-shadow(10px 10px 10px #5a3c1e55)}
+.item h3{margin:0;font:500 22px "Playfair Display",Georgia,serif}.item p{margin:6px 0 0;color:#6b5038;font-size:14px}
+
+.end{padding:19vh 6vw;text-align:center;background:radial-gradient(60% 90% at 78% 100%,#5a3a1b,#17100b 60%,#0b0705)}
+
+@media(max-width:800px){
+  .top nav{display:none}
+  .scene .copy{left:6vw;right:6vw;width:auto;top:88px;transform:none;text-align:center}
+  .scene .copy p{margin:10px 0 16px}
+  .bottle{--h:min(50vh,430px);left:50%!important;top:67%!important}
+  #motion .bottle{left:42%!important;top:71%!important}
+  #signature .bottle{top:65%!important}
+  .podium{left:50%;top:calc(65% + min(23vh,200px));width:78vw}
+  .card{flex-basis:72vw}.card>div{height:52vh}
+  .notes .copy{left:6vw;right:6vw;width:auto;top:92px;transform:none;text-align:center}
+  .heap{left:50%;top:63%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
