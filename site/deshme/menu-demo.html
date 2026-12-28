@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu views</title>
+<meta name="claude:search" content="Twenty animated looks for the side menu of the d'eshme perfume shop, numbered 158 to 177. The menu opens by itself; use the bar at the bottom to see the next look, or the menu button to open and close it. Ivory, champagne and gold with real bottle photos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Deshme Text";src:url(fonts/bodoni-text.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Deshme Display";src:url(fonts/bodoni-display.woff2) format("woff2");font-weight:400 600}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+:root{--ink:#2B2118;--gold:#8E5B28;--e:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.65,0,.25,1)}
+body{background:#F3E8D2;color:var(--ink);font:16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #B9741D;outline-offset:2px}
+#stage{position:absolute;inset:0 0 70px;overflow:hidden;background:#F6EDDD;perspective:1300px}
+
+/* the shop behind the menu */
+#site{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 60% at 50% 40%,#FBF1E2,#E4C3A6);transition:transform .9s var(--io),border-radius .9s,box-shadow .9s}
+#site h1{position:absolute;inset:20% 0 auto;text-align:center;font:500 min(26vw,230px)/1 "Deshme Display",Didot,serif;color:#fff9;letter-spacing:-.01em}
+#site img.b{position:absolute;left:50%;bottom:13%;height:62%;transform:translateX(-50%);filter:drop-shadow(0 14px 14px #6b3c1a55)}
+#site p{position:absolute;left:20px;bottom:24px;font:500 27px/1.1 "Deshme Text",Didot,serif}
+#site .n{position:absolute;width:min(27vw,170px)}
+.bar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center}
+.bar img{width:112px}
+.burger{position:absolute;left:8px;top:8px;width:48px;height:48px;background:none;display:grid;place-content:center;gap:6px}.burger i{width:24px;height:1.5px;background:var(--ink)}
+
+/* the menu: what all looks share. Closed is the plain state, aside.open the other one, so closing plays the opening backwards */
+#menu{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .9s}
+#menu.open{visibility:visible;transition-delay:0s}
+.dim{position:absolute;inset:0;width:100%;background:#1d120ab8;opacity:0;transition:opacity .6s}aside.open .dim{opacity:1}
+.pan{position:absolute;inset:0 auto 0 0;width:min(100%,480px);overflow:hidden;container-type:size}
+.bg,.art,.art>*{position:absolute}.bg,.art{inset:0}.art{pointer-events:none}
+.bg{background:linear-gradient(#FDFBF6,#F1E6D3);transform:translateX(-101%);transition:transform .75s var(--io)}aside.open .bg{transform:none}
+.top{position:absolute;z-index:3;left:24px;right:10px;top:8px;height:48px;display:flex;justify-content:space-between;align-items:center;opacity:0;transition:opacity .3s}aside.open .top{opacity:1;transition:opacity .5s .45s}
+.top img{width:104px}.top button{width:48px;height:48px;background:none;display:grid;place-items:center}
+nav{position:absolute;z-index:2;inset:64px 24px 82px;display:flex;flex-direction:column;justify-content:center;gap:clamp(0px,1cqh,12px)}
+nav a{position:relative;min-height:44px;display:flex;align-items:center;font:500 clamp(22px,4.1cqh,31px)/1.1 "Deshme Text",Didot,serif;white-space:nowrap;
+ opacity:0;transform:translateY(22px);transition:opacity .25s,transform .25s,color .25s}
+aside.open nav a{opacity:1;transform:none;transition:opacity .6s calc(var(--d,.45s) + var(--i)*.065s),transform .8s calc(var(--d,.45s) + var(--i)*.065s) var(--e),color .25s}
+nav a i{display:none}nav a.on{color:#C8242B}
+.foot{position:absolute;z-index:2;left:24px;right:24px;bottom:18px;font-size:14px;color:#574434;opacity:0;transition:opacity .25s}aside.open .foot{opacity:1;transition:opacity .7s 1s}
+.foot b{display:block;font-weight:600;color:var(--gold)}
+.reset,.reset *{transition:none!important}
+</style>
+<style id="looks"></style>
+<style>
+#ctl{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;background:#2B2118;color:#FBF3E6}
+#ctl button{width:50px;height:50px;flex:none;border-radius:50%;background:#ffffff1f;font-size:20px}
+#ctl select{height:50px;flex:0 1 330px;border-radius:99px;padding:0 16px;background:#FBF3E6;color:var(--ink);font-size:16px;font-weight:600;text-overflow:ellipsis}
+#say{position:absolute;left:50%;bottom:84px;transform:translate(-50%,20px);padding:10px 18px;border-radius:99px;background:#2B2118;color:#FBF3E6;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}#say.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#stage *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="site">
+    <h1>D'ESHME</h1>
+    <img class="n" src="img/notes/cinnamon0.webp" alt="" style="right:0;top:26%"><img class="n" src="img/notes/blood0.webp" alt="" style="left:-4%;top:38%">
+    <img class="b" src="img/bottles/clear.webp" alt="">
+    <p>Five scents.<br>One bottle.</p>
+    <div class="bar"><button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button><img src="img/logo.png" alt="d'eshme"></div>
+  </div>
+  <aside id="menu" aria-label="Menu" inert></aside>
+</div>
+<div id="say" role="status"></div>
+<div id="ctl">
+  <button id="prev" aria-label="Previous look">←</button>
+  <select id="pick" aria-label="Menu look"></select>
+  <button id="next" aria-label="Next look">→</button>
+  <button id="again" aria-label="Play again">↻</button>
+</div>
+<script src="js/menu-demo.js"></script>
+</body>
+</html>
