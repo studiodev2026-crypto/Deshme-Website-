@@ -17,9 +17,9 @@
   };
 
   /* ---------- the spray: soft puffs and fine drops on a canvas over the parts. Each press is drawn from its own age only ---------- */
-  const cv = $('.mz-mist', ana), c = cv.getContext('2d'), { sin, cos, exp, min, max } = Math, MIST = '255,236,206', EVERY = 3.3, LIFE = 3.1;
+  const cv = $('.mz-mist', ana), c = cv.getContext('2d'), { sin, cos, exp, min, max } = Math, EVERY = 3.3, LIFE = 3.1;
   const rnd = (i, k = 0) => { const s = sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
-  let hole = [0, 0], puffs = null, since = null, clean = true;
+  let MIST = '', hole = [0, 0], puffs = null, since = null, clean = true;
   function makePuffs() {   // six uneven clouds, made once
     const N = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = ss(x - i), g = ss(y - j), h = (a, b) => rnd(a * 7.3 + b * 157.1, 3), m = (a, b, q) => a + (b - a) * q; return m(m(h(i, j), h(i + 1, j), f), m(h(i, j + 1), h(i + 1, j + 1), f), g); };
     return Array.from({ length: 6 }, (_, k) => {
@@ -33,7 +33,7 @@
     const W = cv.clientWidth, H = cv.clientHeight, d = min(devicePixelRatio || 1, 2), DIR = .13, WIDE = .44;
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     c.setTransform(d, 0, 0, d, 0, 0); if (!clean) c.clearRect(0, 0, W, H); clean = true;
-    if (A < .01 || s < 0) return; clean = false; puffs ||= makePuffs();
+    if (A < .01 || s < 0) return; clean = false; const col = ana.dataset.mist || '255,236,206'; if (MIST !== col) { MIST = col; puffs = makePuffs(); }
     if (s < .75) {   // the jet at the pump
       const k = min(1, s * 9) * (1 - rg(s, .4, .75)) * A, R = L * .75, q = c.createLinearGradient(0, 0, R, 0); q.addColorStop(0, `rgba(${MIST},${.75 * k})`); q.addColorStop(.35, `rgba(${MIST},${.22 * k})`); q.addColorStop(1, `rgba(${MIST},0)`);
       c.save(); c.translate(x, y); c.rotate(DIR); c.fillStyle = q; c.globalAlpha = .5; for (const w of [.08, .16, .24]) { c.beginPath(); c.moveTo(0, -1); c.lineTo(R, -R * w); c.lineTo(R, R * w); c.lineTo(0, 1); c.fill(); } c.restore();
