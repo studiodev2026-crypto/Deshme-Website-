@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/deshme/img/favicon.png"><link rel="apple-touch-icon" href="/deshme/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/deshme/css/styles.css?v=7"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=9"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=7"><link rel="stylesheet" href="/deshme/css/site.css?v=6"><link rel="stylesheet" href="/deshme/css/theme.css?v=18"><link rel="stylesheet" href="/deshme/css/hero-pour.css?v=2"><link rel="stylesheet" href="/deshme/css/palm-light.css?v=4">
+<link rel="stylesheet" href="/deshme/css/styles.css?v=7"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=9"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=7"><link rel="stylesheet" href="/deshme/css/site.css?v=6"><link rel="stylesheet" href="/deshme/css/theme.css?v=18"><link rel="stylesheet" href="/deshme/css/hero-pour.css?v=2"><link rel="stylesheet" href="/deshme/css/palm-light.css?v=4"><link rel="stylesheet" href="/deshme/css/shelf.css?v=1">
 <link rel="preload" as="image" href="/deshme/img/bottles/clear.webp"><link rel="preload" as="font" type="font/woff2" href="/deshme/fonts/bodoni-display.woff2" crossorigin>
 <title>d'eshme | Long-lasting perfumes made in India</title>
 <meta name="description" content="Deshme: long-lasting perfumes for him, for her and unisex, made in India.">
@@ -162,37 +162,18 @@
         </div>
       </section>
 
-      <section class="nocturne-section" id="sliderSection" data-dark>
-        <div class="container">
-          <div class="nocturne-head reveal-up">
-            <span class="parfs-kicker center"><!--t:colKick-->THE COLLECTION<!--/t--></span>
-            <h2 class="nocturne-title"><!--t:colTitle-->THE NOCTURNE<br />EDIT<!--/t--></h2>
-          </div>
-
-          <div class="nocturne-slider-bar">
-            <button type="button" class="sl-text-btn" id="sliderPrevBtn">← PREV</button>
-            <span class="sl-counter-minimal" id="sliderCounter"></span>
-            <button type="button" class="sl-text-btn" id="sliderNextBtn">NEXT →</button>
-          </div>
-
-          <div class="nocturne-trio-wrap">
-            <div class="nocturne-spotlight-aura" aria-hidden="true"></div>
-            <div class="nocturne-trio-stage" id="singleSlideStage">
-              <article class="noct-card flank" id="noctFlankLeft"></article>
-              <article class="noct-card featured" id="noctFeaturedCard"></article>
-              <article class="noct-card flank" id="noctFlankRight"></article>
-            </div>
-          </div>
-
-          <div class="slide-dots-row center-dots" id="slideDotsRow"></div>
-
-          <div class="nocturne-foot-cta">
-            <a href="/collections/all" class="parfs-cta-wrap">
-              <span class="parfs-rect-btn dark-outline"><!--t:colBtn-->DISCOVER THE FULL COLLECTION<!--/t--></span>
-              <span class="parfs-circle-arrow dark-outline">→</span>
-            </a>
+      <section class="shelf" id="sliderSection">
+        <div class="shelf-stage">
+          <canvas aria-hidden="true"></canvas>
+          <header class="shelf-head"><small><!--t:colKick-->The collection<!--/t--></small><h2><!--t:colTitle-->The Nocturne Edit<!--/t--></h2></header>
+          <div class="shelf-info">
+            <div class="shelf-txt"><h3 class="shelf-name"><a href="/collections/all"></a></h3><p class="shelf-notes"></p></div>
+            <div class="shelf-price"></div>
+            <div class="shelf-buy"></div>
+            <div class="shelf-dots"></div>
           </div>
         </div>
+        <div class="shelf-all"><a href="/collections/all"><!--t:colBtn-->Discover the full collection<!--/t--></a></div>
       </section>
 
       <section class="editorial-ritual-banner" data-dark>
@@ -300,7 +281,8 @@
 <div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
 <script src="/deshme/js/app.js?v=16"></script>
 <script src="/deshme/js/hero-pour.js?v=2"></script>
-<script src="/deshme/js/home.js?v=7"></script>
+<script src="/deshme/js/shelf.js?v=1"></script>
+<script src="/deshme/js/home.js?v=8"></script>
 <script src="/deshme/js/palm-light.js?v=2"></script>
 <script src="/deshme/js/ana-bottle.js?v=6"></script>
 <script>

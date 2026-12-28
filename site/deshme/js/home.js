@@ -1,4 +1,4 @@
-/* d'eshme home page: pouring hero, collection slider, reviews, scent finder and the scroll movement between them. */
+/* d'eshme home page: pouring hero, the collection on the shelf, reviews, scent finder and the scroll movement between them. */
 (function () {
   'use strict';
   const D = window.Deshme, { $, esc, inr } = D, wide = () => innerWidth > 1024, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -17,7 +17,7 @@
   let seen = false; try { seen = !!sessionStorage.getItem('deshme_seen'); sessionStorage.setItem('deshme_seen', '1'); } catch { /* private mode */ }
   if (seen) pre.remove(); else { requestAnimationFrame(() => { $('preBarFill').style.width = '100%'; }); setTimeout(() => pre.classList.add('done'), 450); setTimeout(() => pre.remove(), 1600); }
 
-  let P = [], idx = 0, showBottle = () => {};
+  let P = [], showBottle = () => {};
   D.load().then((data) => {
     P = data.products;
     const matched = [];
@@ -37,45 +37,21 @@
       $('goldLine').textContent = [inr(v.price), v.title].filter(Boolean).join(' · ');
       $('goldBtn').outerHTML = gold.soon ? `<a class="mz-btn" href="${D.orderLink(gold)}" target="_blank" rel="noopener">Order on WhatsApp</a>` : `<button type="button" class="mz-btn" data-add="${v.id}">Add to bag</button>`;
     }
-    if (P.length) { drawSlide(0); auto(); } else $('sliderSection').hidden = true;
+    drawShelf(slides);
     drawFinder();
     onScroll();
   });
 
-  /* ---------- the collection slider ---------- */
-  function slideHTML(i) {
-    const n = P.length, k = ((i % n) + n) % n, p = P[k], v = D.mainVariant(p);
-    return `<a class="noct-frame" href="${esc(p.url)}"><span class="noct-meta-row"><span>N°${String(k + 1).padStart(2, '0')}</span><span>${esc(v.title)}</span></span><span class="noct-img-wrap">${D.pic(p)}</span></a>
-      <h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3>
-      <p class="noct-notes">${esc((D.notesOf(p).map((n) => n.name).slice(0, 3).join(' · ')) || D.scentsOf(p).slice(0, 3).join(' · '))}</p>
-      <div class="noct-foot"><strong>${inr(v.price)}</strong>${p.soon ? `<a class="noct-bag-btn" href="${D.orderLink(p)}" target="_blank" rel="noopener">ORDER ON WHATSAPP</a>` : D.inStock(p) ? `<button type="button" class="noct-bag-btn" data-add="${v.id}">[+] ADD TO BAG</button>` : '<span>Sold out</span>'}</div>`;
+  /* ---------- the collection: the slider's perfumes that are in the shop stand on the gold shelf (js/shelf.js) ---------- */
+  function drawShelf(slides) {
+    const items = slides.map((s, slide) => ({ s, slide, p: P.find((x) => x.id === s.productId) })).filter((x) => x.p).map(({ s, slide, p }) => {
+      const v = D.mainVariant(p), buy = p.soon ? `<a href="${D.orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp</a>` : D.inStock(p) ? `<button type="button" data-add="${v.id}">Add to bag</button>` : '<span>Sold out</span>';
+      return { slide, look: s.rain, img: s.image, name: p.title, notes: D.notesOf(p).map((n) => n.name).slice(0, 3).join(', ') || D.scentsOf(p).slice(0, 3).join(', '), price: inr(v.price), size: v.title || '', url: p.url, buy };
+    });
+    if (!items.length) { $('sliderSection').hidden = true; return; }
+    const shelf = window.deshmeShelf($('sliderSection'), items, D.calm);
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-jump]'); if (!b) return; e.preventDefault(); shelf.go(Math.max(0, items.findIndex((x) => x.slide === +b.dataset.jump))); $('sliderSection').scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth' }); });
   }
-  const stage = $('singleSlideStage');
-  function drawSlide(i, dir) {
-    const n = P.length; idx = ((i % n) + n) % n;
-    $('sliderCounter').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-    [['noctFlankLeft', -1], ['noctFeaturedCard', 0], ['noctFlankRight', 1]].forEach(([id, o]) => { const e = $(id); e.hidden = o !== 0 && n < 3; if (!e.hidden) e.innerHTML = slideHTML(idx + o); });
-    $('slideDotsRow').innerHTML = P.length > 1 && P.length <= 12 ? P.map((_, k) => `<button type="button" class="slide-dot ${k === idx ? 'active' : ''}" data-dot="${k}" aria-label="Perfume ${k + 1}"></button>`).join('') : '';
-    document.querySelector('.nocturne-slider-bar').hidden = n < 2;
-    if (!dir) return;
-    stage.classList.remove('is-sliding-next', 'is-sliding-prev'); void stage.offsetWidth; stage.classList.add('is-sliding-' + dir);
-  }
-  let timer; const mouse = matchMedia('(hover:hover)').matches;      // a finger leaves "hover" and focus behind, so only a real mouse or keyboard holds the slider
-  function auto() {
-    clearInterval(timer); if (D.calm || P.length < 2) return;
-    timer = setInterval(() => {
-      const s = $('sliderSection'), r = s.getBoundingClientRect();
-      if (!document.hidden && r.top < innerHeight * .8 && r.bottom > 140 && !(mouse && stage.matches(':hover')) && !s.querySelector(':focus-visible')) drawSlide(idx + 1, 'next');
-    }, 5200);
-  }
-  const go = (i, dir) => { drawSlide(i, dir); auto(); };
-  $('sliderPrevBtn').onclick = () => go(idx - 1, 'prev');
-  $('sliderNextBtn').onclick = () => go(idx + 1, 'next');
-  $('slideDotsRow').onclick = (e) => { const b = e.target.closest('[data-dot]'); if (b) go(+b.dataset.dot, +b.dataset.dot < idx ? 'prev' : 'next'); };
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-jump]'); if (!b || !P.length) return; e.preventDefault(); go(+b.dataset.jump, 'next'); $('sliderSection').scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth' }); });
-  let tx = 0, ty = 0;
-  stage.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
-  stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (P.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); }, { passive: true });
 
   /* ---------- reviews: the real published reviews from Admin > Reviews. While there are fewer than three, cards that ask
      for a review of a signature perfume fill the fan. They carry no stars and no customer name, so nobody takes them for a review. ---------- */
