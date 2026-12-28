@@ -31,12 +31,13 @@
 
   /* one picture frame with a bottle. looks = [{...LOOK, img, word text}] */
   function Scene(canvas, looks, opt = {}) {
-    const g = canvas.getContext('2d'); let W = 0, H = 0, d = 1, G = {}, skies = [], spark;
+    const g = canvas.getContext('2d'); let W = 0, H = 0, F = 0, d = 1, G = {}, skies = [], spark;
     const S = { from: -1, to: 0, s: 0, hold: 0, clock: 0, want: 0, spray: 9, hit: [0, 0], px: 0, py: 0 };
     function size() {
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false;
-      const k = Math.min(devicePixelRatio || 1, 2); if (w === W && h === H && k === d) return true;
-      W = w; H = h; d = k; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
+      const k = Math.min(devicePixelRatio || 1, 2); if (w === W && h === F && k === d) return true;
+      W = w; F = h; d = k; canvas.width = Math.round(W * d); canvas.height = Math.round(F * d);
+      H = F - (opt.plain ? 0 : parseFloat(getComputedStyle(canvas.parentNode).paddingBottom) || 0);      // F: the whole picture, H: the part that shows while the phone's browser bar is there
       const tall = W < H * .95, bh = opt.plain ? Math.min(H * .8, W * 1.6) : tall ? Math.min(H * .53, W * 1.25) : H * .72;
       const cy = opt.plain ? H * .52 : tall ? H * .525 : H * .53;
       G = { tall, bh, bw: bh * 348 / 861, cx: W / 2, cy, top: cy - bh / 2, u: bh / 861 };
@@ -44,9 +45,9 @@
     }
     function sky(i) {
       if (skies[i]) return skies[i];
-      const c = sheet(W / 2, H / 2), x = c.getContext('2d'), L = looks[i]; x.scale(c.width / W, c.height / H);
-      let f = x.createLinearGradient(0, 0, 0, H); L.sky.forEach((k, j) => f.addColorStop(j / 2, k)); x.fillStyle = f; x.fillRect(0, 0, W, H);
-      f = x.createRadialGradient(G.cx, G.cy, 0, G.cx, G.cy, Math.max(G.bh * .95, W * .3)); f.addColorStop(0, L.glow + 'd0'); f.addColorStop(.5, L.glow + '55'); f.addColorStop(1, L.glow + '00'); x.fillStyle = f; x.fillRect(0, 0, W, H);
+      const c = sheet(W / 2, F / 2), x = c.getContext('2d'), L = looks[i]; x.scale(c.width / W, c.height / F);
+      let f = x.createLinearGradient(0, 0, 0, F); L.sky.forEach((k, j) => f.addColorStop(j / 2, k)); x.fillStyle = f; x.fillRect(0, 0, W, F);
+      f = x.createRadialGradient(G.cx, G.cy, 0, G.cx, G.cy, Math.max(G.bh * .95, W * .3)); f.addColorStop(0, L.glow + 'd0'); f.addColorStop(.5, L.glow + '55'); f.addColorStop(1, L.glow + '00'); x.fillStyle = f; x.fillRect(0, 0, W, F);
       return (skies[i] = c);
     }
     /* the big name. up: 0 hidden under its line, 1 in place */
@@ -113,9 +114,9 @@
       g.restore();
     }
     function wave(k) {
-      const y = mix(H * 1.07, -H * .09, k), a = H * .035; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y + Math.sin(S.to * 2) * a);
+      const y = mix(F * 1.07, -H * .09, k), a = H * .035; g.beginPath(); g.moveTo(0, F); g.lineTo(0, y + Math.sin(S.to * 2) * a);
       for (let x = 0; x <= W + 16; x += 16) { const f = x / W; g.lineTo(x, y + Math.sin(f * 5.2 + S.to * 2 + S.s * 3.4) * a + Math.sin(f * 2.3 - S.s * 2) * a * .5); }
-      g.lineTo(W, H); g.closePath();
+      g.lineTo(W, F); g.closePath();
     }
     function spray() {
       const t = S.spray; if (t > 2.4) return; const x0 = G.cx - G.bw * .17, y0 = G.top + G.bh * .235, r = G.bh * .55; g.save();
@@ -128,8 +129,8 @@
     S.draw = function () {
       if (!size()) return; const { from: a, to: b, s } = S, first = a < 0, wv = first ? 1 : ss(rg(s, ...T.wave)), up = ss(rg(s, ...T.word));
       g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingQuality = 'high';
-      if (wv < 1) { g.drawImage(sky(a), 0, 0, W, H); word(a, 1); }
-      if (wv > 0) { g.save(); if (wv < 1) { wave(wv); g.clip(); } g.drawImage(sky(b), 0, 0, W, H); g.restore(); }
+      if (wv < 1) { g.drawImage(sky(a), 0, 0, W, F); word(a, 1); }
+      if (wv > 0) { g.save(); if (wv < 1) { wave(wv); g.clip(); } g.drawImage(sky(b), 0, 0, W, F); g.restore(); }
       word(b, up);
       const come = (j) => { const e = out(rg(s, T.notes + j * .035, T.notes + j * .035 + .62)); return { e, k: mix(.25, 1, e), r: (1 - e) * (j % 2 ? 2.4 : -2.4), a: rg(e, .02, .3), dy: 0, front: e > .72 }; };
       const drop = (j) => { const t = Math.max(0, s - T.fall - (j * 7 % 5) * .035); return { e: 1, k: 1, r: t * t * (j % 2 ? .9 : -.9), a: 1, dy: t * t * H * 3.6, front: true }; };
@@ -170,7 +171,7 @@
     }).join('');
     const E = [...texts.children].map((e) => ({ e, l: [...e.querySelectorAll('.ln>span')], r: [...e.querySelectorAll('.ps,.pb')] }));
     nav.innerHTML = `<button type="button" data-o="-1" aria-label="Previous perfume"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.500 4l-6 6 6 6"/></svg></button>${looks.map((_, i) => `<button type="button" class="dot" data-i="${i}" aria-label="${i ? esc(E[i].l[0].textContent) : 'Start'}"><i></i></button>`).join('')}<button type="button" data-o="1" aria-label="Next perfume"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.500 4l6 6-6 6"/></svg></button>`;
-    hero.style.height = `calc(100svh + ${N * 78}vh)`;
+    hero.style.height = `calc(100vh + ${N * 78}vh)`;
 
     const run = () => Math.max(1, hero.offsetHeight - stage.offsetHeight), aim = () => cl(Math.round((scrollY - hero.offsetTop) / run() * N), 0, N);
     const go = (i) => scrollTo({ top: hero.offsetTop + cl(i, 0, N) / N * run(), behavior: 'instant' });
