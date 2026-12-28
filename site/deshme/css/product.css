@@ -1,4 +1,4 @@
-/* Product page: the uploaded photo stays still and an ivory sheet with the words slides over it (js/product.js). Loads last; font "Deshme Text" is in menu.css. */
+/* Product page: the uploaded photo, and an ivory sheet with the words that slides up under it when the page opens (js/product.js). Photo and words scroll away together. Loads last; font "Deshme Text" is in menu.css. */
 .pp{--ink:#2B2118;--low:#5F4C3B;--gold:#8E5B28;--line:#DCC79F;--paper:#FBF5EA;--e:cubic-bezier(.2,.8,.2,1);--serif:"Deshme Text",Didot,serif;padding-top:var(--hh,60px);background:var(--paper);color:var(--ink);font-size:16px}
 body:has(.pp){background:#FBF5EA}body:has(.pp) .parfs-header{background:#FBF5EA!important;border-bottom-color:#EADCC0}
 .pp>.shop-empty{padding:26vh 20px;text-align:center;background:none;border:0}.pp>.shop-empty h1{margin-bottom:10px}
@@ -6,8 +6,8 @@ body:has(.pp){background:#FBF5EA}body:has(.pp) .parfs-header{background:#FBF5EA!
 :where(.pp) a:where(:not(.btn-black-pill)){color:inherit}
 
 /* the photo is whatever was uploaded in Admin: a cut-out bottle stands on ivory, a full photo fills the frame */
-.pp-photo{position:sticky;top:var(--hh,60px);height:min(100vw,60svh);background:linear-gradient(#FFFDF8,#EEDFC4);overflow:hidden}
-.pp-strip{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:scale(calc(1 + var(--s,0)*.14));opacity:calc(1 - var(--s,0)*.4)}.pp-strip::-webkit-scrollbar{display:none}
+.pp-photo{position:relative;height:min(100vw,60svh);background:linear-gradient(#FFFDF8,#EEDFC4);overflow:hidden}
+.pp-strip{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}.pp-strip::-webkit-scrollbar{display:none}
 .pp-strip>*{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
 .pp-strip img.cutout{object-fit:contain;padding:14px 0 46px;filter:drop-shadow(0 12px 10px #5a371240)}
 .pp-strip .no-pic{display:grid;place-items:center;font:500 34px/1 var(--serif);color:#B9964F}
@@ -65,10 +65,10 @@ body:has(.pp) .ask-deshme-pill{display:none}}      /* the page has its own Whats
 
 @media(min-width:900px){
 .pp{display:grid;grid-template-columns:1.1fr 1fr}.pp>.shop-empty{grid-column:1/-1}
-.pp-photo .pp-heart{right:58px}.pp-photo{height:calc(100svh - var(--hh,60px))}.pp-strip{transform:none;opacity:1}.pp-strip img.cutout{padding:26px 0 40px}.pp-thumbs{bottom:20px}
+.pp-photo .pp-heart{right:58px}.pp-photo{position:sticky;top:var(--hh,60px);height:calc(100svh - var(--hh,60px))}.pp-strip img.cutout{padding:26px 0 40px}.pp-thumbs{bottom:20px}
 .pp-sheet{margin:0 0 0 -44px;padding:44px clamp(36px,5vw,84px) 44px;border-radius:34px 0 0 34px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--hh,60px));animation-name:ppIn;box-shadow:-16px 0 40px #5a371233}.pp-sheet:before{display:none}
 @keyframes ppIn{from{transform:translateX(40vw)}}
 .pp-rest{grid-column:1/-1;padding:44px 48px 72px}.pp-how,.pp-rv{grid-template-columns:repeat(3,1fr);gap:28px}.pp-facts{grid-template-columns:repeat(2,1fr);gap:0 44px}.pp-facts div:nth-child(2){border:0;padding-top:0}.pp-desc{max-width:760px}
 .pp-notes{display:flex;flex-wrap:wrap;gap:34px}.pp-notes li{width:140px;margin:0}.pp-notes span{width:132px}
 .pp-row{margin:0;padding:4px 0 8px}.pp-card{flex:1 1 0}}
-@media(prefers-reduced-motion:reduce){.pp *,.pp-bar,.pp-bar *{animation:none!important;transition-duration:.01s!important}.pp-strip{transform:none}}
+@media(prefers-reduced-motion:reduce){.pp *,.pp-bar,.pp-bar *{animation:none!important;transition-duration:.01s!important}}

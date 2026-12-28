@@ -102,12 +102,11 @@
       $('buyBtn').onclick = (e) => { e.currentTarget.disabled = true; D.buyNow(v.id, qty).then(paint); };
     }
 
-    /* the sheet slides over the photo, which steps back a little; the buy bar is there whenever the button is not (and the footer is not yet) */
-    const small = matchMedia('(max-width:899px)'), head = $('siteHeader'); let wait = false;
+    /* the buy bar is there whenever the button is not (and the footer is not yet) */
+    const head = $('siteHeader'); let wait = false;
     const measure = () => box.style.setProperty('--hh', head.offsetHeight + 'px');
     const move = () => {
       wait = false; if (!photo.isConnected) return;
-      photo.style.setProperty('--s', small.matches ? Math.min(1, Math.max(0, scrollY / photo.offsetHeight)).toFixed(3) : 0);
       if (p.soon) return; const r = $('addBtn').getBoundingClientRect(), f = document.querySelector('.parfs-footer').getBoundingClientRect().top;
       const show = v.available && (r.top > innerHeight - 30 || r.bottom < head.offsetHeight) && f > innerHeight - 40; bar.classList.toggle('on', show); bar.inert = !show;
     };
