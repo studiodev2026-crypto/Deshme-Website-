@@ -24,7 +24,7 @@ final class SiteHome
     private const TEXT = [
         'Big slider: last screen' => ['endA' => 'First line (empty = "Five scents.", counted by itself)', 'endB' => 'Second line', 'endC' => 'Small line'],
         'Moving line under the slider' => ['tick1' => 'Text 1', 'tick2' => 'Text 2', 'tick3' => 'Text 3', 'tick4' => 'Text 4'],
-        'Signature bottle' => ['pin1s' => 'Left: small line', 'pin1' => 'Left: perfume name', 'pin2s' => 'Right: small line', 'pin2' => 'Right: perfume name',
+        'Signature bottle' => ['pin1s' => 'Small line above the name', 'pin1' => 'Perfume name', 'pinb' => 'Line below the bottle',
             'ing1' => 'Ingredient 1', 'ing2' => 'Ingredient 2', 'ing3' => 'Ingredient 3', 'ing4' => 'Ingredient 4', 'ing5' => 'Ingredient 5', 'ingcap' => 'Line below the ingredients'],
         'Bottle that opens' => ['anaKick' => 'Small line', 'anaTitle' => 'Heading', 'anaText' => 'Text', 'capT' => 'Part 1: name', 'capD' => 'Part 1: about', 'atoT' => 'Part 2: name', 'atoD' => 'Part 2: about',
             'oilT' => 'Part 3: name', 'oilD' => 'Part 3: about', 'gloT' => 'Part 4: name', 'gloD' => 'Part 4: about', 'anaEnd' => 'Heading at the end'],

@@ -115,7 +115,6 @@
 
   /* ---------- scroll movement ---------- */
   const q = (s) => document.querySelector(s), rail = $('scrollProgressFill'), svr = $('svrTrack');
-  const spot = $('spotlightSection'), word = q('.spotlight-wordmark'), bottle = q('.spotlight-bottle-wrap'), pins = [q('.callout-pin.left'), q('.callout-pin.right')];
   const ritual = q('.editorial-ritual-banner'), rimg = ritual.querySelector('img'), sf = $('scentFinderSection');
   let pending = false;
   function move() {
@@ -124,14 +123,7 @@
     rail.style.width = scrollY / Math.max(1, document.documentElement.scrollHeight - H) * 100 + '%';
     if (D.calm) return;
     svr.style.transform = `translate3d(${-(scrollY * .42 % (svr.scrollWidth / 2)).toFixed(1)}px,0,0)`;
-    let r = spot.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < H) {
-      const n = cl((r.top + r.height / 2 - H / 2) / H, -1, 1);
-      word.style.transform = `translate(-50%,-50%) translate3d(${(n * -115).toFixed(1)}px,0,0)`;
-      bottle.style.transform = w ? `translate3d(0,${(n * 32).toFixed(1)}px,0) rotate(${(n * 4.5).toFixed(2)}deg)` : '';
-      pins.forEach((p, i) => { p.style.transform = w ? `translate3d(${((i ? 1 : -1) * Math.abs(n) * 28).toFixed(1)}px,${((i ? 16 : -16) * n).toFixed(1)}px,0)` : ''; });
-    }
-    r = ritual.getBoundingClientRect();
+    let r = ritual.getBoundingClientRect();
     if (r.bottom > 0 && r.top < H) { const o = cl((H * .88 - r.top) / (H * .55)); ritual.style.clipPath = `inset(${((1 - o) * 6).toFixed(2)}% ${((1 - o) * 5).toFixed(2)}% round ${((1 - o) * 20).toFixed(1)}px)`; rimg.style.transform = `scale(${(1.12 - o * .1).toFixed(3)})`; }
     r = sf.getBoundingClientRect();
     if (r.height) { const o = w ? cl((H - r.top) / (H * .85)) : 1; $('sfLeftWord').style.transform = `translate3d(${((1 - o) * 145).toFixed(1)}px,0,0)`; $('sfRightWord').style.transform = `translate3d(${(-(1 - o) * 145).toFixed(1)}px,0,0)`; $('sfQuizCard').style.transform = `scale(${(.84 + o * .16).toFixed(3)})`; $('sfQuizCard').style.opacity = (.3 + o * .7).toFixed(2); }
