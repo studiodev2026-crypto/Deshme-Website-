@@ -114,7 +114,7 @@
   }
 
   /* ---------- scroll movement ---------- */
-  const q = (s) => document.querySelector(s), rail = $('scrollProgressFill'), svr = $('svrTrack');
+  const q = (s) => document.querySelector(s), rail = $('scrollProgressFill');
   const ritual = q('.editorial-ritual-banner'), rimg = ritual.querySelector('img'), sf = $('scentFinderSection');
   let pending = false;
   function move() {
@@ -122,7 +122,6 @@
     const H = innerHeight, w = wide();
     rail.style.width = scrollY / Math.max(1, document.documentElement.scrollHeight - H) * 100 + '%';
     if (D.calm) return;
-    svr.style.transform = `translate3d(${-(scrollY * .42 % (svr.scrollWidth / 2)).toFixed(1)}px,0,0)`;
     let r = ritual.getBoundingClientRect();
     if (r.bottom > 0 && r.top < H) { const o = cl((H * .88 - r.top) / (H * .55)); ritual.style.clipPath = `inset(${((1 - o) * 6).toFixed(2)}% ${((1 - o) * 5).toFixed(2)}% round ${((1 - o) * 20).toFixed(1)}px)`; rimg.style.transform = `scale(${(1.12 - o * .1).toFixed(3)})`; }
     r = sf.getBoundingClientRect();

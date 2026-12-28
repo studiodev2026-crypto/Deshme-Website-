@@ -27,3 +27,6 @@
 @media(max-height:480px) and (min-width:700px){
 .palm{min-height:440px}.palm-link strong{font-size:36px}.palm-link img{height:56%;bottom:12%}
 }
+/* the moving line above the bottle: goes on by itself without a stop (14px = half of the gap, so the second half lands exactly on the first) */
+.svr-track{animation:svrRun 80s linear infinite}
+@keyframes svrRun{to{transform:translate3d(calc(-50% - 14px),0,0)}}
