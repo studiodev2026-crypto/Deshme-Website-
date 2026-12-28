@@ -29,12 +29,17 @@ em{color:inherit}
 .ing-card{background:#F5F3EE}.ing-card:hover{background:#fff}.ing-icon{color:#B08D5D}.ing-link{font-family:var(--font-serif);font-style:italic;font-size:1rem}
 .ing-caption{text-align:center;font-size:.74rem;letter-spacing:.2em;color:var(--stone-muted);margin-top:32px}
 
-/* opening bottle */
-.mz-ana{background:var(--black);color:#fff}
-.mz-ana .mz-stage{background:radial-gradient(circle at 50% 50%,#4A2412 0,#2A130A 24%,#120805 48%,var(--black) 72%)}
+/* opening bottle: ivory wall. The part photos are partly clear, so on a light wall they get a darker tone behind or in them */
+.mz-ana{background:#DDC9A3;color:#33271A}
+.mz-ana .mz-stage{background:radial-gradient(circle at 50% 50%,#FFFBF3 0,#F2E6CD 48%,#DDC9A3 100%)}
+.mz-ana .mz-cp h2{color:#33271A}.mz-ana .mz-kick,.mz-ana .mz-cp h2 em{color:var(--gold-deep)}.mz-ana .mz-cp p{color:#574530}
+.mz-ana .mz-btn,.mz-ana .mz-btn:hover{background:#33271A;color:#FFF6E4}
+.mz-rig img[data-k=pump]{filter:drop-shadow(0 0 0 #4d3110) drop-shadow(0 0 0 #4d3110)}
+.mz-rig img[data-k=ball]{filter:drop-shadow(0 0 0 #b86f10) drop-shadow(0 0 0 #b86f10) contrast(1.08)}
+.mz-rig img[data-k=glass]{filter:brightness(.5) sepia(.45) saturate(1.25) contrast(1.25)}
 .mz-kick{display:block;font-size:.74rem;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
 .mz-cp h2{font-weight:400}.mz-cp h2 em{font-style:italic;color:var(--gold)}
-.mz-note s{background:rgba(189,125,63,.7)}.mz-note span{color:#E4DED5}
+.mz-note s{background:var(--gold-deep)}.mz-note span{color:#574530}
 .mz-btn,.mz-btn:hover{background:var(--gold);color:var(--black)}
 
 /* collection slider */
