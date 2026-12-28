@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product text views</title>
+<meta name="claude:search" content="Twenty animated looks for the words beside the photo on a perfume product page of the d'eshme shop, numbered 198 to 217: name, price, notes, buttons and details. The photo is the one uploaded for the product, and a button lets you try your own photos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Deshme Text";src:url(fonts/bodoni-text.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Deshme Display";src:url(fonts/bodoni-display.woff2) format("woff2");font-weight:400 600}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+:root{--H:calc(100vh - 70px);--ink:#2B2118;--low:#5f4c3b;--gold:#8E5B28;--line:#DCC79F;--e:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.65,0,.25,1);--serif:"Deshme Text",Didot,serif;--big:"Deshme Display",Didot,serif}
+@supports(height:100dvh){:root{--H:calc(100dvh - 70px)}}
+body{background:#2B2118;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer;background:none}ul,ol{list-style:none;padding:0}img{display:block}
+:focus-visible{outline:2px solid #B9741D;outline-offset:2px}
+#page{position:absolute;inset:0 0 70px;overflow:hidden auto;background:#FBF5EA;overscroll-behavior:contain}
+.head{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;justify-content:center;background:#FBF5EA;box-shadow:0 1px 0 #EADCC0}.head img{width:104px}
+.head .m{position:absolute;left:20px;width:24px;height:8px;border:solid;border-width:1.5px 0}.head .g{position:absolute;right:18px;width:26px}.head .g b{position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:#C8242B;color:#fff;font-size:11px;line-height:18px;text-align:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}.head .g b.on{transform:none}
+
+/* the photo is whatever was uploaded in Admin: a cut-out bottle stands on ivory, a full photo fills the frame */
+.hero{position:relative}
+.ph{position:relative;height:min(100vw,calc(var(--H)*.47));background:linear-gradient(#FFFDF8,#EEDFC4);overflow:hidden}
+.ph.full{height:min(100vw,calc(var(--H)*.62))}.pr0{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pr0 img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}.pr0 img.cut{object-fit:contain;padding:16px 0 14px;filter:drop-shadow(0 12px 10px #5a371240)}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;display:flex;padding:6px 9px;border-radius:99px;background:#FFFDF8d9;gap:7px}.dots i{width:7px;height:7px;border-radius:9px;background:var(--ink);opacity:.3;transition:.3s}.dots .on{width:22px;opacity:1}
+.info{position:relative;padding:20px 20px 34px;max-width:640px;display:flex;flex-direction:column;gap:16px;overflow:clip}
+h1{font:500 clamp(33px,9.4vw,52px)/1.04 var(--serif)}.k{font-size:14px;font-weight:600;color:var(--gold)}
+.t{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline}.t .k{grid-column:1/-1}.pr{font-size:25px;font-weight:700}
+.ds{color:var(--low)}
+.buy{display:grid;grid-template-columns:118px 1fr;gap:10px}.q{display:flex;align-items:center;justify-content:space-between;height:54px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:700}.q button{width:42px;height:54px;font-size:20px}
+.add{position:relative;overflow:hidden;height:54px;border-radius:99px;background:var(--ink);color:#FBF3E6;font-weight:700;white-space:nowrap}.add span{position:relative}
+.two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{height:48px;border-radius:99px;font-weight:600;font-size:clamp(14px,3.9vw,16px);white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.nt{display:flex;flex-wrap:wrap;gap:8px}.nt li{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:99px;background:#fffb;box-shadow:inset 0 0 0 1px #E3D0AC;font-size:15px}.nt img,.nt .bead{width:32px;height:32px}img.np{object-fit:contain}
+.bead{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1CC,#D9A650 45%,#94622A)}
+.ok{font-size:14px;color:var(--low)}h2{font:500 26px/1.1 var(--serif)}
+.oth{padding:26px 0 120px;border-top:1px solid #EADCC0}.oth h2{padding:0 20px 14px}.oth div{display:flex;gap:12px;overflow-x:auto;padding:0 20px 8px;scrollbar-width:none}.oth button{flex:0 0 138px;text-align:center;font-size:15px}.oth img{width:138px;height:158px;object-fit:cover;border-radius:16px;margin-bottom:8px;background:linear-gradient(#FFFDF8,#EEDFC4)}.oth img.cut{object-fit:contain;padding:10px 0}.oth b{display:block;font:500 18px/1.2 var(--serif)}
+.wide .hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:calc(var(--H) - 56px)}.wide .ph,.wide .ph.full{position:sticky;top:56px;height:calc(var(--H) - 56px)}.wide .info{align-self:center;padding:34px clamp(28px,4.4vw,70px)}.wide .oth>*{padding-inline:40px}
+
+.stick{position:fixed;z-index:32;left:50%;bottom:80px;width:min(calc(100% - 20px),460px);transform:translate(-50%,90px);opacity:0;visibility:hidden;transition:.45s var(--e);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:#FFFDF8;box-shadow:0 10px 26px #5a371240;font-weight:700}.stick.on{transform:translate(-50%,0);opacity:1;visibility:visible}.stick p{overflow:hidden}.stick b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font:500 18px/1.1 var(--serif)}.stick .add{height:48px;padding:0 22px}#say{bottom:154px!important}
+
+/* a block waits until it is seen, then plays */
+@keyframes rise{from{transform:translateY(34px);opacity:0}}@keyframes fade{from{opacity:0}}
+[data-a]:not(.in){visibility:hidden}
+.in{animation:rise .8s calc(var(--k,0)*.1s) var(--e) both}
+</style>
+<style id="looks"></style>
+<style>
+#ctl{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 9px;background:#2B2118;color:#FBF3E6}
+#ctl button{width:48px;height:48px;flex:none;border-radius:50%;background:#ffffff1f;font-size:20px;display:grid;place-items:center}
+#ctl select{height:48px;flex:0 1 330px;border-radius:99px;padding:0 14px;background:#FBF3E6;color:var(--ink);font-size:16px;font-weight:600;text-overflow:ellipsis}
+#say{position:absolute;left:50%;bottom:90px;z-index:40;transform:translate(-50%,20px);padding:10px 18px;border-radius:99px;background:#2B2118;color:#FBF3E6;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}#say.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:50;object-fit:contain;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#page *,#page *:before,#page *:after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<div id="say" role="status"></div>
+<div id="ctl">
+  <button id="prev" aria-label="Previous look">←</button>
+  <select id="pick" aria-label="Look of the words"></select>
+  <button id="next" aria-label="Next look">→</button>
+  <button id="again" aria-label="Play again">↻</button>
+  <button id="own" aria-label="Try your own photos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h4l1.6-2.500h4.800L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.600"/></svg></button>
+  <input id="file" type="file" accept="image/*" multiple hidden>
+</div>
+<script src="js/product-text-demo.js"></script>
+</body>
+</html>
