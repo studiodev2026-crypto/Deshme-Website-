@@ -1,0 +1,28 @@
+/* Home page, the collection: perfumes on a gold shelf (js/shelf.js draws them). Loads after hero-pour.css (font "Deshme Text"). */
+.shelf{position:relative;background:#EFE1C6;color:#33271A;padding:0 0 44px}
+.shelf-stage{position:relative;height:min(100vh,860px);height:min(100svh,860px);min-height:600px;overflow:hidden}
+.shelf canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.shelf-head{position:absolute;left:18px;right:18px;top:78px;text-align:center;pointer-events:none}
+.shelf-head small{display:block;font:600 13px/1.3 "Plus Jakarta Sans",sans-serif;color:#8E5B28}
+.shelf-head h2{margin:2px 0 0;font:500 clamp(30px,8.4vw,48px)/1.08 "Deshme Text",Didot,serif;color:inherit;letter-spacing:0;text-transform:none}
+.shelf-info{position:absolute;left:18px;right:18px;bottom:4px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;font-family:"Plus Jakarta Sans",sans-serif}
+.shelf-info>*{min-width:0}
+.shelf-name{margin:0;font:500 28px/1.1 "Deshme Text",Didot,serif}.shelf-name a{color:inherit;text-decoration:none}
+.shelf-notes{margin:3px 0 0;font-size:14px;line-height:1.35;color:#5f4c36}
+.shelf-price{font-weight:700;font-size:20px;line-height:1.3;text-align:right}.shelf-price span{display:block;font-size:13px;font-weight:500;color:#5f4c36}
+.shelf-buy{grid-column:1/-1;margin:10px 62px 0 0} /* room for the round Ask button beside it */
+.shelf-buy>*{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 34px;border:0;border-radius:99px;background:#33271A;color:#FFF6E4;font:700 16px/1.2 "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.shelf-buy>span{background:none;color:#5f4c36;box-shadow:inset 0 0 0 1px #a68f70;cursor:default}
+.shelf-dots{grid-column:1/-1;display:flex;justify-content:center;align-items:center}
+.shelf-dots button{width:34px;height:44px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}.shelf-dots .ar{width:48px;font-size:19px}
+.shelf-dots i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}.shelf-dots [aria-current=true] i{width:22px;opacity:1}
+.shelf :focus-visible{outline:3px solid #1C4A52;outline-offset:2px}
+.shelf .in{animation:shelfIn .55s cubic-bezier(.2,.7,.2,1)}@keyframes shelfIn{from{opacity:0;transform:translateY(12px)}}
+.shelf-all{display:flex;justify-content:center;padding:18px 18px 0}
+.shelf-all a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:#33271A;font:600 15px/1.3 "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-decoration-color:#BD7D3F;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:360px){.shelf-dots button{width:30px}}
+@media(max-height:680px) and (max-width:799px){.shelf-head{top:62px}.shelf-name{font-size:25px}.shelf-buy{margin-top:6px}}
+@media(min-width:800px){
+.shelf-info{left:5vw;right:max(5vw,212px);bottom:18px;grid-template-columns:1fr auto auto auto;gap:0 26px}.shelf-dots{grid-column:auto;order:1}.shelf-price{order:2}.shelf-buy{grid-column:auto;order:3;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.shelf .in{animation:none}}
