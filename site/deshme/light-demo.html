@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>d'eshme bottle section: 10 views of light</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Deshme Text";src:url(fonts/bodoni-text.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Deshme Display";src:url(fonts/bodoni-display.woff2) format("woff2");font-weight:400 600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ECE1C9;color:#0A1C1F;font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2px;background:#1C4A52}
+article{background:#F6EFE0;display:flex;flex-direction:column}
+.cap{display:flex;gap:14px;align-items:center;padding:16px 20px 14px}
+.cap b{font-size:34px;line-height:1;color:#D9201F;min-width:44px}
+.cap h2{margin:0;font-size:18px;line-height:1.25}.cap p{margin:2px 0 0;font-size:14px;color:#4c4437}
+.stage{position:relative;height:min(84vh,700px);min-height:540px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+body.rec article{display:none}body.rec article.show{display:flex}body.rec .stage{height:calc(100vh - 95px)}
+</style>
+</head>
+<body>
+<main id="views"></main>
+<script>window.DESHME_ASSETS = '';</script>
+<script src="js/spotlight-data.js?v=1"></script>
+<script src="js/luxe-light.js?v=1"></script>
+<script src="js/luxe-section.js?v=3"></script>
+<script>
+const L = deshmeLuxe.list, rec = /[?&]rec/.test(location.search);
+views.innerHTML = L.map((x) => `<article id="v${x.no}"><div class="cap"><b>${x.no}</b><div><h2>${x.name}</h2><p>${x.about}</p></div></div><div class="stage"></div></article>`).join('');
+const A = [...document.querySelectorAll('article')], V = A.map((a, i) => deshmeLuxe(a.lastChild, i, { still: rec }));
+if (rec) { document.body.className = 'rec'; Promise.all(V.map((v) => v.done)).then(() => { window.demo = { len: L.map((x) => x.len), show: (i) => A.forEach((a, j) => a.classList.toggle('show', i === j)), draw: (i, t) => V[i].draw(t) }; }); }
+</script>
+</body>
+</html>
