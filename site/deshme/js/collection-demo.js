@@ -1,4 +1,4 @@
-/* Demo page: twenty animated looks (128 to 147) for the collection section of the home page.
+/* Demo page: thirty animated looks (128 to 157) for the collection section of the home page.
    Every look is a function of P, the place in the line of perfumes (2.5 = halfway from the third to the fourth), so a finger can hold it anywhere. */
 (() => {
   'use strict';
@@ -192,8 +192,75 @@
     for (const r of lay((o) => ({ z: -abs(o) }))) { const k = ss(1 - abs(r.o) / 1.6), a = rg(abs(r.o), 2.5, 2.05); if (!a) continue; const x = cx + r.o * w * 1.04, hh = bh * mix(.08, .25, k), h = min(bh * .72, w / AR * 1.02) * mix(.72, 1, k), y = F - hh, e = w * .1; g.globalAlpha = a; g.fillStyle = grad(g, x - w / 2, 0, x + w / 2, 0, '#FFFCF4', '#EFDFC0', '#CFB07C'); g.fillRect(x - w / 2, y, w, hh + 4); g.fillStyle = '#FFFEFA'; g.beginPath(); g.moveTo(x - w / 2, y + 1); g.lineTo(x - w / 2 + e, y - e * 1.4); g.lineTo(x + w / 2 - e, y - e * 1.4); g.lineTo(x + w / 2, y + 1); g.fill(); g.fillStyle = '#C08D48'; g.fillRect(x - w / 2, y, w, 3); g.globalAlpha = 1; shade(x, y - e * .5, h * AR, a); bot(r.i, x, y - e * .5, h, { a }); }
   });
 
+  /* ---- ten more in the way of 137: every perfume in one line on a shelf, each time moving differently (148 to 157) ---- */
+  pic('bottles/cap'); pic('bottles/pump');
+  const row = (sp, small, big, f) => lay((o) => ({ z: -abs(o) })).forEach((r) => { const k = ss(1 - abs(r.o) / 1.15), a = cl(2.5 - abs(r.o), 0, .5) * 2; f(r.i, E.cx + r.o * sp * (1 + .16 * (1 - k)), E.bh * mix(small, big, k), a, k, r.o); });
+  const gap = () => min(E.rw * .43, E.bh * .56);
+  const SH = { gold: ['#F3DBA6', '#C1924F', '#8E5B28', '#FFF3D2'], stone: ['#FFFFFF', '#F1ECE3', '#D3CABB', '#FFFFFF'], wood: ['#B98455', '#8E5C35', '#5F3A1E', '#D9AB7C'], rose: ['#F8E0D2', '#DDB19A', '#B47F67', '#FFF4EC'] };
+  const shelf = (y, c, t = .055, x = 0, w = E.W) => { const { bh } = E, [a, b, d, e] = SH[c]; g.fillStyle = grad(g, 0, y, 0, y + bh * t, a, b, d); g.fillRect(x, y, w, bh * t); g.fillStyle = e; g.fillRect(x, y, w, 2); g.fillStyle = grad(g, 0, y + bh * t, 0, y + bh * (t + .1), 'rgba(90,58,22,.3)', 'rgba(90,58,22,0)'); g.fillRect(x, y + bh * t, w, bh * .1); };
+  const big = (o) => rg(1 - abs(o), .35, 1);                 // 0 while it is on its way, 1 when it stands in the middle
+
+  add('Notes on the shelf', IV, 0, () => {
+    const { floor: F, bh, cx, rw } = E, y = F - bh * .06, sp = min(rw * .62, bh * .74); fixed('a', (q) => wall(q, '#FEFAF2', '#EFE1C6')); shelf(y, 'gold'); row(sp, .5, .86, (i, x, h, a) => { shade(x, y + 2, h * AR, a); bot(i, x, y + 2, h, { a }); });
+    L.forEach((p, i) => { const o = off(i), k = big(o), bx = cx + o * sp; if (!k) return; p.n.slice(0, 4).forEach((n, j) => { const e = rg(k, j * .1, .7 + j * .1), sd = [1, -1, 1, -1][j], q = pics['notes/' + n[0]], s = min(rw * .2, bh * .235) * [1.15, 1.1, .72, .74][j], hh = s * q.height / q.width, tx = bx + sd * min(rw * [.35, .355, .23, .235][j], bh * [.38, .385, .26, .265][j]), jump = sin(e * PI) * bh * .34 + (e > .72 ? abs(sin((e - .72) / .28 * PI)) * bh * .035 : 0), yy = y + 3 - hh * .46 + (j > 1 ? bh * .028 : 0); if (e <= 0) return; shade(mix(bx, tx, e), y + 3 + (j > 1 ? bh * .02 : 0), s * .8, e * .8); note(n[0], mix(bx, tx, ss(e)), yy - jump, s * mix(.4, 1, e), (1 - e) * sd * 4 + n[4] * .4, rg(e, 0, .2)); }); });
+  });
+
+  add('Hopping bottles', IV, 0, () => {
+    const { floor: F, bh, W } = E, y = F - bh * .07; fixed('a', (q) => { wall(q, '#FFFDFA', '#EDE7DC'); q.save(); q.beginPath(); q.rect(0, y, W, bh * .06); q.clip(); q.restore(); }); shelf(y, 'stone', .07); g.fillStyle = '#C79A58'; g.fillRect(0, y + bh * .068, W, 3);
+    const f = P - floor(P), up = sin(f * PI), land = f ? 0 : max(0, 1 - still * 3.2) * sin(min(1, still * 3.2) * PI); row(gap(), .56, .86, (i, x, h, a, k, o) => { const d = cl(f * 1.25 - abs(o) * .06), j = sin(cl(d) * PI) * bh * (.13 + .07 * k), sq = 1 + (up > .02 ? sin(f * TAU) * -.02 : land * -.05); shade(x, y + 2, h * AR * (1 - j / bh), a * (1 - j / bh * 2.4)); bot(i, x, y + 2 - j, h * sq, { a, rot: sin(f * TAU) * .09 * (k + .3) }); });
+  });
+
+  add('Two shelves', IV, 0, () => {
+    const { floor: F, top, bh, cx, W, rw } = E, y = F - bh * .05, y2 = top + bh * .35, sp = min(rw * .25, bh * .24), h2 = min(bh * .29, sp * .9 / AR); fixed('a', (q) => wall(q, '#FBF3E3', '#E8D6B2')); shelf(y2, 'gold', .03); shelf(y, 'gold');
+    for (let j = -8; j <= 8; j++) { const c = round(-P) + j, o = c + P, x = cx + o * sp; if (x < -60 || x > W + 60) continue; const id = md(-c, N); shade(x, y2 + 2, h2 * AR); bot(id, x, y2 + 2, h2); const k = ss(1 - abs(o)); if (k > .02) { g.globalAlpha = k; g.fillStyle = '#C1924F'; g.beginPath(); g.moveTo(x, y2 + bh * .075); g.lineTo(x - 7, y2 + bh * .05); g.lineTo(x + 7, y2 + bh * .05); g.fill(); g.globalAlpha = 1; } }
+    row(min(rw * .5, bh * .5), .34, .55, (i, x, h, a) => { shade(x, y + 2, h * AR, a); bot(i, x, y + 2, h, { a }); });
+  });
+
+  add('Ring of light', IV, 0, () => {
+    const { floor: F, bh, cx, W } = E, y = F - bh * .06, R = bh * .4, my = y - bh * .47, f = abs(P - round(P)), k = ss(1 - f * 2); fixed('a', (q) => { q.fillStyle = grad(q, 0, 0, 0, E.H, '#F6E9D2', '#DFC79C'); q.fillRect(0, 0, W, E.H); });
+    spot(cx, my, R * 1.9, R * 1.9, '255,246,214', .35 + .65 * k); g.lineCap = 'round'; g.strokeStyle = '#D9BE8C'; g.lineWidth = 7; g.beginPath(); g.arc(cx, my, R, 0, TAU); g.stroke(); const a0 = -PI / 2; for (const [w, c] of [[20, 'rgba(255,240,196,.45)'], [11, 'rgba(255,248,220,.8)'], [5, '#FFFFFF']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(cx, my, R, a0 - k * PI, a0 + k * PI); if (k > .01) g.stroke(); } g.lineCap = 'butt';
+    shelf(y, 'gold'); spot(cx, y + 3, bh * .7, bh * .04, '255,250,225', k); row(gap(), .54, .88, (i, x, h, a, q) => { shade(x, y + 2, h * AR, a); bot(i, x, y + 2, h, { a }); bot(i, x, y + 2, h, { img: tinted(i, '#7a5a2c', .5), a: a * (1 - q) * .5 }); });
+  });
+
+  add('Little gold carts', IV, 0, () => {
+    const { floor: F, bh, W, cx } = E, sp = gap() * 1.12, y = F - bh * .04, rr0 = bh * .036, top = y - rr0 * 2 - bh * .035; fixed('a', (q) => wall(q, '#FEF8EE', '#EED9BE')); g.fillStyle = '#A9753A'; for (let i = -1; i < W / 34 + 2; i++) g.fillRect(i * 34 - md(P * sp, 34), y + 4, 15, bh * .022); g.fillStyle = grad(g, 0, y - 1, 0, y + 6, '#F6E0AE', '#9A6830'); g.fillRect(0, y - 1, W, 6);
+    const lean = cl(-vel * .05, -.13, .13); row(sp, .5, .8, (i, x, h, a, k) => { const w = h * AR * 1.2, s = h / bh / .8; g.globalAlpha = a; shade(x, y + 2, w, a * .8); g.globalAlpha = a; const ty = y - rr0 * s * 2 - bh * .03 * s; g.fillStyle = grad(g, 0, ty, 0, ty + bh * .035 * s, '#FBE9C0', '#C1924F', '#8E5B28'); rr(g, x - w / 2, ty, w, bh * .035 * s, 5); g.fill(); for (const d of [-.32, .32]) { const wx = x + d * w, r = rr0 * s, an = P * sp / r; g.fillStyle = '#7A4B20'; g.beginPath(); g.arc(wx, y - r, r, 0, TAU); g.fill(); g.strokeStyle = '#F0D39A'; g.lineWidth = 1.8; g.beginPath(); g.arc(wx, y - r, r * .8, 0, TAU); for (let j = 0; j < 3; j++) { const b = -an + j * PI / 3; g.moveTo(wx + cos(b) * r * .8, y - r + sin(b) * r * .8); g.lineTo(wx - cos(b) * r * .8, y - r - sin(b) * r * .8); } g.stroke(); } g.globalAlpha = 1; shade(x, ty + 1, h * AR, a); bot(i, x, ty + 2, h, { a, rot: lean * (.6 + .4 * k) }); });
+  });
+
+  add('Round hill', IV, 0, () => {
+    const { floor: F, bh, W, H, cx, rw } = E, R = W >= 800 ? rw * 2 : max(rw * .95, bh * 1.15), y = F - bh * .1, cy = y + R, st = min(.5, rw * .47 / R); fixed('a', (q) => wall(q, '#FFF8F0', '#F1DACB')); g.fillStyle = 'rgba(120,75,50,.18)'; g.beginPath(); g.arc(cx, cy + 6, R + 9, 0, TAU); g.fill(); g.fillStyle = grad(g, 0, y, 0, y + R * .45, '#FFF7F0', '#EBC9B6', '#D2A48E'); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.strokeStyle = '#C79A58'; g.lineWidth = 3; g.stroke(); g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R - 12, 0, TAU); g.stroke();
+    g.fillStyle = '#C08D48'; for (let j = -60; j < 60; j++) { const a = j * TAU / 120 - md(P * st, TAU / 120); if (abs(a) > 1.2) continue; g.beginPath(); g.arc(cx + sin(a) * (R - 6), cy - cos(a) * (R - 6), 1.7, 0, TAU); g.fill(); }
+    lay((o) => ({ z: -abs(o) })).forEach(({ i, o }) => { const a = o * st, k = ss(1 - abs(o) / 1.2), h = bh * mix(.55, .84, k), al = cl(2.5 - abs(o), 0, .4) / .4; g.save(); g.translate(cx, cy); g.rotate(a); shade(0, -R + 1, h * AR, al); bot(i, 0, -R + 2, h, { a: al }); g.restore(); if (al > .3) hits.pop(); hits.push([i, cx + sin(a) * (R + h / 2) - h * AR / 2, cy - cos(a) * (R + h / 2) - h / 2, h * AR, h]); });
+  });
+
+  add('Shining glass shelf', IV, 0, () => {
+    const { floor: F, bh, W, H, cx } = E, y = F - bh * .14; fixed('a', (q) => { wall(q, '#FFFEFB', '#ECE3D3'); }); const shine = (i, x, foot, h, u) => { if (u <= 0 || u >= 1) return; const c = memo.sh ||= sheet(174, 430), q = c.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, 174, 430); q.drawImage(btl(i), 0, 0, 174, 430); q.globalCompositeOperation = 'source-in'; const p = mix(-120, 300, u); q.fillStyle = grad(q, p - 46, 0, p + 46, 26, 'rgba(255,255,255,0)', 'rgba(255,255,255,.85)', 'rgba(255,255,255,0)'); q.fillRect(0, 0, 174, 430); g.drawImage(c, x - h * AR / 2, foot - h, h * AR, h); };
+    row(gap(), .54, .84, (i, x, h, a, k) => { const n = 9, l = bh * .16; for (let j = 0; j < n; j++) { g.globalAlpha = a * .34 * (1 - j / n); g.drawImage(btl(i), 0, 861 - (j + 1) * l / n / h * 861, 348, l / n / h * 861, x - h * AR / 2, y + bh * .02 + j * l / n, h * AR, l / n + .6); } g.globalAlpha = 1; });
+    g.fillStyle = grad(g, 0, y - 2, 0, y + bh * .035, 'rgba(255,255,255,.95)', 'rgba(205,226,222,.5)', 'rgba(150,186,180,.75)'); g.fillRect(0, y - 1, W, bh * .032); g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(0, y - 1, W, 1.6); g.fillStyle = 'rgba(120,160,154,.8)'; g.fillRect(0, y + bh * .03, W, 1.4); for (const x of [cx - W * .38, cx + W * .38]) { g.fillStyle = grad(g, x - 7, 0, x + 7, 0, '#F6E0AE', '#9A6830'); rr(g, x - 7, y - 6, 14, bh * .032 + 12, 4); g.fill(); }
+    row(gap(), .54, .84, (i, x, h, a, k, o) => { shade(x, y + 1, h * AR, a * .8); bot(i, x, y + 1, h, { a }); if (abs(o) < .02 && !calm) shine(i, x, y + 1, h, md(still, 2.8) / 1.1); });
+  });
+
+  add('Coming from far', IV, 0, () => {
+    const { floor: F, top, bh, W, H, cx, rw } = E, hx = cx + rw * .3, hy = top + bh * .3, y = F - bh * .08, at = (d) => { const s = 1 / (1 + d * .85); return [mix(hx, cx - rw * .04, s), mix(hy, y, s), s]; }; fixed('a', (q) => { q.fillStyle = grad(q, 0, 0, 0, H, '#FFFBF3', '#F2E4C9'); q.fillRect(0, 0, W, H); q.fillStyle = grad(q, 0, hy, 0, H, '#F6EBD6', '#DCC598'); q.fillRect(0, hy, W, H - hy); });
+    g.save(); g.beginPath(); g.rect(0, 0, W, F - bh * .025); g.clip(); const edge = (d, e) => { const [x, yy, s] = at(d); return [x + e * bh * .36 * s, yy + bh * .02 * s]; }; g.beginPath(); g.moveTo(...edge(40, -1)); g.lineTo(...edge(-.72, -1)); g.lineTo(...edge(-.72, 1)); g.lineTo(...edge(40, 1)); g.closePath(); g.fillStyle = grad(g, 0, hy, 0, H, '#FFF9EA', '#E9CD97', '#C79A58'); g.fill(); g.strokeStyle = '#B07A38'; g.lineWidth = 2; g.stroke(); g.strokeStyle = 'rgba(142,91,40,.4)'; g.lineWidth = 1.4; for (let j = 0; j < 9; j++) { const d = j - md(P, 1) - .5; if (d < -.7) continue; g.beginPath(); g.moveTo(...edge(d, -1)); g.lineTo(...edge(d, 1)); g.stroke(); } g.restore(); g.fillStyle = grad(g, 0, F - bh * .025, 0, F, '#C1924F', '#8E5B28'); const p0 = -(1 / ((F - bh * .025 - hy - 0) / (y + bh * .02 - hy)) - 1) / -.85, e0 = edge(p0, -1), e1 = edge(p0, 1); g.fillRect(e0[0], F - bh * .025, e1[0] - e0[0], bh * .022);
+    L.map((_, i) => { const d = md(i - P + .9, N) - .9; return { i, d }; }).sort((a, b) => b.d - a.d).forEach(({ i, d }) => { const u = max(0, -d), [x, yy, s] = at(max(d, -.0)), h = bh * .86 * s * (1 + u * .5), a = d < 0 ? 1 - ss(u / .85) : cl((4.1 - d) * 2); shade(x - u * rw * .7, yy + u * bh * .03, h * AR, a); bot(i, x - u * rw * .7, yy + u * bh * .03, h, { a }); if (d > .4) bot(i, x, yy, h, { img: tinted(i, '#F6EBD4', .85), a: a * cl(d * .17, 0, .6) }); });
+  });
+
+  add('Cap opens, sprays', IV, 0, () => {
+    const { floor: F, bh, W } = E, y = F - bh * .06; fixed('a', (q) => wall(q, '#F5E4C3', '#D9B87F')); shelf(y, 'wood');
+    const open = (i) => once('open' + i, () => sheet(348, 861, (q) => { const m = pics['bottles/pump'], dk = sheet(110, 245, (z) => { z.drawImage(m, 0, 0, 110, 245); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#4d3110'; z.fillRect(0, 0, 110, 245); }); q.save(); q.beginPath(); q.rect(0, 0, 348, 240); q.clip(); for (const z of [dk, dk, m]) q.drawImage(z, 119, 132, 110, 245); q.restore(); q.drawImage(btl(i), 0, 235, 348, 626, 0, 235, 348, 626); }));
+    row(gap() * 1.05, .52, .78, (i, x, h, a, k, o) => { const e = calm ? 0 : S(1 - abs(o), .86, 1) * (abs(o) < .001 ? S(still, .1, .8) * (1 - S(still, 2.1, 2.7)) : 0); shade(x, y + 2, h * AR, a); if (e < .003) return bot(i, x, y + 2, h, { a }); bot(i, x, y + 2, h, { img: open(i) }); const c = h * 237 / 861, sw2 = h * AR; g.save(); g.translate(x + e * h * .16, y + 2 - h + c / 2 - e * h * .2); g.rotate(e * .42); g.drawImage(pics['bottles/cap'], -sw2 / 2, -c / 2, sw2, c); g.restore();
+      const t = still - .85; if (t > 0 && t < 2) for (let j = 0; j < 13; j++) { const s = rnd(j) * .35, q = rg(t, s, s + 1.45); if (q <= 0 || q >= 1) continue; const g1 = 1 - (1 - q) ** 3, an = PI + (rnd(j, 1) - .5) * .8, r = g1 * h * (.25 + rnd(j, 2) * .5), z = h * (.03 + g1 * .17); g.globalAlpha = sin(q * PI) * .9; g.drawImage(puff(j % 4, '255,253,247'), x - h * .05 + cos(an) * r - z, y - h * .82 + sin(an) * r - z, z * 2, z * 2); } g.globalAlpha = 1; });
+  });
+
+  add('Picture gallery', IV, 0, () => {
+    const { floor: F, top, bh, W, cx, rw } = E, y = F - bh * .05, sp = min(rw * .74, bh * .8), fw = min(sp * .86, bh * .66), fh = bh * .8, fy = max(top + 14, y - bh * .1 - fh); fixed('a', (q) => { wall(q, '#F7F1E6', '#E3D6BE'); q.strokeStyle = 'rgba(160,125,75,.22)'; q.lineWidth = 1; });
+    const f = P - round(P); for (let j = -2; j <= 2; j++) { const o = j - f, i = md(round(P) + j, N), x = cx + o * sp * 1.12, k = ss(1 - abs(o)); if (abs(x - cx) > W) continue; const x0 = x - fw / 2; g.fillStyle = 'rgba(80,52,20,.2)'; g.fillRect(x0 + 6, fy + 9, fw, fh); g.fillStyle = grad(g, x0, fy, x0 + fw, fy + fh, '#F3DBA6', '#B98645', '#EBCB8D'); g.fillRect(x0, fy, fw, fh); g.fillStyle = '#FFFDF7'; g.fillRect(x0 + 7, fy + 7, fw - 14, fh - 14); g.save(); g.beginPath(); g.rect(x0 + 18, fy + 18, fw - 36, fh - 36); g.clip(); g.fillStyle = L[i].soft; g.fillRect(x0, fy, fw, fh); L[i].n.forEach((n, q) => note(n[0], x + n[1] * fw * .42 - o * fw * .22, fy + fh * .46 + n[2] * fh * .44, n[3] * fw * 1.05, n[4] + o * .5)); g.restore(); spot(x, fy + fh * .1, fw * .7, fh * .5, '255,246,214', .55 * k); g.fillStyle = grad(g, 0, fy - 14, 0, fy - 4, '#F6E0AE', '#9A6830'); rr(g, x - fw * .17, fy - 12, fw * .34, 8, 4); g.fill(); }
+    shelf(y, 'gold', .045); for (const r of lay((o) => ({ z: -abs(o) }))) { const k = ss(1 - abs(r.o)), x = cx + r.o * sp * 1.36, h = bh * mix(.55, .74, k), a = rg(abs(r.o), 2.2, 1.8); shade(x, y + 2, h * AR, a); bot(r.i, x, y + 2, h, { a }); }
+  });
+
   /* ---- page ---- */
-  let shown = -1;
+  const FROM = +document.body.dataset.from || 128; V.splice(0, FROM - 128); let shown = -1;   // data-from: show only the looks from this number on
   function info() {
     const i = md(round(P), N); if (i === shown) return; shown = i; const p = L[i], t = $('txt'); t.querySelector('h3').textContent = p.name; t.querySelector('p').textContent = p.by; $('price').innerHTML = `${p.price}<span>20 ml</span>`; $('buy').textContent = 'Add to bag';
     for (const e of [t, $('price')]) { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); } $('dots').querySelectorAll('[data-i]').forEach((b, j) => b.setAttribute('aria-current', j === i));
@@ -210,8 +277,8 @@
     vel = dt ? mix(vel, (P - was) / dt, .4) : 0; draw(dt);
   }
   function show(n) {
-    view = md(n, V.length); const v = V[view]; for (const k in v.theme) document.documentElement.style.setProperty('--' + k, v.theme[k]); stage.classList.toggle('side', !!v.side); $('name').textContent = `${128 + view} · ${v.name}`; $('count').textContent = `${view + 1} / ${V.length} · swipe the bottles`;
-    history.replaceState(null, '', '#' + (128 + view)); P = goal = round(P); tw = null; wait = 1.2; still = 9; sw = sv = vel = 0; size(); draw(0);
+    view = md(n, V.length); const v = V[view]; for (const k in v.theme) document.documentElement.style.setProperty('--' + k, v.theme[k]); stage.classList.toggle('side', !!v.side); $('name').textContent = `${FROM + view} · ${v.name}`; $('count').textContent = `${view + 1} / ${V.length} · swipe the bottles`;
+    history.replaceState(null, '', '#' + (FROM + view)); P = goal = round(P); tw = null; wait = 1.2; still = 9; sw = sv = vel = 0; size(); draw(0);
   }
   $('dots').innerHTML = `<button type="button" class="ar" data-o="-1" aria-label="Previous perfume">&#8592;</button>${L.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.name}"><i></i></button>`).join('')}<button type="button" class="ar" data-o="1" aria-label="Next perfume">&#8594;</button>`;
   const near = (i) => go(goal + md(i - goal + 2, N) - 2);
@@ -223,7 +290,7 @@
   addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (abs(dx) > 6) drag.m = 1; if (drag.m && !calm) P = drag.p - cl(dx / (E.rw * .62), -1, 1); });
   const drop = (e) => { if (!drag) return; const q = drag, dx = e.clientX - q.x; drag = null; if (e.type === 'pointercancel') return go(round(P), .5); if (q.m) return go(round(q.p) + (abs(dx) > 36 ? -Math.sign(dx) : 0), .75); const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = hits.filter(([, a, b, w, z]) => x > a && x < a + w && y > b && y < b + z).pop(); if (h && h[0] !== md(goal, N)) near(h[0]); else go(goal); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop); addEventListener('resize', () => { size(); draw(0); });
-  const start = () => { show((+location.hash.slice(1) || 128) - 128); if (calm) return; let last = performance.now(); requestAnimationFrame(function f(ms) { const dt = min(.05, max(0, (ms - last) / 1000)); last = ms; if (!document.hidden && !window.deshmeHold) step(dt); requestAnimationFrame(f); }); };
-  window.deshmeColl = { show, n: V.length, at(p, t) { P = p; T = t; still = 9; draw(.016); }, get P() { return P; } };
+  const start = () => { show(max(0, (+location.hash.slice(1) || FROM) - FROM)); if (calm) return; let last = performance.now(); requestAnimationFrame(function f(ms) { const dt = min(.05, max(0, (ms - last) / 1000)); last = ms; if (!document.hidden && !window.deshmeHold) step(dt); requestAnimationFrame(f); }); };
+  window.deshmeColl = { show, n: V.length, at(p, t, s = 9) { P = p; T = t; still = s; draw(.016); }, get P() { return P; } };
   Promise.race([Promise.all([...ready, document.fonts?.load(`500 40px ${BIG}`, 'Ruby'), document.fonts?.load(`500 40px ${SERIF}`, 'Ruby')]), new Promise((r) => setTimeout(r, 6000))]).then(start);
 })();
