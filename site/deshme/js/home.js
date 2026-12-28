@@ -92,11 +92,15 @@
   /* ---------- scroll movement ---------- */
   const q = (s) => document.querySelector(s), rail = $('scrollProgressFill');
   const ritual = q('.editorial-ritual-banner'), rimg = ritual.querySelector('img'), sf = $('scentFinderSection');
+  const bands = [[q('.ts-item').closest('section'), [...document.querySelectorAll('.ts-item')]], [$('scrollVelocityRibbon'), [$('svrTrack')]]];
   let pending = false;
   function move() {
     pending = false;
     const H = innerHeight, w = wide();
     rail.style.width = scrollY / Math.max(1, document.documentElement.scrollHeight - H) * 100 + '%';
+    /* the green bands: their words are gone before they come under the see-through header */
+    let on = false; bands.forEach(([band, words]) => { const b = band.getBoundingClientRect(); on ||= b.top <= 36 && b.bottom >= 36; words.forEach((e) => { e.style.opacity = cl((e.getBoundingClientRect().top - 54) / 30).toFixed(2); }); });
+    document.body.classList.toggle('over-pine', on);
     if (D.calm) return;
     let r = ritual.getBoundingClientRect();
     if (r.bottom > 0 && r.top < H) { const o = cl((H * .88 - r.top) / (H * .55)); ritual.style.clipPath = `inset(${((1 - o) * 6).toFixed(2)}% ${((1 - o) * 5).toFixed(2)}% round ${((1 - o) * 20).toFixed(1)}px)`; rimg.style.transform = `scale(${(1.12 - o * .1).toFixed(3)})`; }

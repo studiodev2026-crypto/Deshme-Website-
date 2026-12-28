@@ -29,4 +29,6 @@
 }
 /* the moving line above the bottle: goes on by itself without a stop (14px = half of the gap, so the second half lands exactly on the first) */
 .svr-track{animation:svrRun 80s linear infinite}
+/* while the header is over the two green bands it is cream, logo too (home.js sets over-pine and fades their words before they reach it) */
+body.over-pine:not(.in-zoom) .parfs-header .center-brand-link,body.over-pine:not(.in-zoom) .parfs-header .parfs-burger,body.over-pine:not(.in-zoom) .parfs-header .hdr-icon{color:#fbf3e6}
 @keyframes svrRun{to{transform:translate3d(calc(-50% - 14px),0,0)}}
