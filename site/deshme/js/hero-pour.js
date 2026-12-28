@@ -191,6 +191,7 @@
         o.e.style.opacity = i === S.to ? 1 : v; o.r.forEach((r) => { r.style.opacity = i === S.to ? rg(v, .4, 1) : 1; });
       });
       const now = S.s > .7 || S.from < 0 ? S.to : S.from, dark = !!looks[now].dk; stage.classList.toggle('dk', dark);
+      const up = S.from < 0 || ss(rg(s, ...T.wave)) > .9 ? S.to : S.from; document.body.classList.toggle('hero-dk', !!looks[up].dk);   // the header changes when the colour reaches the top
       if (shown !== S.want) { shown = S.want; nav.querySelectorAll('.dot').forEach((b, i) => b.setAttribute('aria-current', i === shown)); }
     }
     window.deshmePour = { S, paint, go, T };

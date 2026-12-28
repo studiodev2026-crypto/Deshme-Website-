@@ -20,18 +20,18 @@
 .pour-nav .dot{width:24px}.pour-nav i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.4;transition:width .35s,opacity .35s}
 .pour-nav .dot[aria-current=true] i{width:20px;opacity:1}
 .pour :focus-visible{outline:3px solid currentColor;outline-offset:2px}
-/* the header sits in cream pills over the colours */
+/* the header is see-through over the slider: dark on light slides, cream (logo too) on the dark ones */
 body.in-zoom .parfs-header{color:#1b120c}
-body.in-zoom .parfs-header .center-brand-link,body.in-zoom .parfs-header .parfs-burger,body.in-zoom .hdr-nav-right{background:#fbf4e7;border-radius:99px;box-shadow:0 0 0 1px #1b120c}
-body.in-zoom .parfs-header .center-brand-link{padding:8px 18px}body.in-zoom .hdr-nav-right{padding:3px 8px}
-body.in-zoom .parfs-header .parfs-burger{width:44px;height:38px;padding:0;align-items:center;justify-content:center}
+body.in-zoom .parfs-header .parfs-burger,body.in-zoom .parfs-header .hdr-icon,body.in-zoom .parfs-header .center-brand-link{transition:color .35s}
 body.in-zoom .parfs-header .parfs-burger,body.in-zoom .parfs-header .hdr-icon>svg{filter:none!important}
+body.in-zoom.hero-dk .parfs-header,body.in-zoom.hero-dk .parfs-header .center-brand-link,body.in-zoom.hero-dk .parfs-header .hdr-icon,body.in-zoom.hero-dk .parfs-header .parfs-burger{color:#fbf3e6}
+body.in-zoom.hero-dk .parfs-header .parfs-burger span{background:#fbf3e6}
 @media(max-width:899px){
  .pour-texts{bottom:66px;right:20px}.pour h1,.pour h2{font-size:clamp(32px,9vw,44px)}
  .pour-nav{left:0;right:0;bottom:10px;justify-content:center}
  .pour .pb{margin-top:8px;gap:12px}
  .pour .ps{margin-bottom:6px}
- body.in-zoom .header-svg{height:17px}body.in-zoom .parfs-header .center-brand-link{padding:10px 12px;margin-right:10px}body.in-zoom .hdr-nav-right{gap:0;padding:3px 5px}body.in-zoom .hdr-icon{width:30px}body.in-zoom .parfs-header .parfs-burger{width:40px}}
+}
 @media(min-width:900px){.pour-nav{right:190px;bottom:18px}}
 
 /* scent finder */
