@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout page views</title>
+<meta name="claude:search" content="Five looks for the checkout page of the d'eshme perfume shop: clean page, three small steps, printed bill, gift box and filling bottle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Deshme Text";src:url(fonts/bodoni-text.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Deshme Display";src:url(fonts/bodoni-display.woff2) format("woff2");font-weight:400 600}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+:root{--H:calc(100vh - 126px);--ink:#2B2118;--low:#5f4c3b;--gold:#8E5B28;--line:#DCC79F;--paper:#FFFDF8;--e:cubic-bezier(.2,.8,.2,1);--serif:"Deshme Text",Didot,serif;--big:"Deshme Display",Didot,serif}
+@supports(height:100dvh){:root{--H:calc(100dvh - 126px)}}
+body{background:#2B2118;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit;border:0;background:none;padding:0}button,select{cursor:pointer}img,svg{display:block}ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid #B9741D;outline-offset:2px}
+#page{position:absolute;inset:0 0 70px;overflow:hidden auto;background:#FBF5EA;overscroll-behavior:contain}
+.head{position:relative;z-index:30;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#FBF5EA;box-shadow:0 1px 0 #EADCC0}.head img{width:104px}.head span{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;color:var(--low)}
+.sc{display:flex;flex-direction:column;max-width:560px;margin:0 auto;min-height:100%}.rt{display:contents}.art{order:0;position:sticky;top:0;z-index:20;flex:none;overflow:hidden}.bd{order:1;padding:6px 20px 14px}.sum{order:2;padding:4px 20px 26px}.bar{order:3;position:sticky;bottom:0;z-index:25;margin-top:auto;padding:10px 20px 12px;background:#FBF5EA;box-shadow:0 -1px 0 #EADCC0;text-align:center;font-size:14px;color:var(--low)}.kb .art{position:relative}
+h1{font:500 clamp(30px,8.4vw,40px)/1.08 var(--serif);margin:16px 0 2px}h2{display:flex;align-items:center;gap:10px;font:500 25px/1.15 var(--serif);margin:26px 0 12px}h2 svg{color:#B9741D}h2 svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s .1s}h2.ok svg path{stroke-dashoffset:0}h2 svg circle{fill:#B9741D00;transition:fill .4s}h2.ok svg circle{fill:#B9741D}.lo{color:var(--low)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g>.w{grid-column:1/-1}.fl{position:relative;display:block;height:58px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}.fl:focus-within,.fl.at{box-shadow:inset 0 0 0 2px #B9741D}.fl input{width:100%;height:100%;padding:20px 40px 4px 16px;outline:0;font-size:16px;font-weight:600;text-overflow:ellipsis}.fl span{position:absolute;left:16px;top:17px;color:#7a6650;pointer-events:none;transform-origin:0 0;transition:transform .2s;white-space:nowrap}.fl input:focus+span,.fl input:not(:placeholder-shown)+span{transform:translateY(-11px) scale(.8)}.fl i{position:absolute;right:13px;top:20px;width:18px;height:18px;border-radius:50%;background:#B9741D;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.fl i:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}.fl.ok i{transform:none}
+.op{display:grid;grid-template-columns:24px 1fr auto;gap:2px 12px;width:100%;text-align:left;padding:16px;border-radius:20px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;transition:box-shadow .25s}.op[aria-checked=true]{box-shadow:inset 0 0 0 2px #B9741D}.op:before{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #CDB487;transition:.25s;margin-top:1px}.op[aria-checked=true]:before{box-shadow:inset 0 0 0 7px #B9741D}.op b,.op strong{font-weight:700;font-size:17px}.op span{grid-column:2/-1;font-size:14px;color:var(--low)}
+.it{display:flex;align-items:center;gap:14px;padding:12px 0}.im{flex:none;width:58px;height:72px;border-radius:14px;background:linear-gradient(#fff,#EEDFC4)}.im img{width:100%;height:100%;object-fit:contain;padding:5px 0}.it>div{flex:1}.it b{display:block;font:500 21px/1.2 var(--serif)}.it small{font-size:14px;color:var(--low)}.it strong{font-size:17px}
+.qt{display:inline-flex;align-items:center;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);font-weight:700}.qt button{width:42px;height:42px;font-size:19px}.qt span{min-width:18px;text-align:center}
+.cp{display:flex;gap:8px;margin:10px 0 14px}.cp .fl{flex:1;height:52px}.cp .fl input{padding:0 16px}.cp button{padding:0 22px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}
+dl div{display:flex;justify-content:space-between;padding:4px 0}dl .t{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font:500 25px/1.2 var(--serif)}dl .t dd{font:700 22px/1.2 "Plus Jakarta Sans"}
+.sh{margin:12px 0 0;font-size:14px;color:var(--low)}.sh i{display:block;height:5px;border-radius:9px;background:#EADCC0;margin-top:7px;overflow:hidden}.sh i:before{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#C08C43,#E2B25E);transition:width .6s var(--e)}
+.go{display:block;width:100%;height:56px;border-radius:99px;background:var(--ink);color:#FBF3E6;font-weight:700;font-size:17px;transition:background .3s,transform .15s;margin-bottom:6px}.go:active,.go.hit{transform:scale(.97)}.go.ok{background:#A86F28}.tr{font-size:13px;color:var(--low);margin-top:16px}
+.bot{aspect-ratio:348/861;position:relative}.bot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.up{animation:rise .7s calc(var(--d,0)*.09s) var(--e) both}.sc.done :is(.bd,.sum,.bar){display:none}.th{order:1;padding:10px 20px 40px;text-align:center}.th .go{margin-top:20px}.th .cd{margin:20px 0 0;padding:8px 18px;border-radius:22px;background:var(--paper);box-shadow:inset 0 0 0 1px #EFE0BF;text-align:left}
+@keyframes rise{from{transform:translateY(34px);opacity:0}}@keyframes nx{from{transform:translateX(60px);opacity:0}}
+@media(max-height:720px) and (max-width:899px){.vC .art{position:relative}.vD .art,.vE .art{zoom:.7}}
+.wide .sc{display:grid;grid-template-columns:1.1fr .9fr;gap:0 60px;max-width:1120px;padding:0 40px 60px;min-height:0;align-items:start}.wide .bd{grid-column:1;grid-row:1;padding:10px 0}.wide .rt{display:block;grid-column:2;grid-row:1;position:sticky;top:20px;margin-top:20px;padding:20px 24px 14px;border-radius:30px;background:#F6EBD3}.wide .art{position:relative;border-radius:22px}.wide .sum{padding:4px 0}.wide .bar{position:static;background:none;box-shadow:none;padding:14px 0 0}.wide .sc.done{display:block;max-width:560px}.wide .done .rt{background:none;padding:0;position:static}.wide .fl{height:60px}
+</style>
+<style id="looks"></style>
+<style>
+#ctl{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;background:#2B2118;color:#FBF3E6}
+#ctl button{width:42px;height:48px;flex:none;border-radius:99px;background:#ffffff1f;font-size:20px;display:grid;place-items:center}#ctl #view{width:74px;font-size:15px;font-weight:700;background:#C08C43;color:#1f160e}
+#ctl select{height:48px;flex:0 1 300px;border-radius:99px;padding:0 12px;background:#FBF3E6;color:var(--ink);font-size:16px;font-weight:600;text-overflow:ellipsis}
+#say{position:absolute;left:50%;bottom:90px;z-index:60;transform:translate(-50%,20px);padding:10px 18px;border-radius:99px;background:#2B2118;color:#FBF3E6;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}#say.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#page *,#page *:before,#page *:after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<div id="say" role="status"></div>
+<div id="ctl">
+  <button id="prev" aria-label="Previous look">←</button>
+  <select id="pick" aria-label="Look of the page"></select>
+  <button id="next" aria-label="Next look">→</button>
+  <button id="again" aria-label="Play again">↻</button>
+</div>
+<script src="js/checkout-demo.js"></script>
+</body>
+</html>
