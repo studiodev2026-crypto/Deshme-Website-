@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>d'eshme opening bottle: 20 views with spray</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Deshme Text";src:url(fonts/bodoni-text.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Deshme Display";src:url(fonts/bodoni-display.woff2) format("woff2");font-weight:400 600}
+*{box-sizing:border-box;min-width:0}
+html{overflow-anchor:none}
+body{margin:0;background:#0a2024;color:#F6EFE0;font:16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif}
+#run{height:560vh}
+#stage{position:sticky;top:0;height:calc(100vh - 76px);height:calc(100svh - 76px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bar{position:fixed;inset:auto 0 0;height:76px;background:#1C4A52;display:grid;grid-template-columns:64px minmax(0,420px) 64px;justify-content:center;align-items:center;gap:10px;padding:0 12px;z-index:5}
+#bar button{height:52px;border:0;border-radius:12px;background:#ECE1C9;color:#1C4A52;font:600 22px/1 inherit;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #D9A05B;outline-offset:2px}
+#bar div{text-align:center;line-height:1.25}#bar b{font-size:16px;display:block}#bar small{font-size:13px;color:#d3ddd6}
+#line{position:absolute;left:0;top:0;height:3px;width:100%;background:#D9A05B;transform-origin:0 0;transform:scaleX(0)}
+body.rec #bar{display:none}body.rec #stage{height:100vh}
+#no{display:none;position:fixed;left:14px;top:12px;font:700 15px/1.2 "Plus Jakarta Sans",sans-serif;padding:8px 13px;border-radius:99px;background:#1C4A52;color:#F6EFE0;z-index:6}body.rec #no{display:block}
+</style>
+</head>
+<body>
+<main id="run"><div id="stage"></div></main>
+<nav id="bar"><i id="line"></i><button id="prev" type="button" aria-label="Previous view">&#9664;&#xFE0E;</button><div aria-live="polite"><b id="name"></b><small id="count"></small></div><button id="next" type="button" aria-label="Next view">&#9654;&#xFE0E;</button></nav>
+<div id="no"></div>
+<script src="js/spray-demo.js?v=1"></script>
+<script>
+const L = deshmeSpray.list, $ = (s) => document.getElementById(s), rec = /[?&]rec/.test(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i = Math.max(0, L.findIndex((x) => '#' + x.no === location.hash)), p = 0, t = 0, last = 0;
+const V = deshmeSpray($('stage'), i), name = () => { $('name').textContent = $('no').textContent = `${L[i].no} · ${L[i].name}`; $('count').textContent = `${i + 1} / ${L.length} · scroll to play`; };
+const go = (n) => { i = (n + L.length) % L.length; V.show(i); p = 0; scrollTo({ top: 0, behavior: 'instant' }); try { history.replaceState(null, '', '#' + L[i].no); } catch { /* inside a frame */ } name(); };
+$('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1); name();
+if (rec) { document.body.className = 'rec'; V.done.then(() => { window.demo = { show: go, draw: (a, b) => V.draw(a, b) }; }); }
+else V.done.then(() => requestAnimationFrame(function f(ms) { const dt = Math.min(.05, (ms - last) / 1000), goal = Math.min(1, Math.max(0, scrollY / (document.documentElement.scrollHeight - innerHeight))); last = ms; t += dt; p = calm ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7)); V.draw(p, t); $('line').style.transform = `scaleX(${goal})`; requestAnimationFrame(f); }));
+</script>
+</body>
+</html>
