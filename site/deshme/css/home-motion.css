@@ -143,4 +143,4 @@ body.in-zoom .parfs-header{filter:none}
 .fp-pledge{font-size:.8rem;padding:9px 16px;border:1px solid var(--beige-line);border-radius:999px;background:#fff;color:var(--pine)}
 /* opening bottle: mist of the pump (js/ana-bottle.js) and the warm light behind the perfume */
 .mz-mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mz-glow{position:absolute;left:-26vh;top:-29vh;width:52vh;height:52vh;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,170,70,.5),rgba(255,170,70,.18) 45%,transparent)}
+.mz-glow{position:absolute;left:-26vh;top:-29vh;width:52vh;height:52vh;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,196,96,.5),rgba(255,196,96,.18) 45%,transparent)}
