@@ -10,34 +10,19 @@
 <link rel="stylesheet" href="/deshme/css/styles.css?v=7"><link rel="stylesheet" href="/deshme/css/home-motion.css?v=7"><link rel="stylesheet" href="/deshme/css/shop-pages.css?v=7"><link rel="stylesheet" href="/deshme/css/site.css?v=6"><link rel="stylesheet" href="/deshme/css/theme.css?v=17">
 <title>Shop perfumes | d'eshme</title>
 <meta name="description" content="Shop long-lasting d'eshme perfumes, made in India.">
-<link rel="stylesheet" href="/deshme/css/menu.css?v=1">
+<link rel="stylesheet" href="/deshme/css/menu.css?v=1"><link rel="stylesheet" href="/deshme/css/shop.css?v=1">
 </head>
 <body>
 <div id="site-header"></div>
-<main>
-  <div class="col-hero-band"><div class="container col-head"><div><span class="ed-kicker">COMPLETE CATALOGUE · EST. 2026</span><h1 class="col-hero-title" id="title">Every <em>d'eshme</em> fragrance</h1></div>
-      <div class="shop-bar"><div class="col-tools">
-        <div class="col-search-wrap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="productSearchInput" class="lux-input col-search-input" placeholder="Search oud, citrus, vanilla..." aria-label="Search perfumes"></div>
-        <select id="sortSelect" class="lux-input col-sort-select" aria-label="Sort"><option value="featured">Sort: Most popular</option><option value="new">Newest</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top rated</option></select>
-      </div></div></div></div>
-  <div class="container col-grid-stage"><div class="shop-layout">
-    <div class="chip-row"><div class="filter-chips" id="categoryFilterBar"></div><span id="collectionCountLabel" role="status"></span></div>
-    <details class="shop-filters" id="shopFilters">
-      <summary><span id="filterTitle">Filters</span><span aria-hidden="true">+</span></summary>
-            <fieldset id="scentSet" hidden><legend>Scent</legend><div class="filter-chips" id="scentFilterBar"></div></fieldset>
-      <fieldset id="sizeSet" hidden><legend>Size</legend><div class="filter-chips" id="sizeFilterBar"></div></fieldset>
-      <fieldset id="priceSet" hidden><legend>Price: up to <span id="priceNow"></span></legend><input type="range" id="priceRange" step="10" aria-label="Highest price"><div class="price-ends"><span id="priceLow"></span><span id="priceHigh"></span></div></fieldset>
-      <fieldset><label class="stock-check"><input type="checkbox" id="stockOnly"> In stock only</label><button type="button" class="clear-link" data-clear-filters hidden>Clear all filters</button></fieldset>
-    </details>
-    <div class="shop-main">
-      
-      <div class="cards-grid" id="collectionGrid"><p class="shop-empty">Loading the collection…</p></div>
-    </div>
-  </div></div>
-</main>
+<main><div class="sp" id="shop">
+  <div class="sp-head"><h1 id="title">Our perfumes</h1><small id="count" role="status"></small><button type="button" class="sp-filter" id="filterBtn" aria-expanded="false" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.700" fill="none" aria-hidden="true"><path d="M1 5h16M1 13h16"/><circle cx="6" cy="5" r="2.200" fill="#FBF5EA"/><circle cx="12" cy="13" r="2.200" fill="#FBF5EA"/></svg><span>Filter</span></button></div>
+  <div class="sp-find" id="find" hidden><input type="search" id="findInput" placeholder="Search oud, citrus, vanilla" aria-label="Search perfumes" autocomplete="off"><button type="button" id="findClose" aria-label="Close search">✕</button></div>
+  <div class="sp-chips" id="chips" role="group" aria-label="Scent"></div>
+  <div class="sp-grid" id="grid"><p class="sp-none">Loading the perfumes…</p></div>
+</div></main>
 <div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
 <script src="/deshme/js/app.js?v=17"></script>
-<script src="/deshme/js/shop.js?v=3"></script>
+<script src="/deshme/js/shop.js?v=4"></script>
 <script src="/store/js/track.js?v=2" data-p="collection" defer></script>
 </body>
 </html>
