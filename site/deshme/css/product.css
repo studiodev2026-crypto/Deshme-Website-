@@ -65,7 +65,7 @@ body:has(.pp) .ask-deshme-pill{display:none}}      /* the page has its own Whats
 
 @media(min-width:900px){
 .pp{display:grid;grid-template-columns:1.1fr 1fr}.pp>.shop-empty{grid-column:1/-1}
-.pp-photo .pp-heart{right:58px}.pp-photo{position:sticky;top:var(--hh,60px);height:calc(100svh - var(--hh,60px))}.pp-strip img.cutout{padding:26px 0 40px}.pp-thumbs{bottom:20px}
+.pp-photo .pp-heart{right:58px}.pp-photo{height:calc(100svh - var(--hh,60px))}.pp-strip img.cutout{padding:26px 0 40px}.pp-thumbs{bottom:20px}
 .pp-sheet{margin:0 0 0 -44px;padding:44px clamp(36px,5vw,84px) 44px;border-radius:34px 0 0 34px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--hh,60px));animation-name:ppIn;box-shadow:-16px 0 40px #5a371233}.pp-sheet:before{display:none}
 @keyframes ppIn{from{transform:translateX(40vw)}}
 .pp-rest{grid-column:1/-1;padding:44px 48px 72px}.pp-how,.pp-rv{grid-template-columns:repeat(3,1fr);gap:28px}.pp-facts{grid-template-columns:repeat(2,1fr);gap:0 44px}.pp-facts div:nth-child(2){border:0;padding-top:0}.pp-desc{max-width:760px}
