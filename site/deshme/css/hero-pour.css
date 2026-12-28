@@ -34,6 +34,15 @@ body.in-zoom.hero-dk .parfs-header .parfs-burger span{background:#fbf3e6}
 }
 @media(min-width:900px){.pour-nav{right:190px;bottom:18px}}
 
+/* phones: the browser's bar hides while scrolling and the screen gets taller (svh to lvh). The two pinned pictures reach the
+   taller size, so no strip of another colour shows under them; the slider's words stay where the small screen has them, the opening bottle and its words follow the screen. */
+@supports(height:1lvh){
+ .pour{height:100lvh;--bar:calc(100lvh - 100svh);padding-bottom:var(--bar)}
+ .pour-texts{margin-bottom:var(--bar)}.pour-nav{margin-bottom:var(--bar)}
+ .mz-stage{height:100lvh}.mz-stage .mz-cp{margin-bottom:calc(100lvh - 100dvh)}.mz-stage .mz-rig{top:51dvh}
+ @media(max-width:800px){.mz-stage .mz-rig{top:47dvh}}
+}
+
 /* scent finder */
 .scent-finder-band{background:#fbf4e7;color:#1b120c;padding:96px 0}
 .scent-backdrop-img,.scent-backdrop-scrim,.sf-monogram{display:none}
