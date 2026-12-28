@@ -188,10 +188,11 @@
       </footer>`;
 
     document.body.insertAdjacentHTML('beforeend', `
+      <div class="menu-back"></div><div class="menu-card"></div>
       <aside class="nav-overlay" id="menu" aria-label="Menu" inert>
         <div class="nav-overlay-backdrop" data-close></div>
         <div class="nav-drawer-panel">
-          <div class="nav-drawer-top"><span>${esc(TXT.menuTop || "MAISON d'eshme")}</span><button type="button" data-close aria-label="Close menu">✕</button></div>
+          <div class="nav-drawer-top"><span>${TXT.menuTop ? esc(TXT.menuTop) : LOGO}</span><button type="button" data-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button></div>
           <nav class="drawer-links" id="menuLinks"></nav>
           <div class="nav-drawer-foot"><small>${esc(TXT.menuFoot || 'FIRST EDITION · EST. 2026')}</small><p data-perks></p></div>
         </div>
@@ -223,10 +224,37 @@
   function drawMenu() {
     const menu = SITE.menu || [['Home', '/'], ['Collection', '/collections/all'], ['', '#collections'], ['My Profile', '/account'], ['Our Story', '/pages/about'], ['Contact', '/pages/contact'], ['Track Order', '#track']].map(([t, u]) => ({ t, u }));
     const links = menu.flatMap(({ t, u }) => (u === '#collections' ? (DATA?.collections || []).slice(0, 4).map((c) => ['/collections/' + c.handle, c.title]) : [[u === '#track' ? TRACK : u, t]]));
-    $('menuLinks').innerHTML = links.map(([h, t], i) => `<a href="${esc(h)}"${h === location.pathname ? ' aria-current="page"' : ''}${/^https:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${String(i + 1).padStart(2, '0')} / ${esc(t)}</a>`).join('');
+    $('menuLinks').innerHTML = links.map(([h, t], i) => `<a href="${esc(h)}"${h === location.pathname ? ' aria-current="page"' : ''}${/^https:/.test(h) ? ' target="_blank" rel="noopener"' : ''} style="--i:${i}">${esc(t)}</a>`).join('');
   }
+  /* step back: the page becomes a tilted card at the right while the menu is open. The page is header, main and footer, so all three
+     turn around the same point, the middle of the screen, and are cut to the screen: together they look like one card. */
+  let away = false, backT = 0, sized = false;
+  const layers = () => ['.menu-card', '.parfs-header', 'main', '.parfs-footer'].map((q) => document.querySelector(q)).filter(Boolean);
+  function cut() {
+    const W = innerWidth, H = innerHeight, R = 26, x = document.documentElement.clientWidth * (W > 700 ? .3 : .47);
+    layers().forEach((e, i) => {
+      const top = i < 2 ? 0 : e.offsetTop - scrollY, h = e.offsetHeight, a = top <= 0 ? R : 0, b = top + h >= H ? R : 0;
+      e.style.transformOrigin = `50% ${H / 2 - top}px`;
+      if (i) e.style.clipPath = `inset(${Math.max(0, -top)}px 0 ${Math.max(0, top + h - H)}px round ${a}px ${a}px ${b}px ${b}px)`;
+      e.style.transform = `perspective(1300px) translateX(${away ? x : 0}px) scale(${away ? .8 : 1}) rotateY(${away ? -14 : 0}deg)`;
+    });
+  }
+  function stepBack(on) {
+    if (on === away) return; clearTimeout(backT);
+    if (on) { layers().forEach((e) => e.classList.add('stepped')); document.documentElement.classList.add('stepping'); cut(); document.body.offsetWidth; }
+    away = on; cut();
+    if (!on) backT = setTimeout(() => {
+      document.documentElement.classList.remove('stepping'); layers().forEach((e) => { e.classList.remove('stepped'); e.style.transform = e.style.transformOrigin = e.style.clipPath = ''; });
+      if (sized) { sized = false; dispatchEvent(new Event('resize')); }        // drawings that measured themselves on the tilted card do it again
+    }, calm ? 0 : 920);
+  }
+  const onCard = () => document.documentElement.classList.contains('stepping');
+  addEventListener('scroll', () => { if (onCard()) cut(); }, { passive: true });
+  addEventListener('resize', () => { if (onCard()) { sized = true; cut(); } });
+
   let opener = null;
   function panel(id) {
+    stepBack(id === 'menu');
     if (id) opener = document.activeElement;
     ['menu', 'bag'].forEach((x) => { const e = $(x), on = x === id; e.classList.toggle('open', on); e.inert = !on; });
     if (id) $(id).querySelector('button[data-close]').focus(); else opener?.focus({ preventScroll: true });
@@ -244,7 +272,7 @@
     else if (d.q) { t.disabled = true; post('/cart/change', { id: d.q, quantity: Number(d.to) }).then(drawBag, (err) => { toast(err.message); refreshBag(); }); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('#menu.open,#bag.open')) panel(null); });
-  addEventListener('pageshow', (e) => { if (e.persisted) refreshBag(); });      // back from the checkout: the bag may have changed
+  addEventListener('pageshow', (e) => { if (e.persisted) { panel(null); refreshBag(); } });      // back from the checkout: the bag may have changed
 
   /* header: light icons over dark sections; js/hero-rain.js decides while its hero is on screen */
   let pending = false;
@@ -260,5 +288,6 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 
   chrome(); onScroll();
+  $('menu').addEventListener('wheel', (e) => { if (!e.target.closest('.nav-drawer-panel')) e.preventDefault(); }, { passive: false });
   window.Deshme = { contact: { whatsapp: WA_SHOW, email: EMAIL }, $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
 })();

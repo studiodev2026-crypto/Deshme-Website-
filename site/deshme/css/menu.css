@@ -1,0 +1,24 @@
+/* Side menu: the page steps back like a card and the menu stands in front of it (js/app.js, "step back"). Loads last on every page. */
+@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/bodoni-text.woff2) format("woff2");font-weight:500;font-display:swap}
+.menu-back,.menu-card{position:fixed;inset:0;z-index:0;visibility:hidden;pointer-events:none}
+.menu-back{background:linear-gradient(120deg,#FFFDF8,#EAD6B3)}
+.menu-card{background:var(--alabaster);border-radius:26px;box-shadow:-20px 30px 60px #6b3c1a66}
+.stepping .menu-back,.stepping .menu-card{visibility:visible}
+.stepping .scroll-rail{visibility:hidden}
+.stepping .stepped{will-change:transform;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.ask-deshme-pill{transition:opacity .3s}.stepping .ask-deshme-pill{opacity:0;pointer-events:none}
+
+.nav-overlay{touch-action:none;overscroll-behavior:contain;visibility:hidden;transition:visibility 0s .45s}.nav-overlay.open{visibility:visible;transition-delay:0s}
+.nav-overlay .nav-overlay-backdrop{background:none;cursor:pointer}
+.nav-overlay .nav-drawer-panel{width:min(56%,480px);padding:8px 8px 20px 24px;background:none;border:0;transform:none;transition:none;pointer-events:none;overscroll-behavior:contain;touch-action:pan-y;color:#2B2118}
+.nav-drawer-panel a,.nav-drawer-panel button{pointer-events:auto}
+.nav-overlay .nav-drawer-top{display:block;border:0;padding:0;font-size:14px;font-weight:600;letter-spacing:.02em;color:#8E5B28;opacity:0;transition:opacity .25s}
+.nav-drawer-top span{display:flex;align-items:center;min-height:48px;color:inherit}.nav-drawer-top .header-svg{height:22px;width:auto;color:var(--logo)}
+.nav-overlay .nav-drawer-top button{display:grid;place-items:center;width:48px;height:48px;margin-left:-14px;color:#2B2118}
+.nav-overlay .drawer-links{gap:clamp(0px,1vh,12px);margin:auto 0}
+.nav-overlay .drawer-links a{display:flex;align-items:center;min-height:44px;padding:0;font:500 clamp(20px,min(4vh,6.7vw),32px)/1.1 "Deshme Text",Didot,serif;letter-spacing:0;color:#2B2118;opacity:0;transform:translateX(-60px);transition:opacity .25s,transform .3s,color .25s}
+.nav-overlay .drawer-links a:hover{color:#8E5B28}.nav-overlay .drawer-links a[aria-current]{color:#C8242B}
+.nav-overlay .nav-drawer-foot{opacity:0;transition:opacity .25s}.nav-overlay .nav-drawer-foot small{font-size:13px;font-weight:600;letter-spacing:.02em;color:#8E5B28}.nav-overlay .nav-drawer-foot p{font-size:14px;color:#574434}
+.nav-overlay.open .nav-drawer-top{opacity:1;transition:opacity .5s .45s}.nav-overlay.open .nav-drawer-foot{opacity:1;transition:opacity .7s .9s}
+.nav-overlay.open .drawer-links a{opacity:1;transform:none;transition:opacity .6s calc(.35s + var(--i)*.065s),transform .8s calc(.35s + var(--i)*.065s) cubic-bezier(.2,.8,.2,1),color .25s}
+@media(prefers-reduced-motion:reduce){.stepping .stepped,.nav-overlay,.nav-overlay *,.nav-overlay.open .drawer-links a{transition:none!important}}
