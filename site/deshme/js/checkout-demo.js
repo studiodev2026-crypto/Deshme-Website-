@@ -19,7 +19,7 @@
   const seal = "<b class=\"sl\">d'</b>";
 
   /* [name, css, { art, body, init, set(progress), done, ok: seconds before the thank-you }] */
-  const LOOKS = [
+  const LOOKS = window.ckTops ? window.ckTops({ every, inr, okF, prog, goods, ship, tot, gold, q, qa, all, v: (k) => (V[k] || '').trim(), qty: () => qty, over: () => over }) : [
     ['A · Clean page', `
 .vA .art{position:relative;height:250px;background:linear-gradient(#FFFDF8,#F0DFBD);border-radius:0 0 32px 32px;display:flex;align-items:flex-end;justify-content:center;gap:22px;padding:20px}.vA .art .bot{height:100%;flex:none;animation:dropA 1s var(--e) both;filter:drop-shadow(0 10px 9px #5a37123d)}.vA .art div:last-child{padding-bottom:20px}.vA .art b{display:block;font:500 31px/1.05 var(--serif)}.vA .art strong{display:block;font-size:22px;margin-top:8px}.wide .vA .art{border-radius:22px;background:linear-gradient(#FFFDF8,#EBD7AE)}
 .vA .done .bot{animation:hop 1s var(--e) both}@keyframes dropA{from{transform:translateY(-80px);opacity:0}}@keyframes hop{40%{transform:translateY(-22px) rotate(-5deg)}}`,
@@ -61,7 +61,7 @@
   }
   function draw() {
     stop.forEach((f) => f()); stop = []; clearTimeout(auto); V = {}; qty = 1; pay = 'online'; st = 0; over = false; hands = calm; page.classList.remove('kb'); page.scrollTop = 0; document.body.classList.toggle('wide', page.clientWidth >= 900); $('pick').value = cur; const o = L();
-    page.innerHTML = `<div class="head"><img src="img/logo.png" alt="d'eshme"><span>${lock}Secure checkout</span></div><div class="v${'ABCDE'[cur]}"><main class="sc"><div class="rt"><div class="art">${o.art()}</div><div class="sum">${bill()}</div><div class="bar"><button class="go" id="go"></button><span class="nt2"></span></div></div><div class="bd">${o.body()}</div></main></div>`;
+    page.innerHTML = `<div class="head"><img src="img/logo.png" alt="d'eshme"><span>${lock}Secure checkout</span></div><div class="v${(window.ckTops ? 'T v' + (cur + 1) : 'ABCDE'[cur])}"><main class="sc"><div class="rt"><div class="art">${o.art()}</div><div class="sum">${bill()}</div><div class="bar"><button class="go" id="go"></button><span class="nt2"></span></div></div><div class="bd">${o.body()}</div></main></div>`;
     qa('.fl input[id]').forEach((i) => { const id = i.id.slice(2); i.oninput = () => { set(id, i.value); }; i.onfocus = () => { take(); if (matchMedia('(pointer:coarse)').matches) page.classList.add('kb'); }; i.onblur = () => page.classList.remove('kb'); });
     o.init?.(); paint(); auto = setTimeout(play, 1500);
   }
