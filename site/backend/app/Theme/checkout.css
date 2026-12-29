@@ -540,7 +540,7 @@ body.tmck-gel .ck-add{background:var(--grad);color:#ffe15a}
 
 /* ==================== the ivory and gold look (Dec 2026): same colours and letters as the shop. It comes last, so it wins.
    On phones the order sits in one row at the top; the golden line under it fills up with the form (--p, set in steps()). */
-@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/bodoni-text.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 :root{--or:#B9741D;--or2:#8E5B28;--or3:#8E5B28;--orsoft:#F6EBD3;--peach:#EADCC0;--cream:#FBF5EA;--ong:#FBF3E6;--ink:#2B2118;--mute:#5F4C3B;--bg:#FBF5EA;--card:#FFFDF8;--line:#EADCC0;--line2:#DCC79F;--warn:#F6EBD3;--green:#2F6B45;--gbg:#EDF1E2;--grad:linear-gradient(#2B2118,#2B2118);--shadow:none;--h:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--b:var(--h);--serif:"Deshme Text",Didot,"Bodoni MT",serif}
 body{font-size:16px;line-height:1.5}
 body:not(.tmck-gel){background:var(--bg)}

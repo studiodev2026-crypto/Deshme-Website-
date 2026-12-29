@@ -1,6 +1,6 @@
 /* Home page slider (js/hero-pour.js) and the scent finder beside its bottle. Loads after theme.css. */
 @font-face{font-family:"Deshme Display";src:url(../fonts/bodoni-display.woff2) format("woff2");font-weight:400 600;font-display:swap}
-@font-face{font-family:"Deshme Text";src:url(../fonts/bodoni-text.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 #hero{height:490vh}
 .pour{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dcc3ae;color:#1b120c;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pour.dk{color:#fbf3e6}
