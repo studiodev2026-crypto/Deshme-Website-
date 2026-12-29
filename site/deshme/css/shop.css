@@ -113,3 +113,21 @@ body:has(.sp){background:#FBF5EA}body:has(.sp) .parfs-header{background:#FBF5EA!
 .sp .sp-bar .sp-filter{flex:none;margin:0;height:50px;padding:0 18px}
 @media(max-width:420px){.sp-bar .sp-offer small{display:none}.sp .sp-bar .sp-filter{height:50px;padding:0 15px}}
 @media(min-width:900px){.sp-bar{margin:14px 0 28px}.sp-bar .sp-offer{flex:0 1 460px}.sp .sp-bar .sp-filter{margin-left:auto}}
+
+/* a little smaller everywhere */
+.sp .sp-by button{width:62px;gap:6px}
+.sp .sp-by button i{width:52px;height:52px;box-shadow:inset 0 0 0 1px #E5CF9F,0 0 0 2.500px #FBF5EA,0 0 0 3.500px #E8D6B4}
+.sp .sp-by button svg{width:19px;height:19px}
+.sp .sp-by b{font-size:10.5px}
+.sp .sp-by button.on i{box-shadow:0 0 0 2.500px #FBF5EA,0 0 0 4px #B9741D}
+.sp-by{gap:4px;padding-top:5px}
+.sp-bar{margin:8px 0 18px;gap:8px}
+.sp-bar .sp-offer{padding:6px 12px 6px 6px}.sp-bar .sp-offer-dot{width:30px;height:30px}.sp-bar .sp-offer-dot svg{width:16px;height:16px}
+.sp-bar .sp-offer b{font-size:13.5px}.sp-bar .sp-offer>svg{width:16px;height:16px}
+.sp .sp-bar .sp-filter{height:42px;padding:0 14px;font-size:13.5px}
+@media(min-width:900px){
+  .sp-by{gap:14px}.sp .sp-by button{width:72px}
+  .sp .sp-by button i{width:60px;height:60px}.sp .sp-by button svg{width:21px;height:21px}.sp .sp-by b{font-size:11.5px}
+  .sp-bar .sp-offer{flex:0 1 400px}
+}
+@media(max-width:899px){.sp-by{gap:9px}}
