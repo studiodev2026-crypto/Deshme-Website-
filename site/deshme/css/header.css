@@ -1,0 +1,56 @@
+/* Classic header: a thin announcement strip, a solid ivory bar (menu + search | logo | account, wishlist, bag)
+   and a centred row of links on wide screens. Loaded after every other stylesheet. */
+:root{--hc-bg:#FBF5EA;--hc-ink:#1b120c;--hc-line:#E6D7BC;--hc-gold:#BD7D3F;--hc-h:118px}
+.parfs-header.classic,.parfs-header.classic.scrolled,.parfs-header.classic.over-dark,.parfs-header.classic.scrolled.over-dark,
+body.on-dark-hero .parfs-header.classic,body.in-zoom .parfs-header.classic,body.in-zoom.hero-dk .parfs-header.classic,body.over-pine .parfs-header.classic{
+  position:fixed;top:0;left:0;right:0;z-index:900;pointer-events:auto;
+  background:var(--hc-bg)!important;color:var(--hc-ink)!important;filter:none!important;
+  border-bottom:1px solid var(--hc-line)!important;box-shadow:none;
+  transition:transform .35s ease,box-shadow .35s ease}
+.parfs-header.classic.scrolled{box-shadow:0 6px 24px -18px rgba(27,18,12,.45)}
+.parfs-header.classic .center-brand-link{color:var(--logo,#FF3131)!important}
+.parfs-header.classic .parfs-burger,.parfs-header.classic .hdr-icon,.parfs-header.classic .hdr-icon>svg,
+body.in-zoom.hero-dk .parfs-header.classic .parfs-burger,body.in-zoom.hero-dk .parfs-header.classic .hdr-icon,
+body.over-pine:not(.in-zoom) .parfs-header.classic .parfs-burger,body.over-pine:not(.in-zoom) .parfs-header.classic .hdr-icon{color:var(--hc-ink)!important;filter:none!important}
+.parfs-header.classic .parfs-burger span{background:var(--hc-ink)!important}
+
+.hc-announce{height:30px;display:flex;align-items:center;justify-content:center;background:var(--hc-ink);color:#F3E7D3;overflow:hidden;transition:height .35s ease}
+.hc-announce p{margin:0;font:500 10.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.parfs-header.classic.scrolled .hc-announce{height:0}
+
+.parfs-header.classic .parfs-hdr-inner{height:64px;padding:0 clamp(16px,3vw,44px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hc-left{display:flex;align-items:center;gap:6px;justify-self:start}
+.parfs-header.classic .parfs-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:0 9px}
+.parfs-header.classic .parfs-burger span{width:22px;height:1.4px;transition:width .25s}
+.parfs-header.classic .parfs-burger span:nth-child(2){width:15px}
+.parfs-header.classic .parfs-burger:hover span:nth-child(2){width:22px}
+.parfs-header.classic .header-svg{height:27px}
+.parfs-header.classic .hdr-nav-right{gap:4px}
+.parfs-header.classic .hdr-icon{width:40px;height:40px;border-radius:50%;transition:background .25s}
+.parfs-header.classic .hdr-icon:hover{opacity:1;transform:none;background:rgba(189,125,63,.12)}
+.parfs-header.classic .hdr-icon>svg{width:20px;height:20px;stroke-width:1.5}
+.parfs-header.classic .mini-dot{top:4px;right:3px;min-width:16px;height:16px;font-size:9.5px;background:var(--hc-gold);color:#fff}
+
+.hc-nav{display:flex;justify-content:center;gap:clamp(22px,3vw,44px);height:42px;align-items:center;border-top:1px solid var(--hc-line);transition:height .35s ease,opacity .25s}
+.hc-nav a{position:relative;font:600 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hc-ink);padding:6px 0}
+.hc-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hc-gold);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hc-nav a:hover::after,.hc-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.hc-nav a[aria-current="page"]{color:var(--hc-gold)}
+
+/* room for the header on every page */
+body{padding-top:var(--hc-h)}
+@media (max-width:900px){
+  :root{--hc-h:86px}
+  .hc-nav,.hc-acc{display:none!important}
+  .hc-announce{height:28px}.hc-announce p{font-size:9.5px;letter-spacing:.16em}
+  .parfs-header.classic .parfs-hdr-inner{height:58px;padding:0 8px}
+  .parfs-header.classic .header-svg{height:23px}
+  .parfs-header.classic .hdr-icon,.parfs-header.classic .parfs-burger{width:38px;height:38px}
+  .parfs-header.classic .hdr-nav-right{gap:0}
+}
+
+/* pages used to leave room for the old floating header themselves; the body now does it */
+main > .sp{padding-top:44px!important}
+main > .pp{padding-top:28px!important}
+main > .inner-top{padding-top:48px!important}
+@media (max-width:900px){main > .sp{padding-top:24px!important}main > .pp{padding-top:0!important}main > .inner-top{padding-top:28px!important}}
