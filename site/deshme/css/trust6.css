@@ -1,0 +1,25 @@
+/* Home: 6 reasons to trust d'eshme */
+.tr6{padding:64px clamp(18px,5vw,64px) 60px;background:#FBF5EA;color:#2B2118}
+.tr6-head{text-align:center;max-width:620px;margin:0 auto 34px}
+.tr6-title{font:500 clamp(28px,3.4vw,42px)/1.1 var(--font-serif);margin:10px 0 0;color:#2B2118;letter-spacing:-.01em}
+.tr6-sub{margin:10px 0 0;font-size:15px;color:#6B5643}
+.tr6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:0 auto}
+.tr6-card{position:relative;display:flex;flex-direction:column;padding:26px 24px 22px;border-radius:22px;background:#FFFDF8;border:1px solid #EADCC0;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
+.tr6-card:hover{transform:translateY(-4px);border-color:#D9B97E;box-shadow:0 22px 40px -28px rgba(90,55,18,.45)}
+.tr6-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;margin-bottom:18px;color:#8E5B28;background:linear-gradient(150deg,#FFF8EA,#F1DDB5);box-shadow:inset 0 0 0 1px #E7CF9F}
+.tr6-card h3{font:500 21px/1.2 var(--font-serif);margin:0 0 8px;color:#2B2118}
+.tr6-card p{margin:0;font-size:14px;line-height:1.55;color:#6B5643}
+.tr6-card a{margin-top:14px;align-self:flex-start;font-size:13px;font-weight:600;color:#8E5B28;text-decoration:none;border-bottom:1px solid #D9B97E;padding-bottom:1px}
+.tr6-card a:hover{color:#2B2118;border-color:#2B2118}
+.tr6-card:first-child{background:linear-gradient(150deg,#2B2118,#45331F);border-color:#2B2118}
+.tr6-card:first-child h3{color:#FBF3E6}.tr6-card:first-child p{color:#D9C6A6}.tr6-card:first-child .tr6-ic{background:#C8944F;color:#2B2118;box-shadow:none}
+.tr6-card:first-child a{color:#E9C98F;border-color:#8E6A3A}.tr6-card:first-child a:hover{color:#fff;border-color:#fff}
+@media(max-width:900px){.tr6-grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:560px){
+  .tr6{padding:48px 16px 44px}.tr6-head{margin-bottom:24px}.tr6-sub{font-size:14px}
+  .tr6-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .tr6-card{padding:16px 14px 15px;border-radius:18px}
+  .tr6-card:first-child,.tr6-card:last-child{grid-column:1/-1}
+  .tr6-ic{width:40px;height:40px;border-radius:12px;margin-bottom:12px}.tr6-ic svg{width:20px;height:20px}
+  .tr6-card h3{font-size:16.5px;margin-bottom:5px}.tr6-card p{font-size:12.5px;line-height:1.5}.tr6-card a{font-size:12px;margin-top:10px}
+}
