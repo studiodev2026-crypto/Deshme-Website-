@@ -76,7 +76,7 @@
     const tiles = [...WHO.map(([k, t]) => ['who', k, t, count((p) => facts(p).who.includes(k))]), ['last', '1', 'Long lasting', count((p) => facts(p).last)],
       ...OCC.map(([k, t]) => ['occ', k, t, count((p) => facts(p).occ.includes(k))])].filter((x) => x[3]);
     const isOn = ([g, k]) => (g === 'last' ? f.last : f[g] === k);
-    $('by').innerHTML = tiles.length > 1 ? tiles.map((x) => `<button type="button" class="by-${x[1] === '1' ? 'last' : x[1]}${isOn(x) ? ' on' : ''}" aria-pressed="${isOn(x)}" data-by="${x[0]}" data-k="${x[1]}">${ico(x[1] === '1' ? 'last' : x[1])}<b>${x[2]}</b><small>${x[3]} perfume${x[3] > 1 ? 's' : ''}</small></button>`).join('') : '';
+    $('by').innerHTML = tiles.length > 1 ? tiles.map((x) => `<button type="button" class="by-${x[1] === '1' ? 'last' : x[1]}${isOn(x) ? ' on' : ''}" aria-pressed="${isOn(x)}" data-by="${x[0]}" data-k="${x[1]}"><i>${ico(x[1] === '1' ? 'last' : x[1])}</i><b>${x[2].replace(' & ', ' &amp; ')}</b><small>${x[3]} perfume${x[3] > 1 ? 's' : ''}</small></button>`).join('') : '';
     const whos = WHO.filter(([k]) => count((p) => facts(p).who.includes(k))), occs = OCC.filter(([k]) => count((p) => facts(p).occ.includes(k)));
     $('whoSet').hidden = !whos.length; $('whos').innerHTML = whos.map(([k, t]) => opt(`data-by="who" data-k="${k}"`, f.who === k, t)).join('');
     $('occSet').hidden = !occs.length; $('occs').innerHTML = occs.map(([k, t]) => opt(`data-by="occ" data-k="${k}"`, f.occ === k, t)).join('');
