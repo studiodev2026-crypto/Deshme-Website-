@@ -90,3 +90,26 @@ body:has(.sp){background:#FBF5EA}body:has(.sp) .parfs-header{background:#FBF5EA!
 .sp-row{min-height:40px;padding-top:8px}
 .sp .sp-by b{white-space:nowrap}
 @media(min-width:900px){.sp-offer{max-width:520px;margin:16px 0 26px}}
+
+/* no big title: the highlighted story says what is shown */
+.sp-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp-by{margin-top:6px}
+/* stories on computers too, a little bigger */
+@media(min-width:900px){
+  .sp-by{flex-wrap:nowrap;overflow-x:auto;gap:18px;margin:10px 0 4px;padding:8px 4px 6px}
+  .sp .sp-by button{flex:none;width:86px;height:auto;flex-direction:column;gap:9px;padding:0;border-radius:0;background:none!important;box-shadow:none!important}
+  .sp .sp-by button i{width:74px;height:74px;box-shadow:inset 0 0 0 1px #E5CF9F,0 0 0 3px #FBF5EA,0 0 0 4px #E8D6B4}.sp .sp-by button svg{width:24px;height:24px}
+  .sp .sp-by b{font-size:12.5px}
+  .sp .sp-by button.on i{background:var(--ink);box-shadow:0 0 0 3px #FBF5EA,0 0 0 5px #B9741D}.sp .sp-by button.on b{color:var(--gold)}
+}
+.sp-by .by-all{--t:linear-gradient(150deg,#FFFDF8,#EFE3CC)}
+/* WhatsApp offers (always green) and the filter side by side */
+.sp-bar{display:flex;align-items:center;gap:10px;margin:12px 0 22px}
+.sp-bar .sp-offer{flex:1;min-width:0;margin:0;padding:8px 14px 8px 8px;border-radius:99px;background:#1F8F4E;color:#fff;box-shadow:0 10px 22px -16px #0d5a2e}
+.sp-bar .sp-offer:hover{background:#1A7F45}
+.sp-bar .sp-offer-dot{width:34px;height:34px;background:#fff;color:#1F8F4E}
+.sp-bar .sp-offer b{font:600 15px/1.2 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:0}.sp-bar .sp-offer small{color:#D7F2E1;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-bar .sp-offer>svg{color:#fff}.sp-bar .sp-offer-dot svg{color:#1F8F4E}
+.sp .sp-bar .sp-filter{flex:none;margin:0;height:50px;padding:0 18px}
+@media(max-width:420px){.sp-bar .sp-offer small{display:none}.sp .sp-bar .sp-filter{height:50px;padding:0 15px}}
+@media(min-width:900px){.sp-bar{margin:14px 0 28px}.sp-bar .sp-offer{flex:0 1 460px}.sp .sp-bar .sp-filter{margin-left:auto}}
