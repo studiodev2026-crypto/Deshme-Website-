@@ -575,7 +575,7 @@ body:not(.tmck-gel){background:var(--bg)}
 .ck-segs i.on,.ck-segs i.nx{background:var(--or)}
 
 /* the form */
-.ck-f{margin-bottom:10px}.ck-f,.ck-sh{scroll-margin-top:120px}
+.ck-f{margin-bottom:10px}.ck-f,.ck-sh{scroll-margin-top:20px}
 .ck-in{height:58px;border:1px solid var(--line2);border-radius:16px;background:var(--card);padding:21px 42px 5px 16px;font-size:16px;font-weight:600}
 textarea.ck-in{display:block;height:auto;min-height:78px;padding-top:25px}
 .ck-in:hover{border-color:var(--or)}.ck-in:focus{background:var(--card);border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
@@ -621,8 +621,8 @@ textarea.ck-in{display:block;height:auto;min-height:78px;padding-top:25px}
 
 @media(max-width:919px){
   .ck-wrap{max-width:560px;padding:0 20px 150px;gap:26px}
-  .ck-sum{position:sticky;top:0;z-index:20;margin:0 -20px;padding:12px 20px 16px;background:var(--card)}
-  .ck-sum.open{position:relative}.ck-sum .ck-sumb{display:none}.ck-sum.open .ck-sumb{display:block;margin-top:14px;padding:0;border:0}.ck-sumb .ck-line:first-child{border-top:1px solid var(--line);padding-top:14px}
+  .ck-sum{position:relative;margin:0 -20px;padding:12px 20px 16px;background:var(--card)}
+  .ck-sum .ck-sumb{display:none}.ck-sum.open .ck-sumb{display:block;margin-top:14px;padding:0;border:0}.ck-sumb .ck-line:first-child{border-top:1px solid var(--line);padding-top:14px}
   .ck-ok{margin-top:10px}.ck-areas>span{display:none}.ck-bar .ck-small{font-size:14px;margin-top:5px}.ck-toast{bottom:112px}
   .ck-gift{padding:14px;border-radius:20px}.ck-p-t .ck-tag{margin-left:0}.ck-p-t>span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}#notice .ck-warn{margin:0!important;border-radius:0;padding:12px 20px}
 }
