@@ -54,8 +54,8 @@
   function card(p, i) {
     const v = D.mainVariant(p), off = D.offPct(v), ok = D.inStock(p), on = D.wished(p.handle), sc = D.scentsOf(p).slice(0, 3).join(', '), fx = facts(p), who = { her: 'For her', him: 'For him', unisex: 'Unisex' }[fx.who[0]];
     const tag = !ok ? '<span class="sp-tag out">Sold out</span>' : off ? `<span class="sp-tag off">${off}% off</span>` : p.tags.some((t) => /^new$/i.test(t)) ? '<span class="sp-tag">New</span>' : '';
-    return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}</span>
-      <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${[!ok || off ? tag : '', who, fx.last && 'Long lasting'].filter(Boolean).join(' · ')}</p>
+    return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}${who ? `<span class="sp-who who-${fx.who[0]}" style="--d:${(i % 4) * .35}s"><i>${ico(fx.who[0])}</i><span class="sp-flip"><b>${who}</b><b>${[fx.last && 'Long lasting', D.scentsOf(p)[0]].filter(Boolean)[0] || who}</b></span></span>` : ''}</span>
+      <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${!ok || off ? tag : ''}</p>
       <div class="sp-row"><b>${inr(v.price)}${off ? `<s>${inr(v.compare)}</s>` : ''}</b>${p.soon ? `<a class="sp-wa" href="${D.orderLink(p)}" target="_blank" rel="noopener">WhatsApp</a>` : ok ? `<button type="button" class="sp-add" data-put="${v.id}" aria-label="Add ${esc(p.title)} to bag">+</button>` : ''}</div>
       <button type="button" class="p-heart ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" aria-pressed="${on}" aria-label="Save ${esc(p.title)}">${on ? '♥' : '♡'}</button></article>`;
   }
@@ -75,9 +75,9 @@
     $('chips').innerHTML = scents.length ? opt('data-scent=""', !f.scent, 'All') + scents.map((s) => opt(`data-scent="${s}"`, f.scent === s, s)).join('') : '';
 
     const count = (fn) => all.filter(fn).length;
-    const tiles = [['all', 'all', 'All', all.length], ...WHO.map(([k, t]) => ['who', k, t, count((p) => facts(p).who.includes(k))]), ['last', '1', 'Long lasting', count((p) => facts(p).last)],
+    const tiles = [['all', 'all', 'All', all.length], ['last', '1', 'Long lasting', count((p) => facts(p).last)],
       ...OCC.map(([k, t]) => ['occ', k, t, count((p) => facts(p).occ.includes(k))])].filter((x) => x[3]);
-    const isOn = ([g, k]) => (g === 'all' ? !f.who && !f.occ && !f.last : g === 'last' ? f.last : f[g] === k);
+    const isOn = ([g, k]) => (g === 'all' ? !f.occ && !f.last : g === 'last' ? f.last : f[g] === k);
     $('by').innerHTML = tiles.length > 1 ? tiles.map((x) => `<button type="button" class="by-${x[1] === '1' ? 'last' : x[1]}${isOn(x) ? ' on' : ''}" aria-pressed="${isOn(x)}" data-by="${x[0]}" data-k="${x[1]}"><i>${ico(x[1] === '1' ? 'last' : x[1])}</i><b>${x[2].replace(' & ', ' &amp; ')}</b><small>${x[3]} perfume${x[3] > 1 ? 's' : ''}</small></button>`).join('') : '';
     const whos = WHO.filter(([k]) => count((p) => facts(p).who.includes(k))), occs = OCC.filter(([k]) => count((p) => facts(p).occ.includes(k)));
     $('whoSet').hidden = !whos.length; $('whos').innerHTML = whos.map(([k, t]) => opt(`data-by="who" data-k="${k}"`, f.who === k, t)).join('');

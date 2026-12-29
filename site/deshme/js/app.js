@@ -232,7 +232,7 @@
     const links = menu.flatMap(({ t, u }) => (u === '#collections' ? (DATA?.collections || []).slice(0, 4).map((c) => ['/collections/' + c.handle, c.title]) : [[u === '#track' ? TRACK : u, t]]));
     const nav = $('hcNav');
     if (nav) {
-      const top = [['/', 'Home'], ['/collections/all', 'Shop all'], ['/collections/all?for=her', 'For her'], ['/collections/all?for=him', 'For him'], ['/collections/all?for=unisex', 'Unisex'], ['/pages/about', 'Our story'], ['/pages/contact', 'Contact']];
+      const top = [['/', 'Home'], ['/collections/all?for=her', 'For her'], ['/collections/all?for=him', 'For him'], ['/collections/all?for=unisex', 'Unisex'], ['/pages/contact', 'Contact']];
       const here = location.pathname + location.search;
       nav.innerHTML = top.map(([h, t]) => `<a href="${esc(h)}"${h === here ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
     }
