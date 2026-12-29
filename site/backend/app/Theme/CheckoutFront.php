@@ -204,11 +204,11 @@ final class CheckoutFront
         $hide = $which === 'thanks' ? '<script>try{var q=new URLSearchParams(location.search),k=q.get("t");if(k){sessionStorage.setItem("tmck_t",k);history.replaceState(null,"","/checkout/thank-you")}}catch(e){}</script>' : '';
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8">' . $hide
             . '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-            . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F3EEE8">'
+            . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#FBF5EA">'
             . '<title>' . htmlspecialchars($title . ' - ' . self::BRAND) . '</title>'
-            . '<link rel="preload" href="/cdn/fonts/figtree_n4.woff2" as="font" type="font/woff2" crossorigin>'
-            . '<link rel="preload" href="/cdn/fonts/figtree_n7.woff2" as="font" type="font/woff2" crossorigin>'
-            . '<link rel="preload" href="/cdn/fonts/fredoka_n6.woff2" as="font" type="font/woff2" crossorigin>'
+            . '<link rel="preload" href="/deshme/fonts/bodoni-text.woff2" as="font" type="font/woff2" crossorigin>'
+            . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">'
             . \App\Services\Favicon::tags() . '<link rel="stylesheet" href="/tm-checkout/css?v=' . $v . '">' . PixelFront::tags() . (Front::isAdmin() ? '' : GaFront::tags()) . '</head>'
             . '<body class="tmck-' . $which . '"><div id="tmck"><div class="tmck-boot"><i></i>Loading your checkout...</div></div>'
             . '<noscript><p style="padding:24px;font-family:sans-serif">Please turn on JavaScript to checkout.</p></noscript>'
