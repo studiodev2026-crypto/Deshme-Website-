@@ -155,3 +155,24 @@ body:has(.sp){background:#FBF5EA}body:has(.sp) .parfs-header{background:#FBF5EA!
 main > .sp{padding-top:6px!important}
 .sp-by{margin-top:0!important}
 @media(min-width:900px){main > .sp{padding-top:16px!important}}
+
+/* price and add button: smaller, with a modern touch */
+.sp-row{min-height:34px;padding-top:6px;align-items:center}
+.sp-row b{font:600 15.500px/1.1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:-.01em;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+.sp-row s{display:inline;font-size:11.500px;font-weight:500;color:#9A8670}
+.sp .sp-add{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:0;width:auto;min-width:32px;height:32px;padding:0 9px;border-radius:99px;font-size:17px;font-weight:300;line-height:1;background:var(--ink);color:#FBF3E6;
+  transition:background .3s,transform .25s cubic-bezier(.3,1.6,.5,1),padding .35s var(--e),gap .35s var(--e),box-shadow .3s}
+.sp .sp-add::after{content:"Add";max-width:0;overflow:hidden;font:600 12px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.04em;white-space:nowrap;transition:max-width .35s var(--e)}
+.sp .sp-add:active{transform:scale(.86)}
+.sp .sp-add.done{background:#1F8F4E;animation:addPop .5s cubic-bezier(.3,1.6,.5,1)}
+.sp .sp-add.done::after{content:"Added";max-width:60px}.sp .sp-add.done{gap:5px;padding:0 12px}
+@keyframes addPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(hover:hover){
+  .sp-card:hover .sp-add{gap:5px;padding:0 13px;box-shadow:0 8px 18px -10px rgba(43,33,24,.6)}
+  .sp-card:hover .sp-add::after{max-width:40px}
+  .sp .sp-add:hover{background:#000}
+}
+.sp-row .sp-wa{height:32px;padding:0 12px;font-size:12px;font-weight:600}
+@media(max-width:560px){.sp-row b{font-size:14.500px}.sp .sp-add{min-width:30px;height:30px;font-size:16px}}
+.sp .sp-card .sp-add.done,.sp .sp-card:hover .sp-add.done{background:#1F8F4E;gap:0;padding:0 9px}
+.sp .sp-card .sp-add.done::after{content:"";max-width:0}
