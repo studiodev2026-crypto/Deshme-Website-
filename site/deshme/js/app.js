@@ -232,8 +232,9 @@
     const links = menu.flatMap(({ t, u }) => (u === '#collections' ? (DATA?.collections || []).slice(0, 4).map((c) => ['/collections/' + c.handle, c.title]) : [[u === '#track' ? TRACK : u, t]]));
     const nav = $('hcNav');
     if (nav) {
-      const top = [['/', 'Home'], ['/collections/all', 'Shop all']].concat((DATA?.collections || []).slice(0, 3).map((c) => ['/collections/' + c.handle, c.title]), [['/pages/about', 'Our story'], ['/pages/contact', 'Contact']]);
-      nav.innerHTML = top.map(([h, t]) => `<a href="${esc(h)}"${h === location.pathname ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+      const top = [['/', 'Home'], ['/collections/all', 'Shop all'], ['/collections/all?for=her', 'For her'], ['/collections/all?for=him', 'For him'], ['/collections/all?for=unisex', 'Unisex'], ['/pages/about', 'Our story'], ['/pages/contact', 'Contact']];
+      const here = location.pathname + location.search;
+      nav.innerHTML = top.map(([h, t]) => `<a href="${esc(h)}"${h === here ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
     }
     $('menuLinks').innerHTML = links.map(([h, t], i) => `<a href="${esc(h)}"${h === location.pathname ? ' aria-current="page"' : ''}${/^https:/.test(h) ? ' target="_blank" rel="noopener"' : ''} style="--i:${i}">${esc(t)}</a>`).join('');
   }

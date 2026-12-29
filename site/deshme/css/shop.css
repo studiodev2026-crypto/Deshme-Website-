@@ -40,3 +40,17 @@ body:has(.sp){background:#FBF5EA}body:has(.sp) .parfs-header{background:#FBF5EA!
 @media(min-width:1000px){.sp-grid{grid-template-columns:repeat(4,1fr);gap:38px 20px}.sp-help{grid-column:span var(--c,4);margin-top:0}}
 @media(hover:hover){.sp-card:hover .sp-pic img{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.sp *,.sp-sheet,.sp-sheet *,.sp-sheet:before{animation:none!important;transition-duration:.01s!important}}
+
+/* Shop by: who it is for, how long it lasts, when to wear it */
+.sp-by{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:18px -18px 2px;padding:2px 18px 6px;scroll-snap-type:x proximity}.sp-by::-webkit-scrollbar{display:none}.sp-by:empty{display:none}
+.sp .sp-by button{flex:none;scroll-snap-align:start;width:132px;min-height:118px;padding:14px 14px 12px;border-radius:20px;text-align:left;display:flex;flex-direction:column;gap:3px;background:var(--t,#FFFDF8);box-shadow:inset 0 0 0 1px #E8D6B4;transition:transform .35s var(--e),box-shadow .3s,background .3s,color .3s}
+.sp .sp-by button svg{color:var(--gold);margin-bottom:auto;padding-bottom:12px;box-sizing:content-box}
+.sp .sp-by b{font:500 19px/1.1 var(--serif);letter-spacing:0}.sp .sp-by small{font-size:12.5px;color:var(--low)}
+.sp .sp-by button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #D4B47A,0 12px 22px -16px #5a3712}
+.sp .sp-by button.on{background:var(--ink);color:#FBF3E6;box-shadow:none}.sp .sp-by button.on svg,.sp .sp-by button.on small{color:#E9C98F}
+.sp-by .by-her{--t:linear-gradient(150deg,#FFF6F2,#F6DCD3)}.sp-by .by-him{--t:linear-gradient(150deg,#F4F6F7,#D9E0E3)}.sp-by .by-unisex{--t:linear-gradient(150deg,#FBF6EC,#EADFCB)}
+.sp-by .by-last{--t:linear-gradient(150deg,#FFF8E8,#F1D9A6)}.sp-by .by-daily{--t:linear-gradient(150deg,#F7FAF2,#DDE8CF)}.sp-by .by-party{--t:linear-gradient(150deg,#F5F0F7,#DCCFE3)}
+.sp-by .by-date{--t:linear-gradient(150deg,#FFF3F3,#F3D0D2)}.sp-by .by-festive{--t:linear-gradient(150deg,#FFF7EC,#F2D7B5)}.sp-by .by-gift{--t:linear-gradient(150deg,#FBF6EE,#E8DCCB)}
+.sp-card p.sp-meta{margin-top:2px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--gold)}.sp-card p.sp-meta:empty{display:none}
+.sp-box label[hidden]{display:none}
+@media(min-width:900px){.sp-by{margin:22px -40px 4px;padding:2px 40px 8px;gap:14px}.sp .sp-by button{width:auto;flex:1 0 128px;min-height:128px}}
