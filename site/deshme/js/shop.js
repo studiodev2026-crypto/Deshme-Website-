@@ -6,8 +6,8 @@
   /* Who it is for, when to wear it, and how long it lasts. Tags set in Admin > Products decide ("For him", "Party",
      "Long lasting", "8 hours"); a perfume without such tags is placed by its scent family. */
   const WHO = [['her', 'For her', /\b(for )?(her|women|woman|female|ladies)\b/i], ['him', 'For him', /\b(for )?(him|men|man|male|gents)\b/i], ['unisex', 'Unisex', /\bunisex\b/i]];
-  const OCC = [['daily', 'Daily & office', /\b(daily|office|work|everyday|day ?time|college)\b/i, ['Citrus', 'Fresh']], ['party', 'Party & night', /\b(party|night|evening|club)\b/i, ['Woody', 'Spicy']],
-    ['date', 'Date night', /\b(date|romantic|romance)\b/i, ['Sweet', 'Fruity', 'Floral']], ['festive', 'Wedding & festive', /\b(wedding|festive|festival|diwali|eid|shaadi)\b/i, ['Woody', 'Floral', 'Spicy']], ['gift', 'Gifting', /\bgift/i, []]];
+  const OCC = [['daily', 'Daily wear', /\b(daily|office|work|everyday|day ?time|college)\b/i, ['Citrus', 'Fresh']], ['party', 'Party', /\b(party|night|evening|club)\b/i, ['Woody', 'Spicy']],
+    ['date', 'Date night', /\b(date|romantic|romance)\b/i, ['Sweet', 'Fruity', 'Floral']], ['festive', 'Festive', /\b(wedding|festive|festival|diwali|eid|shaadi)\b/i, ['Woody', 'Floral', 'Spicy']], ['gift', 'Gifting', /\bgift/i, []]];
   const LAST = /long[ -]?lasting|\b(\d{1,2}) ?\+? ?(hours?|hrs?)\b|extrait|\bparfum\b|eau de parfum|\bedp\b/i;
   const words = (p) => [...p.tags, ...p.collections, p.type || ''].join(' | ');
   const whoOf = (p) => {
@@ -37,6 +37,7 @@
   const sheet = document.createElement('div'); sheet.className = 'sp-sheet'; sheet.inert = true;
   sheet.innerHTML = `<div class="sp-box" role="dialog" aria-modal="true" aria-label="Filter"><header><h2>Filter</h2><button type="button" data-shut aria-label="Close filter">✕</button></header>
     <fieldset><legend>Sort by</legend><div class="sp-opts" id="sorts"></div></fieldset>
+    <fieldset id="scentSet"><legend>Scent</legend><div class="sp-opts" id="scents"></div></fieldset>
     <fieldset id="whoSet"><legend>For</legend><div class="sp-opts" id="whos"></div></fieldset>
     <fieldset id="occSet"><legend>Occasion</legend><div class="sp-opts" id="occs"></div></fieldset>
     <fieldset id="colSet"><legend>Collection</legend><div class="sp-opts" id="cols"></div></fieldset>
@@ -54,7 +55,7 @@
     const v = D.mainVariant(p), off = D.offPct(v), ok = D.inStock(p), on = D.wished(p.handle), sc = D.scentsOf(p).slice(0, 3).join(', '), fx = facts(p), who = { her: 'For her', him: 'For him', unisex: 'Unisex' }[fx.who[0]];
     const tag = !ok ? '<span class="sp-tag out">Sold out</span>' : off ? `<span class="sp-tag off">${off}% off</span>` : p.tags.some((t) => /^new$/i.test(t)) ? '<span class="sp-tag">New</span>' : '';
     return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}</span>
-      <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p>${[tag, esc(v.title), sc].filter(Boolean).join(' · ')}</p><p class="sp-meta">${[who, fx.last && 'Long lasting'].filter(Boolean).join(' · ')}</p>
+      <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${[!ok || off ? tag : '', who, fx.last && 'Long lasting'].filter(Boolean).join(' · ')}</p>
       <div class="sp-row"><b>${inr(v.price)}${off ? `<s>${inr(v.compare)}</s>` : ''}</b>${p.soon ? `<a class="sp-wa" href="${D.orderLink(p)}" target="_blank" rel="noopener">WhatsApp</a>` : ok ? `<button type="button" class="sp-add" data-put="${v.id}" aria-label="Add ${esc(p.title)} to bag">+</button>` : ''}</div>
       <button type="button" class="p-heart ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" aria-pressed="${on}" aria-label="Save ${esc(p.title)}">${on ? '♥' : '♡'}</button></article>`;
   }
@@ -68,8 +69,9 @@
     }
     const named = { her: 'Perfumes for her', him: 'Perfumes for him', unisex: 'Unisex perfumes' }[f.who] || (f.occ && (OCC.find((x) => x[0] === f.occ) || [])[1] + ' perfumes') || (f.last && 'Long lasting perfumes');
     const title = f.saved ? 'Your wishlist' : f.cat === 'all' ? named || '' : D.colTitle(f.cat) || 'Perfumes';
-    $('title').textContent = title || 'Our perfumes'; document.title = (title || 'Shop perfumes') + " | d'eshme"; $('filterBtn').hidden = false;
+    $('title').textContent = title || 'The collection'; document.title = (title || 'Shop perfumes') + " | d'eshme"; $('filterBtn').hidden = false;
     const scents = D.SCENTS.map((s) => s[0]).filter((s) => all.some((p) => D.scentsOf(p).includes(s)));
+    $('scentSet').hidden = !scents.length; $('scents').innerHTML = scents.map((s) => opt(`data-scent="${s}"`, f.scent === s, s)).join('');
     $('chips').innerHTML = scents.length ? opt('data-scent=""', !f.scent, 'All') + scents.map((s) => opt(`data-scent="${s}"`, f.scent === s, s)).join('') : '';
 
     const count = (fn) => all.filter(fn).length;
@@ -94,7 +96,7 @@
       && (!word || [p.title, p.short, p.type, ...p.tags, ...D.scentsOf(p)].join(' ').toLowerCase().includes(word)));
     const by = { low: (a, b) => price(a) - price(b), high: (a, b) => price(b) - price(a), new: (a, b) => b.created.localeCompare(a.created), rating: (a, b) => (b.rating || 0) - (a.rating || 0), featured: (a, b) => b.sold - a.sold };
     list.sort(by[f.sort]);
-    const used = !!f.who + !!f.occ + f.last + f.sizes.length + (top < high) + f.stock + f.saved + (f.cat !== 'all') + (f.sort !== 'featured'), n = list.length;
+    const used = !!f.scent + !!f.who + !!f.occ + f.last + f.sizes.length + (top < high) + f.stock + f.saved + (f.cat !== 'all') + (f.sort !== 'featured'), n = list.length;
     $('filterBtn').lastElementChild.textContent = used ? `Filter (${used})` : 'Filter'; $('count').textContent = n; $('count').setAttribute('aria-label', `${n} perfumes`); $('showBtn').textContent = n ? `Show ${n} perfume${n > 1 ? 's' : ''}` : 'Nothing matches';
     grid.classList.toggle('quiet', !!quiet || D.calm);
     grid.innerHTML = n ? list.map(card).join('') + `<aside class="sp-help" style="--c:${n % 4 && n % 4 < 3 ? 4 - n % 4 : 4}"><div><h2>Not sure which one?</h2><p>Tell us what you like and we will suggest a scent.</p></div><a href="${D.waLink("Hello d'eshme! Please help me choose a scent.")}" target="_blank" rel="noopener">Ask on WhatsApp</a></aside>`
@@ -105,7 +107,7 @@
   }
 
   const go = () => { const u = new URLSearchParams(); if (f.saved) u.set('saved', '1'); if (f.who) u.set('for', f.who); if (f.occ) u.set('occasion', f.occ); if (f.last) u.set('lasting', '1'); history.pushState(null, '', '/collections/' + f.cat + (u.size ? '?' + u : '')); const here = location.pathname + location.search; document.querySelectorAll('#hcNav a').forEach((x) => x.toggleAttribute('aria-current', x.getAttribute('href') === here)); };
-  const toTop = () => { const g = $('grid').getBoundingClientRect().top, h = $('chips').getBoundingClientRect().bottom; if (g < h - 4) scrollBy({ top: g - h, behavior: 'instant' }); };      // start at the first card, not in the middle of the new list
+  const toTop = () => { const g = $('grid').getBoundingClientRect().top, h = $('siteHeader').getBoundingClientRect().bottom + 8; if (g < h - 4) scrollBy({ top: g - h, behavior: 'instant' }); };      // start at the first card, not in the middle of the new list
   const find = (on) => { $('find').hidden = !on; if (on) $('findInput').focus(); else if (f.q) { f.q = $('findInput').value = ''; render(); } };
   function click(e) {
     const b = e.target.closest('[data-by],[data-scent],[data-sort],[data-cat],[data-size],[data-clear],[data-shut],[data-put]'); if (!b) return;
@@ -124,7 +126,7 @@
     else { Object.assign(f, NONE, { sort: 'featured' }); $('findInput').value = ''; $('find').hidden = true; go(); }
     const x = $('chips').scrollLeft; render(); $('chips').scrollLeft = 'clear' in d ? 0 : x;
     const el = again ? document.querySelector(again) : null; el?.focus({ preventScroll: true });       // the buttons were drawn again
-    if ('scent' in d) { toTop(); const c = $('chips'), r = el.getBoundingClientRect(); c.scrollBy({ left: r.left + r.width / 2 - c.clientWidth / 2, behavior: D.calm ? 'auto' : 'smooth' }); }
+    
   }
   root.addEventListener('click', click); sheet.addEventListener('click', (e) => { if (e.target === sheet) open(false); else click(e); });
   sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
@@ -139,5 +141,6 @@
   addEventListener('popstate', () => { fromPath(); const u = new URLSearchParams(location.search); Object.assign(f, { saved: u.get('saved') === '1', who: u.get('for') || '', occ: u.get('occasion') || '', last: u.get('lasting') === '1' }); render(); });
   const measure = () => root.style.setProperty('--hh', $('siteHeader').offsetHeight + 'px'); measure(); addEventListener('resize', measure);
   fromPath(); if (f.q) { $('findInput').value = f.q; $('find').hidden = false; } if (qs.get('focus') === 'search') find(true);
+  $('offer').href = D.waLink("Hi d'eshme! Please send me today's offers.");
   D.load().then((d) => { data = d; render(); });
 })();
