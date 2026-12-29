@@ -47,7 +47,7 @@
   function burst() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
     var c = document.createElement('div'); c.className = 'conf'; c.setAttribute('aria-hidden', 'true');
-    var col = ['#C4A47C', '#FFD23F', '#0E8A4A', '#80603A', '#FF9EC4', '#2B2622'];
+    var col = ['#C08C43', '#E8BD6C', '#F6EBD3', '#8E5B28', '#E2B25E', '#2B2118'];
     for (var i = 0; i < 70; i++) {
       var p = document.createElement('i'); if (i % 3 === 0) { p.className = 'c'; }
       p.style.left = Math.random() * 100 + '%'; p.style.background = col[i % col.length];
@@ -73,32 +73,9 @@
   };
   var STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Delhi', 'Jammu & Kashmir', 'Ladakh', 'Chandigarh', 'Puducherry', 'Andaman & Nicobar Islands', 'Dadra & Nagar Haveli and Daman & Diu', 'Lakshadweep'];
 
-  // the moving strip at the top: the website offers (Admin > Discounts > Bundle deals) + our promises
-  function ticker() {
-    var it = (D.offers && D.offers.items) || [], parts = [];
-    if (D.gel) {      // a shower gel cart: the gel deals, not the perfume combos
-      var G = D.gel_deal || {};
-      it = [];
-      parts.push('<span>🫧 <b>Any ' + esc(G.count || '3') + ' Shower Gels</b> for <b>₹' + esc(G.price || '999') + '</b></span>', '<span>🧴 <b>Shower gel + Perfume</b> combo <b>₹' + esc(G.combo || '2,099') + '</b></span>');
-    }
-    it.forEach(function (o) { parts.push('<span>🔥 <b>' + o.count + ' × ' + o.size + 'ml</b> for <b>₹' + Number(o.price).toLocaleString('en-IN') + '</b>' + (o.was ? ' <s>₹' + Number(o.was).toLocaleString('en-IN') + '</s>' : '') + '</span>'); });
-    var sf = (D.state && D.state.ship) || { fee: 0, from: 0 };
-    parts.push(sf.fee > 0 ? '<span>🚚 <b>Free shipping</b> above ' + money(sf.from) + '</span>' : '<span>🚚 <b>Free shipping</b> on every order</span>', '<span>🔒 100% <b>secure payment</b></span>', '<span>🎁 Gift-ready packing</span>');
-    var row = parts.join('');
-    return '<div class="ck-tick" aria-label="Offers"><div class="ck-tick-in">' + row + row + '</div></div>';
-  }
-  function header(on) {
-    var h = '';
-    if (D.state && D.state.test_mode) { h += '<div class="ck-test">TEST PAYMENTS – no real money is taken</div>'; }
-    h += ticker();
-    var st = [['Cart', ''], ['Details', ''], ['Payment', ''], ['Done', '']], cur = on === 3 ? 3 : 1;
-    var steps = st.map(function (x, i) {
-      var cls = i < cur ? 'done' : (i === cur ? 'on' : ''), dot = '<i>' + (i < cur ? '✓' : (i + 1)) + '</i><span>' + x[0] + '</span>';
-      return (i ? '<li class="bar' + (i <= cur ? ' done' : '') + '" aria-hidden="true"></li>' : '') + '<li class="' + cls + '"' + (i === cur ? ' aria-current="step"' : '') + '>' + (x[1] && i < cur ? '<a href="' + x[1] + '">' + dot + '</a>' : dot) + '</li>';
-    }).join('');
-    h += '<header class="ck-top"><div class="ck-top-in"><a class="ck-logo" href="/" aria-label="' + esc(D.brand) + '">' + (D.logo ? '<img src="' + esc(D.logo) + '" alt="' + esc(D.brand) + '" height="36">' : 'TM <em>Perfume House</em>') + '</a><span class="ck-sec">' + LOCK + ' Secure checkout</span></div>' +
-      '<ol class="ck-steps" aria-label="Checkout steps">' + steps + '</ol></header>';
-    return h;
+  function header() {
+    return (D.state && D.state.test_mode ? '<div class="ck-test">TEST PAYMENTS – no real money is taken</div>' : '') +
+      '<header class="ck-top"><div class="ck-top-in"><a class="ck-logo" href="/" aria-label="' + esc(D.brand) + '">' + (D.logo ? '<img src="' + esc(D.logo) + '" alt="' + esc(D.brand) + '" height="36">' : esc(D.brand)) + '</a><span class="ck-sec">' + LOCK + ' Secure checkout</span></div></header>';
   }
   function footer() {
     return '<footer class="ck-foot"><a href="/policies/refund-policy">Refund policy</a><a href="/policies/shipping-policy">Shipping</a><a href="/policies/privacy-policy">Privacy</a><a href="/policies/terms-of-service">Terms</a></footer>';
@@ -109,7 +86,7 @@
   function thanks() {
     var t = new URLSearchParams(location.search).get('t') || '';
     if (!t) { try { t = sessionStorage.getItem('tmck_t') || ''; } catch (e) { t = ''; } }
-    root.innerHTML = header(3) + '<main class="ty"><div class="ck-card ty-wait"><div class="tmck-boot"><i></i></div><b style="font:600 19px var(--h)">Confirming your payment...</b><p class="ck-small">Please do not close this page.</p></div></main>' + footer();
+    root.innerHTML = header() + '<main class="ty"><div class="ck-card ty-wait"><div class="tmck-boot"><i></i></div><b style="font:600 19px var(--h)">Confirming your payment...</b><p class="ck-small">Please do not close this page.</p></div></main>' + footer();
     var tries = 0;
     (function load() {
       get('/tm-checkout/order?t=' + encodeURIComponent(t)).then(function (o) {
@@ -124,7 +101,7 @@
       });
     })();
     function showNote(icon, msg) {
-      root.innerHTML = header(2) + '<main class="ty"><div class="ck-card ty-wait"><div style="font-size:44px;line-height:1;margin-bottom:10px">' + icon + '</div><h2 style="justify-content:center;text-align:center">' + esc(msg) + '</h2><div class="ty-act"><a class="p" href="/checkout">Back to checkout</a>' + (waLink() ? '<a class="w" href="' + esc(waLink('Hi, I need help with my payment')) + '" target="_blank" rel="noopener">WhatsApp us</a>' : '') + '</div></div></main>' + footer();
+      root.innerHTML = header() + '<main class="ty"><div class="ck-card ty-wait"><div style="font-size:44px;line-height:1;margin-bottom:10px">' + icon + '</div><h2 style="justify-content:center;text-align:center">' + esc(msg) + '</h2><div class="ty-act"><a class="p" href="/checkout">Back to checkout</a>' + (waLink() ? '<a class="w" href="' + esc(waLink('Hi, I need help with my payment')) + '" target="_blank" rel="noopener">WhatsApp us</a>' : '') + '</div></div></main>' + footer();
     }
   }
   function showThanks(o) {
@@ -132,10 +109,10 @@
     var first = (o.name || '').split(' ')[0];
     var bal = Math.max(0, o.total - o.paid);
     var wa = waLink('Hi, I have a question about my order ' + o.number);
-    var h = header(3) + '<main class="ty"><div class="ty-hero"><div class="ty-tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0E8A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-      '<h1>Thank you' + (first ? ', ' + esc(first) : '') + '! 🎉</h1><p>Your order is placed. Get ready to smell amazing.</p>' +
+    var h = header() + '<main class="ty"><div class="ty-hero"><div class="ty-tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<h1>Thank you' + (first ? ', ' + esc(first) : '') + '</h1><p>Your order is placed.</p>' +
       '<div class="ty-no"><span><small>Order no.</small><br>' + esc(o.number) + '</span><button type="button" data-copy="' + esc(o.number) + '">Copy</button></div></div>';
-    if (o.saved > 0) { h += '<div class="ck-save" style="margin:14px 0 0">🎉 You saved <b>' + money(o.saved) + '</b> on this order</div>'; }
+    if (o.saved > 0) { h += '<div class="ck-save" style="margin:14px 0 0">You saved <b>' + money(o.saved) + '</b> on this order</div>'; }
     h += tripScene(o);
     // what happens next: a little timeline (placed now, then packed, shipped, delivered)
     h += '<div class="ck-card"><h2>What happens next</h2><ol class="ty-tl">' +
@@ -146,7 +123,7 @@
     h += '<div class="ck-card"><h2>Payment</h2><div class="ty-pay"><div class="ok"><small>Paid online</small><b>' + money(o.paid) + '</b></div>' +
       (o.cod && bal > 0 ? '<div><small>Pay on delivery</small><b>' + money(bal) + '</b></div>' : '<div><small>Order total</small><b>' + money(o.total) + '</b></div>') + '</div>' +
       (o.cod && o.cod_fee ? '<p class="ck-small" style="text-align:left">The COD fee of ' + money(o.cod_fee) + ' is included in the total.</p>' : '') + '</div>';
-    h += '<div class="ck-card"><h2>Your order <small>' + o.items.reduce(function (n, i) { return n + i.qty; }, 0) + ' items</small></h2>';
+    h += '<div class="ck-card"><h2>Your order <small>' + o.items.reduce(function (n, i) { return n + i.qty; }, 0) + (o.items.length === 1 && o.items[0].qty === 1 ? ' item' : ' items') + '</small></h2>';
     o.items.forEach(function (i) { h += '<div class="ty-it"><span class="ck-img"' + (i.image ? ' style="background-image:url(\'' + esc(i.image) + '\')"' : '') + ' aria-hidden="true"></span><div class="nm">' + esc(i.title) + '<small>' + (i.variant ? esc(i.variant) + ' · ' : '') + 'Qty ' + i.qty + '</small></div><div class="pr">' + money(i.amount) + '</div></div>'; });
     if (o.tax_added && o.tax > 0) { h += '<div class="ck-row"><span>GST</span><span>' + money(o.tax) + '</span></div>'; }
     h += '<div class="ck-row t"><span>Total</span><span>' + money(o.total) + '</span></div>' + (!o.tax_added && o.tax > 0 ? '<div class="ck-row" style="font-size:12px;color:var(--mute)"><span>Includes ' + money(o.tax) + ' GST</span><span></span></div>' : '') + '</div>';
@@ -177,7 +154,7 @@
         '<g class="tr-cl"><path d="M40 40a9 9 0 0 1 17-4 7 7 0 0 1 11 6H36a5 5 0 0 1 4-2z" fill="#fff"/><path d="M180 26a8 8 0 0 1 15-3 6 6 0 0 1 10 5h-28a4 4 0 0 1 3-2z" fill="#fff" opacity=".85"/></g>' +
         // our shop
         '<g><rect x="14" y="84" width="74" height="58" rx="4" fill="#fff" stroke="#E6D5C5"/><path d="M10 84h82l-6-16H16z" fill="#C4A47C"/><path d="M26 68l-3 16M40 68v16M54 68v16M68 68l3 16" stroke="#fff" stroke-width="5" opacity=".55"/>' +
-        '<rect x="30" y="52" width="42" height="15" rx="4" fill="#2B2622"/><text x="51" y="63" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="10" fill="#EFE3D2">d\'eshme</text>' +
+        '<rect x="30" y="52" width="42" height="15" rx="4" fill="#2B2622"/><text x="51" y="63" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="700" font-size="10" fill="#EFE3D2">d\'eshme</text>' +
         '<rect x="22" y="96" width="22" height="18" rx="3" fill="#FFF1E6" stroke="#F0C9A8"/><rect x="54" y="104" width="24" height="38" rx="3" fill="#C94C0A"/></g>' +
         // the customer's home
         '<g class="tr-home"><path d="M262 92l42-30 42 30z" fill="#80603A"/><rect x="270" y="92" width="68" height="50" rx="3" fill="#fff" stroke="#E6D5C5"/>' +
@@ -192,10 +169,10 @@
           '<g class="tr-speed"><path d="M-14 128h12M-20 136h14M-12 144h10" stroke="#C4A47C" stroke-width="2.4" stroke-linecap="round"/></g>' +
           wheel(12) + wheel(62) +
           '<path d="M4 142c2-12 10-18 24-18h22l8-14h6l-6 18c6 2 10 8 10 14z" fill="url(#trbike)"/>' +
-          '<text x="34" y="139" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="8.5" fill="#fff">d\'eshme</text>' +
+          '<text x="34" y="139" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="700" font-size="8.5" fill="#fff">d\'eshme</text>' +
           '<path d="M58 110h10" stroke="#2B2622" stroke-width="3" stroke-linecap="round"/>' +
           // the box on the back + the perfume dropping in + the lid
-          '<rect x="0" y="104" width="26" height="20" rx="3" fill="#C98A4B"/><path d="M0 112h26" stroke="#8A5A2B" stroke-width="1.2"/><text x="13" y="121" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="7" fill="#fff">d\'</text>' +
+          '<rect x="0" y="104" width="26" height="20" rx="3" fill="#C98A4B"/><path d="M0 112h26" stroke="#8A5A2B" stroke-width="1.2"/><text x="13" y="121" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="700" font-size="7" fill="#fff">d\'</text>' +
           '<g class="tr-bottle"><rect x="9" y="84" width="9" height="13" rx="2" fill="#FFC93C" stroke="#C98A0B"/><rect x="11" y="80" width="5" height="4" rx="1" fill="#2B2622"/></g>' +
           '<rect class="tr-lid" x="0" y="100" width="26" height="5" rx="2" fill="#B5773A"/>' +
           // rider
@@ -236,7 +213,7 @@
   function checkout() {
     chooseDefaultMethod();
     if (D.gel) { document.body.classList.add('tmck-gel'); }
-    root.innerHTML = header(2) + '<div id="notice"></div><div class="ck-wrap" id="wrap">' +
+    root.innerHTML = header() + '<div id="notice"></div><div class="ck-wrap" id="wrap">' +
       '<div class="ck-l"><section class="ck-card ck-form" id="s-form"></section><section class="ck-card ck-pay" id="s-pay"></section></div>' +
       '<div class="ck-r"><section class="ck-card ck-sum" id="s-sum"></section><section class="ck-card ck-gift" id="s-gift" hidden></section><section class="ck-card ck-recs" id="s-recs" hidden></section><section class="ck-card ck-cpn" id="s-cpn"></section><section class="ck-card ck-tot" id="s-tot"></section></div></div>' +
       '<div class="ck-bar" id="s-bar"></div>' + footer();
@@ -262,8 +239,8 @@
     s.innerHTML = stepHead(1, 'Contact', 'st-1', I.user) +
       field('phone', 'Mobile number', 'ck-ph', '<span class="ck-cc" aria-hidden="true">+91</span>' + inp('phone', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="20"')) +
       '<div id="otpbox" aria-live="polite"></div>' +
-      '<div class="ck-hint">💬 We send order and delivery updates on this number.</div>' +
-      '<div id="lockA"><div class="ck-lockmsg">🔒 Verify your mobile number to continue</div>' +
+      '<div class="ck-hint">We send order and delivery updates on this number.</div>' +
+      '<div id="lockA"><div class="ck-lockmsg">Verify your mobile number to continue</div>' +
       field('email', 'Email <em>(optional)</em>', '', inp('email', 'type="email" autocomplete="email" maxlength="150"')) +
       stepHead(2, 'Delivery address', 'st-2', I.pin) + '<div id="saved"></div>' +
       field('pincode', 'Pincode', '', inp('pincode', 'type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6"')) +
@@ -334,7 +311,7 @@
     }
     var valid = /^[6-9]\d{9}$/.test(n);
     box.innerHTML = '<div class="ck-otp"><button type="button" class="ck-btn ck-otp-go' + (valid ? ' ready' : '') + '" data-otp="send"' + (valid ? '' : ' disabled') + '>' + (OS.busy ? '<span class="sp" aria-hidden="true"></span>Sending...' : 'Get OTP') + '</button>' +
-      '<div class="ck-small" style="text-align:left;margin-top:6px">🛡️ We send a 6-digit code to confirm this is your number.</div><div class="ck-er" id="otperr" role="alert" hidden></div></div>';
+      '<div class="ck-small" style="text-align:left;margin-top:6px">We send a 6-digit code to confirm this is your number.</div><div class="ck-er" id="otperr" role="alert" hidden></div></div>';
   }
   function otpErr(m) { var e = $('#otperr'); if (e) { e.textContent = m; e.hidden = !m; } }
   function otpTick() {
@@ -424,7 +401,12 @@
     var a = $('#st-1'), b = $('#st-2');
     if (a) { a.classList.toggle('done', ok(['phone', 'email'])); }
     if (b) { b.classList.toggle('done', ok(['pincode', 'first_name', 'last_name', 'address', 'city', 'state'])); }
-    var all = ok(['phone', 'email', 'pincode', 'first_name', 'last_name', 'address', 'city', 'state']);
+    var all = ok(['phone', 'email', 'pincode', 'first_name', 'last_name', 'address', 'city', 'state']), need = ['phone', 'pincode', 'first_name', 'last_name', 'address', 'city', 'state'];
+    Object.keys(RULES).forEach(function (k) { var w = $('#w-' + k), el = $('#f-' + k); if (w) { w.classList.toggle('ok', !!el.value && !RULES[k](el.value)); } });
+    // the golden line under the order fills up with the form (a number that still needs its OTP does not count)
+    var got = need.filter(function (k) { return ok([k]) && !(k === 'phone' && otpNeed() && !otpOk()); }).length, sum = $('#s-sum'), c = $('#st-3');
+    if (sum) { sum.style.setProperty('--p', got / need.length); sum.classList.toggle('full', got === need.length); }
+    if (c) { c.classList.toggle('done', got === need.length && all); }
     Array.prototype.forEach.call(document.querySelectorAll('.ck-btn[data-go]'), function (x) { x.classList.toggle('ready', all && !placing); });
     if (all && (!otpNeed() || otpOk())) { metaPayInfo(); }   // contact + address done (after the OTP): the customer has reached payment
   }
@@ -449,7 +431,7 @@
       store('tmck_f', JSON.stringify(F)); clearErr('pincode');
       info.className = 'ck-pin ok'; info.innerHTML = TICK + '<span>' + esc($('#f-city').value) + ', ' + esc($('#f-state').value) + '</span><button type="button" class="ck-chg" data-cityedit="1">Change</button>';
       cityAuto(!!($('#f-city').value && $('#f-state').value)); steps();
-      $('#eta').innerHTML = '<div class="ck-eta"><span class="tr" aria-hidden="true">🚚</span><span>Delivery by <b>' + esc(r.eta) + '</b>' + (r.cod ? '' : ' · Cash on delivery not available here') + '</span></div>';
+      $('#eta').innerHTML = '<div class="ck-eta"><span>Delivery by <b>' + esc(r.eta) + '</b>' + (r.cod ? '' : ' · Cash on delivery not available here') + '</span></div>';
       var ar = $('#areas'); if (r.areas && r.areas.length > 1) { ar.hidden = false; ar.innerHTML = '<span style="font-size:12px;color:var(--mute);width:100%">Tap your area to add it to the address:</span>' + r.areas.slice(0, 8).map(function (a) { return '<button type="button" data-area="' + esc(a) + '">' + esc(a) + '</button>'; }).join(''); } else { ar.hidden = true; }
       if (!r.cod && M === 'cod') { M = 'online'; store('tmck_m', M); renderPay(); renderTot(); toast('Cash on delivery is not available for this pincode. Switched to online payment.'); }
     });
@@ -491,9 +473,12 @@
   }
   function renderSum() {
     var s = $('#s-sum');
-    if (!Q.lines.length) { s.innerHTML = '<div class="ck-empty"><span class="em" aria-hidden="true">🛍️</span><h2 style="justify-content:center">Your cart is empty</h2><p style="color:var(--mute);margin:0">Add something you love and come back here.</p><a href="/collections/all">Continue shopping</a></div>'; $('#s-recs').hidden = true; return; }
+    if (!Q.lines.length) { s.innerHTML = '<div class="ck-empty"><h2 style="justify-content:center">Your cart is empty</h2><p style="color:var(--mute);margin:0">Add something you love and come back here.</p><a href="/collections/all">Continue shopping</a></div>'; $('#s-recs').hidden = true; return; }
     var open = s.classList.contains('open');
-    var h = '<button type="button" class="ck-sumh" data-sum="1" aria-expanded="' + open + '"><span class="ck-sumt"><span class="bag">' + ico(I.bag, 17) + '</span>' + (open ? 'Hide' : 'Show') + ' order summary <svg class="ar" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><b id="sumtot">' + money(Q.pay[M] ? Q.pay[M].total : Q.goods) + '</b></button>' +
+    var L0 = Q.lines[0], more = Q.lines.length - 1;
+    var h = '<button type="button" class="ck-one" data-sum="1" aria-expanded="' + open + '"><span class="ck-img"' + (L0.image ? ' style="background-image:url(\'' + esc(L0.image) + '\')"' : '') + ' aria-hidden="true"></span>' +
+      '<span class="ck-one-t"><b>' + esc(L0.title) + '</b><small>' + (more ? '+ ' + more + ' more, ' + Q.count + ' items' : (L0.variant ? esc(L0.variant) + ', ' : '') + 'qty ' + L0.qty) + '</small></span>' +
+      '<span class="ck-one-p"><strong>' + money(Q.goods) + '</strong><small>' + (open ? 'Close' : 'Edit') + '</small></span></button>' +
       '<h2 class="ck-sumd">Your order <small>' + Q.count + (Q.count === 1 ? ' item' : ' items') + '</small></h2><div class="ck-sumb">';
     (Q.applied || []).forEach(function (a) { h += '<div class="ck-ok">' + TICK + '<span>' + esc(a.title) + (a.times > 1 ? ' × ' + a.times : '') + ' unlocked – you save ' + money(a.saving) + '</span></div>'; });
     Q.lines.forEach(function (l) {
@@ -595,7 +580,7 @@
   function renderPay() {
     var s = $('#s-pay'), P = Q.pay, h = stepHead(3, 'Payment', 'st-3', I.card);
     if (!Q.methods.online) { s.innerHTML = h + '<div class="ck-warn">Online payment is not switched on yet. Please WhatsApp us to place your order.</div>'; return; }
-    h += '<div class="ck-p' + (M === 'online' ? ' on' : '') + '" data-m="online" role="radio" aria-checked="' + (M === 'online') + '" tabindex="0">' + (Q.methods.cod ? '<span class="ck-rib">⚡ Fastest · Recommended</span>' : '') + '<div class="ck-p-h"><span class="ck-rad"></span><div style="flex:1;min-width:0"><div class="ck-p-t"><span>Pay online<span class="ck-tag">No COD fee</span></span><b>' + money(P.online.total) + '</b></div><div class="ck-p-s">UPI, cards, netbanking <span class="ck-ml">' + payLogo('phonepe', 16) + payLogo('googlepay', 16) + payLogo('paytm', 16) + payLogo('visa', 16) + payLogo('mastercard', 16) + '</span></div>';
+    h += '<div class="ck-p' + (M === 'online' ? ' on' : '') + '" data-m="online" role="radio" aria-checked="' + (M === 'online') + '" tabindex="0">' + (Q.methods.cod ? '<span class="ck-rib">Recommended</span>' : '') + '<div class="ck-p-h"><span class="ck-rad"></span><div style="flex:1;min-width:0"><div class="ck-p-t"><span>Pay online<span class="ck-tag">No COD fee</span></span><b>' + money(P.online.total) + '</b></div><div class="ck-p-s">UPI, cards, netbanking <span class="ck-ml">' + payLogo('phonepe', 16) + payLogo('googlepay', 16) + payLogo('paytm', 16) + payLogo('visa', 16) + payLogo('mastercard', 16) + '</span></div>';
     // the app (PhonePe, Google Pay, card ...) is chosen on the secure payment page that opens next, so it is not asked here twice
     if (M === 'online') { h += '<div class="ck-next">You choose the app, card or bank on the next secure page.</div>'; }
     h += '</div></div></div>';
@@ -607,9 +592,8 @@
     s.innerHTML = h;
   }
   function renderTot() {
-    var s = $('#s-tot'), bar = $('#s-bar'), P = Q.pay[M], h = '', st = $('#sumtot');
-    if (st) { st.textContent = money(P.total).replace(/&amp;/g, '&'); }
-    if (Q.saved > 0) { h += '<div class="ck-save">🎉 Yay! You are saving <b>' + money(Q.saved) + '</b> on this order</div>'; }
+    var s = $('#s-tot'), bar = $('#s-bar'), P = Q.pay[M], h = '';
+    if (Q.saved > 0) { h += '<div class="ck-save">You are saving <b>' + money(Q.saved) + '</b> on this order</div>'; }
     h += '<div class="ck-row"><span>Items (' + Q.count + ')</span><span>' + money(Q.gross) + '</span></div>';
     if (Q.bundle_saving > 0) { h += '<div class="ck-row g"><span>Bundle savings</span><span>−' + money(Q.bundle_saving) + '</span></div>'; }
     // a sales team checkout link with an agreed price has a discount but no coupon code (Q.coupon is null): this line broke the totals (2 Dec 2026)
@@ -622,10 +606,10 @@
     if (M !== 'cod' && P.credit > 0) { h += '<div class="ck-row t"><span>You pay now</span><span>' + money(P.now) + '</span></div>'; }
     if (Q.tax_included && Q.tax > 0) { h += '<div class="ck-row" style="font-size:12px;color:#707070;margin-top:-4px"><span>Includes ' + money(Q.tax) + ' GST</span><span></span></div>'; }
     if (Q.shipping === 0 && Q.ship && Q.ship.fee > 0 && Q.goods >= Q.ship.from) {   // reached "free shipping above": celebrate it
-      h += '<div class="ck-freeship won">🎉 Yay! You\'ve unlocked <b>FREE shipping</b><span class="bar"><i style="width:100%"></i></span></div>';
+      h += '<div class="ck-freeship won">You have <b>FREE shipping</b><span class="bar"><i style="width:100%"></i></span></div>';
     }
     if (Q.shipping > 0 && Q.ship && Q.ship.left > 0) {   // nudge: a little more and shipping is free
-      h += '<div class="ck-freeship">🚚 Add <b>' + money(Q.ship.left) + '</b> more for <b>FREE shipping</b><span class="bar"><i style="width:' + Math.min(100, Math.round((Q.ship.from - Q.ship.left) / Q.ship.from * 100)) + '%"></i></span></div>';
+      h += '<div class="ck-freeship">Add <b>' + money(Q.ship.left) + '</b> more for <b>FREE shipping</b><span class="bar"><i style="width:' + Math.min(100, Math.round((Q.ship.from - Q.ship.left) / Q.ship.from * 100)) + '%"></i></span></div>';
     }
     if (M === 'cod') { h += '<div class="ck-split"><div><span>Pay now (online)</span><span>' + money(P.now) + '</span></div><div><span>Pay on delivery</span><span>' + money(P.later) + '</span></div></div>'; }
     var label = !Q.methods.online ? 'Online payment not available' : (M === 'cod' ? 'Pay ' + money(P.now) + ' &amp; place order' : (P.now <= 0 ? 'Place order with store credit' : 'Pay ' + money(P.now) + ' securely'));
@@ -634,7 +618,7 @@
     s.innerHTML = h + '<div class="ck-err" id="err" role="alert" hidden></div><div class="ck-cta-d" style="margin-top:14px">' + btn + note + '</div>' +
       '<div class="ck-trust"><span><i>' + ico(I.shield, 19) + '</i>100% secure</span><span><i>' + ico(I.truck, 19) + '</i>' + (Q.shipping > 0 ? 'Free shipping ' + money(Q.ship.from) + '+' : 'Free shipping') + '</span><span><i>' + ico(I.swap, 19) + '</i>Easy exchange</span><span><i>' + ico(I.chat, 19) + '</i>WhatsApp help</span></div>' +
       // consent next to the order button (DLT / RCS approval: where the customer agrees to messages)
-      '<p class="ck-consent">By placing this order you agree to our <a href="/pages/help_desk#thc-policies" target="_blank" rel="noopener">Terms</a> and <a href="/pages/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and to get order updates and offers from Deshme on WhatsApp, SMS and RCS. Reply STOP anytime to stop offers.</p>';
+      '<p class="ck-consent">By placing this order you agree to our <a href="/pages/terms" target="_blank" rel="noopener">Terms</a> and <a href="/pages/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and to get order updates and offers from Deshme on WhatsApp, SMS and RCS. Reply STOP anytime to stop offers.</p>';
     bar.innerHTML = btn + '<div class="ck-small">' + (M === 'cod' ? 'Pay ' + money(P.later) + ' on delivery' : (Q.shipping > 0 ? 'Includes ' + money(Q.shipping) + ' shipping' : 'Free shipping') + ' · Secure payment') + '</div>';
     if ($('#st-1')) { steps(); }
   }
@@ -716,7 +700,7 @@
     } else if ((b = t.closest('[data-kind]'))) {
       kind = b.getAttribute('data-kind'); renderPay();
     } else if ((b = t.closest('[data-m]'))) {
-      var m = b.getAttribute('data-m'); if (m !== M) { M = m; store('tmck_m', M); renderPay(); renderTot(); renderOtp(); } else if (b.tagName === 'BUTTON') { renderPay(); }
+      var m = b.getAttribute('data-m'); if (m !== M) { M = m; store('tmck_m', M); renderPay(); renderOtp(); renderTot(); } else if (b.tagName === 'BUTTON') { renderPay(); }
       if (!otpNeed() || otpOk()) { metaPayInfo(); }                  // a payment method picked
     } else if ((b = t.closest('[data-cp]'))) {
       var act = b.getAttribute('data-cp'), code = act === 'apply' ? ($('#cp') || {}).value || '' : '';
