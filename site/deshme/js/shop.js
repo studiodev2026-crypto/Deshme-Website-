@@ -54,7 +54,7 @@
   function card(p, i) {
     const v = D.mainVariant(p), off = D.offPct(v), ok = D.inStock(p), on = D.wished(p.handle), sc = D.scentsOf(p).slice(0, 3).join(', '), fx = facts(p), who = { her: 'For her', him: 'For him', unisex: 'Unisex' }[fx.who[0]];
     const tag = !ok ? '<span class="sp-tag out">Sold out</span>' : off ? `<span class="sp-tag off">${off}% off</span>` : p.tags.some((t) => /^new$/i.test(t)) ? '<span class="sp-tag">New</span>' : '';
-    return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}${who ? `<span class="sp-who who-${fx.who[0]}" style="--d:${(i % 4) * .35}s"><i>${ico(fx.who[0])}</i><span class="sp-flip"><b>${who}</b><b>${[fx.last && 'Long lasting', D.scentsOf(p)[0]].filter(Boolean)[0] || who}</b></span></span>` : ''}</span>
+    return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}${who ? `<span class="sp-who who-${fx.who[0]}" style="--d:${(i % 4) * .35}s"><i>${ico(fx.who[0])}</i><b>${who}</b></span>` : ''}</span>
       <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${!ok || off ? tag : ''}</p>
       <div class="sp-row"><b>${inr(v.price)}${off ? `<s>${inr(v.compare)}</s>` : ''}</b>${p.soon ? `<a class="sp-wa" href="${D.orderLink(p)}" target="_blank" rel="noopener">WhatsApp</a>` : ok ? `<button type="button" class="sp-add" data-put="${v.id}" aria-label="Add ${esc(p.title)} to bag">+</button>` : ''}</div>
       <button type="button" class="p-heart ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" aria-pressed="${on}" aria-label="Save ${esc(p.title)}">${on ? '♥' : '♡'}</button></article>`;

@@ -150,3 +150,8 @@ body:has(.sp){background:#FBF5EA}body:has(.sp) .parfs-header{background:#FBF5EA!
 @media(min-width:900px){.sp-bar .sp-offer{flex:1 1 auto}.sp .sp-bar .sp-filter{margin-left:0}}
 @media(max-width:560px){.sp-who{top:8px;left:8px;height:24px;padding-right:8px;font-size:9.5px;gap:4px}.sp-who i{width:19px;height:19px}.sp-who i svg{width:11px;height:11px}.sp-flip,.sp-flip b{height:12px;line-height:12px}}
 @media(min-width:900px){.sp-bar .sp-offer{max-width:none}}
+/* only who it is for, no turning label; less room above the stories */
+.sp-who b{font-weight:700;white-space:nowrap}
+main > .sp{padding-top:6px!important}
+.sp-by{margin-top:0!important}
+@media(min-width:900px){main > .sp{padding-top:16px!important}}
