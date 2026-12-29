@@ -21,7 +21,7 @@
   };
   const lastsOf = (p) => LAST.test(words(p) + ' ' + (p.short || '') + ' ' + (p.description || ''));
   const cache = new Map(), facts = (p) => { if (!cache.has(p)) cache.set(p, { who: whoOf(p), occ: occOf(p), last: lastsOf(p) }); return cache.get(p); };
-  const ICON = { her: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>', him: '<circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/>', unisex: '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',
+  const ICON = { all: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>', her: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>', him: '<circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/>', unisex: '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',
     last: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', daily: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/>', party: '<path d="M8 21h8M12 15v6M6 3h12l-6 12z"/>',
     date: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>', festive: '<path d="M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.5z"/>', gift: '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-2-4-6-3-4 0M12 9c2-4 6-3 4 0"/>' };
   const ico = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -75,9 +75,9 @@
     $('chips').innerHTML = scents.length ? opt('data-scent=""', !f.scent, 'All') + scents.map((s) => opt(`data-scent="${s}"`, f.scent === s, s)).join('') : '';
 
     const count = (fn) => all.filter(fn).length;
-    const tiles = [...WHO.map(([k, t]) => ['who', k, t, count((p) => facts(p).who.includes(k))]), ['last', '1', 'Long lasting', count((p) => facts(p).last)],
+    const tiles = [['all', 'all', 'All', all.length], ...WHO.map(([k, t]) => ['who', k, t, count((p) => facts(p).who.includes(k))]), ['last', '1', 'Long lasting', count((p) => facts(p).last)],
       ...OCC.map(([k, t]) => ['occ', k, t, count((p) => facts(p).occ.includes(k))])].filter((x) => x[3]);
-    const isOn = ([g, k]) => (g === 'last' ? f.last : f[g] === k);
+    const isOn = ([g, k]) => (g === 'all' ? !f.who && !f.occ && !f.last : g === 'last' ? f.last : f[g] === k);
     $('by').innerHTML = tiles.length > 1 ? tiles.map((x) => `<button type="button" class="by-${x[1] === '1' ? 'last' : x[1]}${isOn(x) ? ' on' : ''}" aria-pressed="${isOn(x)}" data-by="${x[0]}" data-k="${x[1]}"><i>${ico(x[1] === '1' ? 'last' : x[1])}</i><b>${x[2].replace(' & ', ' &amp; ')}</b><small>${x[3]} perfume${x[3] > 1 ? 's' : ''}</small></button>`).join('') : '';
     const whos = WHO.filter(([k]) => count((p) => facts(p).who.includes(k))), occs = OCC.filter(([k]) => count((p) => facts(p).occ.includes(k)));
     $('whoSet').hidden = !whos.length; $('whos').innerHTML = whos.map(([k, t]) => opt(`data-by="who" data-k="${k}"`, f.who === k, t)).join('');
@@ -118,7 +118,7 @@
       D.add(d.put, 1, b).then((ok) => { b.disabled = false; if (!ok) return; D.toast('Added to your bag'); b.classList.add('done'); b.textContent = '✓'; setTimeout(() => { b.classList.remove('done'); b.textContent = '+'; }, 1400); });
       return;
     }
-    if (d.by) { if (d.by === 'last') f.last = !f.last; else f[d.by] = f[d.by] === d.k ? '' : d.k; go(); again = `[data-by="${d.by}"][data-k="${d.k}"]`; }
+    if (d.by) { if (d.by === 'all') { f.who = f.occ = ''; f.last = false; } else if (d.by === 'last') f.last = !f.last; else f[d.by] = f[d.by] === d.k ? '' : d.k; go(); again = `[data-by="${d.by}"][data-k="${d.k}"]`; }
     else if ('scent' in d) { f.scent = f.scent === d.scent ? '' : d.scent; again = `[data-scent="${f.scent}"]`; }
     else if (d.sort) { f.sort = d.sort; again = `[data-sort="${d.sort}"]`; }
     else if (d.cat) { f.cat = d.cat; go(); again = `[data-cat="${d.cat}"]`; }
