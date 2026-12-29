@@ -60,7 +60,7 @@ body.in-zoom .parfs-header{filter:none}
 }
 
 /* ---------- fruit-rain hero ---------- */
-#hero{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;height:540vh;overflow:visible!important;font:16px/1.5 var(--sans)}
+#hero{--serif:'Deshme Text','Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;height:540vh;overflow:visible!important;font:16px/1.5 var(--sans)}
 #hero button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #hero :focus-visible{outline:3px solid #BD7D3F;outline-offset:3px}
 #hero #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F3EEE8;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}

@@ -1,5 +1,5 @@
 /* Side menu: the page steps back like a card and the menu stands in front of it (js/app.js, "step back"). Loads last on every page. */
-@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/bodoni-text.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Deshme Text";src:url(/deshme/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 .menu-back,.menu-card{position:fixed;inset:0;z-index:0;visibility:hidden;pointer-events:none}
 .menu-back{background:linear-gradient(120deg,#FFFDF8,#EAD6B3)}
 .menu-card{background:var(--alabaster);border-radius:26px;box-shadow:-20px 30px 60px #6b3c1a66}
