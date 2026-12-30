@@ -20,6 +20,20 @@
     return [...art, ...MORE.map((name) => ({ name, k: at(name) })).filter((n) => n.k < 1e6)].sort((a, b) => a.k - b.k).slice(0, 10);      // in the order the owner wrote them
   }
 
+  /* the colour of the liquid in the bottle, read from the name; it tints the glass and the light on the page */
+  const TINTS = [[/ruby|red|rose|cherry/i, '#D8323F', 'ruby'], [/azure|blue|aqua|ocean|marine/i, '#2F6FD6', 'azure'], [/emerald|green|verde|forest/i, '#17955A', 'emerald'], [/golden|gold|vanilla|amber|honey/i, '#E39B2A', 'golden'], [/velvet|orchid|violet|purple|lavender/i, '#8A4FD6', 'violet'], [/noir|black|midnight|oud/i, '#4A3426', '']];
+  const tintOf = (p) => TINTS.find((t) => t[0].test(p.title)) || [null, '#B9741D', ''];
+  /* who it is for: Admin tags decide (For her, For him, Unisex); without them, the scent family does */
+  function whoOf(p) {
+    const w = [...p.tags, ...p.collections, p.type || ''].join(' | ');
+    const her = /\b(for )?(her|women|woman|female|ladies)\b/i.test(w), him = /\b(for )?(him|men|man|male|gents)\b/i.test(w);
+    if (/\bunisex\b/i.test(w) || (her && him)) return 'unisex'; if (her) return 'her'; if (him) return 'him';
+    const sc = D.scentsOf(p), f = sc.some((x) => ['Floral', 'Sweet', 'Fruity'].includes(x)), m = sc.some((x) => ['Woody', 'Spicy'].includes(x));
+    return f && !m ? 'her' : m && !f ? 'him' : 'unisex';
+  }
+  const lasts = (p) => /long[ -]?lasting|\b\d{1,2} ?\+? ?(hours?|hrs?)\b|extrait|\bparfum\b|eau de parfum|\bedp\b/i.test([...p.tags, p.short || '', p.description || ''].join(' '));
+  const isCombo = (x) => /\b(combo|bundle|duo|trio|gift ?set|set of \d|pack of \d)\b/i.test([x.title, ...x.tags, x.type || ''].join(' '));
+
   function show(p, reviews, data) {
     document.title = `${p.seoTitle || p.title} | d'eshme`;
     let v = D.mainVariant(p), qty = 1;
@@ -29,6 +43,10 @@
     const pics = p.images, notes = notesIn(p, words), fam = D.scentsOf(p), on = D.wished(p.handle), n = reviews.length;
     const avg = p.rating || (n ? Math.round(reviews.reduce((s, r) => s + r.rating, 0) / n * 10) / 10 : 0), total = p.reviews || n;
     const others = data.products.filter((x) => x.handle !== p.handle).map((x) => ({ x, s: D.scentsOf(x).filter((k) => fam.includes(k)) })).sort((a, b) => D.inStock(b.x) - D.inStock(a.x) || b.s.length - a.s.length).slice(0, 4);
+    const [, tint, art] = tintOf(p), who = whoOf(p), WHO = { her: 'For her', him: 'For him', unisex: 'Unisex' };
+    box.style.setProperty('--tint', tint);
+    const combo = isCombo(p) ? null : data.products.filter((x) => x.handle !== p.handle && isCombo(x) && (D.inStock(x) || x.soon)).sort((a, b) => D.mainVariant(a).price - D.mainVariant(b).price)[0];
+    const chips = [WHO[who], lasts(p) && 'Long lasting', ...fam.slice(0, 3)].filter(Boolean);
     const list = (a) => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0] || '';
     const sec = (title, body, id = '') => `<section class="pp-sec" data-a${id && ` id="${id}"`}><h2>${title}</h2>${body}</section>`;
     const facts = [data.shipFrom && [`Free shipping above ${inr(data.shipFrom)}`, 'Times and charges are in our <a href="/pages/shipping-policy">shipping policy</a>.'], data.cod ? ['Cash on delivery', 'Or pay online with UPI, card or net banking.'] : ['Easy payment', 'UPI, card or net banking.'],
@@ -38,6 +56,7 @@
       <div class="pp-photo">
         <div class="pp-strip" tabindex="${pics.length > 1 ? 0 : -1}">${pics.length ? pics.map((im, i) => `<img src="${esc(im.src)}" alt="${esc(im.alt || p.title)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('') : D.pic(p, true)}</div>
         <a class="pp-back" href="/collections/all" aria-label="Back to the collection">←</a>
+        <button type="button" class="pp-magic" id="magic"><i>✦</i>Tap the bottle</button>
         <button type="button" class="pp-heart ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" aria-pressed="${on}" aria-label="Save ${esc(p.title)}">${on ? '♥' : '♡'}</button>
         ${pics.length > 1 ? `<div class="pp-thumbs">${pics.map((im, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${esc(im.thumb)}" alt=""></button>`).join('')}</div>` : ''}
       </div>
@@ -45,6 +64,7 @@
         <div class="pp-kind" data-a><span id="kind"></span><b id="stock"></b></div>
         <div class="pp-name" data-a><h1>${esc(p.title)}</h1><div class="pp-price" id="price"></div></div>
         ${total ? `<div data-a><${n ? 'a href="#reviews"' : 'span'} class="pp-stars">★ ${esc(avg)} · ${total} review${total > 1 ? 's' : ''}</${n ? 'a' : 'span'}></div>` : ''}
+        ${chips.length ? `<div class="pp-chips" data-a>${chips.map((c, i) => `<span${i ? '' : ` class="who-${who}"`}>${esc(c)}</span>`).join('')}</div>` : ''}
         ${lead ? `<p class="pp-lead" data-a>${esc(lead)}</p>` : ''}
         ${p.variants.length > 1 ? `<div class="pp-sizes" data-a role="group" aria-label="Size">${p.variants.map((x) => `<button type="button" data-v="${x.id}" ${x.available ? '' : 'disabled'}>${esc(x.title)}</button>`).join('')}</div>` : ''}
         <div class="pp-buy" data-a>
@@ -52,6 +72,7 @@
           <button type="button" class="pp-add" id="addBtn"></button>`}
           <div class="pp-two">${p.soon ? '' : '<button type="button" id="buyBtn">Buy now</button>'}<a class="pp-wa" id="waBtn" target="_blank" rel="noopener">Order on WhatsApp</a></div>
         </div>
+        ${combo ? `<div class="pp-bundle" data-a id="bundle"></div>` : ''}
         <p class="pp-ok" data-a>Inclusive of all taxes. ${[data.shipFrom && `Free shipping above ${inr(data.shipFrom)}`, data.cod && 'cash on delivery', '7-day returns'].filter(Boolean).join(', ')}.</p>
       </div>
       <div class="pp-rest">
@@ -84,6 +105,13 @@
         $('qty').textContent = qty; bar.querySelector('span').textContent = inr(v.price * qty);
         $('addBtn').textContent = ok ? `Add to bag · ${inr(v.price * qty)}` : 'Sold out'; $('addBtn').disabled = $('buyBtn').disabled = bar.querySelector('button').disabled = !ok;
       }
+      if (combo) {
+        const c = D.mainVariant(combo), was = c.compare && c.compare > c.price ? c.compare : 0, save = was ? was - c.price : 0;
+        $('bundle').innerHTML = `<div class="pb-top"><span class="pb-kick">Bundle &amp; save</span>${save ? `<b class="pb-save">Save ${inr(save)}</b>` : ''}</div>
+          <a class="pb-name" href="${esc(combo.url)}">${esc(combo.title)}</a>
+          <div class="pb-cmp"><div><small>This bottle</small><span>${inr(v.price)}</span></div><i>vs</i><div class="pb-best"><small>Bundle</small><span>${inr(c.price)}${was ? `<s>${inr(was)}</s>` : ''}</span></div></div>
+          ${combo.soon ? `<a class="pb-add" href="${D.orderLink(combo)}" target="_blank" rel="noopener">Order the bundle on WhatsApp</a>` : `<button type="button" class="pb-add" data-bundle="${c.id}">Add the bundle · ${inr(c.price)}</button>`}`;
+      }
       box.querySelectorAll('[data-v]').forEach((b) => { const x = +b.dataset.v === v.id; b.classList.toggle('active', x); b.setAttribute('aria-pressed', x); });
     }
     box.addEventListener('click', (e) => {
@@ -93,6 +121,12 @@
         if (v.image && pics.length) { const k = pics.findIndex((im) => im.src === v.image); if (k < 0) strip.firstElementChild.src = v.image; toPic(Math.max(0, k)); }
       }
       if (t) toPic(+t.dataset.i);
+      const bb = e.target.closest('[data-bundle]');
+      if (bb) { bb.disabled = true; D.add(+bb.dataset.bundle, 1, bb).then((ok) => { bb.disabled = false; if (ok) D.openBag(); }); }
+      /* the hidden surprise: the bottle, a little friend and a spray of notes */
+      if (e.target.closest('#magic') || (e.target.closest('.pp-strip') && !e.target.closest('button,a'))) {
+        window.DeshmeSurprise?.open({ p, who, tint, art, notes, fam, price: inr(v.price), add: p.soon || !v.available ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
+      }
     });
     if (!p.soon) {
       const add = (b) => { b.disabled = true; D.add(v.id, qty, b).then((ok) => { paint(); if (ok) D.openBag(); }); };
