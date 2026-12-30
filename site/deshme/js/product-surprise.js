@@ -78,7 +78,7 @@
     /* one soft puff, drawn once and stamped many times */
     if (!st.blob) {
       const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.4, `rgba(${Math.min(255, rgb[0] + 120)},${Math.min(255, rgb[1] + 120)},${Math.min(255, rgb[2] + 120)},.45)`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      gr.addColorStop(0, 'rgba(255,255,255,.42)'); gr.addColorStop(.5, `rgba(${Math.min(255, rgb[0] + 120)},${Math.min(255, rgb[1] + 120)},${Math.min(255, rgb[2] + 120)},.16)`); gr.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64); st.blob = c;
     }
     const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -110,7 +110,7 @@
           g.strokeStyle = `rgba(255,255,255,${.5 * fade})`; g.lineWidth = q.r; g.beginPath(); g.moveTo(q.x - q.vx * .9, q.y - q.vy * .9); g.lineTo(q.x, q.y); g.stroke();
         } else if (!q.m) q.life = q.max;                               /* most droplets just vanish */
         else {                                                         /* the rest hang as a soft growing mist */
-          q.r = Math.min(q.r + .38, 30); g.globalAlpha = .05 * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
+          q.r = Math.min(q.r + .38, 30); g.globalAlpha = .15 * fade * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
         }
       }
       g.globalCompositeOperation = 'source-over';
