@@ -71,8 +71,8 @@
     clearTimeout(st.t); clearTimeout(st.t2); el.classList.remove('sprayed'); void el.offsetWidth; el.classList.add('spraying', 'opened');
     const R = el.getBoundingClientRect(), b = el.querySelector('.sx-bottle').getBoundingClientRect(), W = R.width, H = R.height, dpr = Math.min(2, devicePixelRatio || 1);
     /* the nozzle sits just under the cap; one friend: the mist goes away from them and up, two: straight up between them */
-    const two = el.classList.contains('two'), dir = 1, ang = two ? -Math.PI / 2 + .25 : -Math.PI / 5;
-    const nx = b.left - R.left + b.width * (two ? .56 : .62), ny = b.top - R.top + b.height * .27;
+    const two = el.classList.contains('two'), dir = 1, ang = -.32;
+    const nx = b.left - R.left + b.width * .6, ny = b.top - R.top + b.height * .29;
     cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const rgb = o.tint.match(/\w\w/g).map((h) => parseInt(h, 16));
     /* one soft puff, drawn once and stamped many times */
@@ -87,8 +87,8 @@
       if (calm) return;
       for (let f = 0; f < 10; f++) setTimeout(() => {
         for (let i = 0; i < 18; i++) {
-          const a = ang * dir + gauss() * .2, v = 4 + Math.random() * 10;
-          st.parts.push({ x: nx, y: ny, vx: Math.cos(a) * v * (two ? 1 : dir), vy: Math.sin(a) * v, r: .6 + Math.random() * 1.2, life: 0, max: 130 + Math.random() * 90, s: Math.random() * 6.28, m: Math.random() < .3 });
+          const a = ang + gauss() * .16, v = 5 + Math.random() * 9;
+          st.parts.push({ x: nx, y: ny, vx: Math.cos(a) * v * (two ? 1 : dir), vy: Math.sin(a) * v, r: .6 + Math.random() * 1.2, life: 0, max: 95 + Math.random() * 60, s: Math.random() * 6.28, m: Math.random() < .3 });
         }
       }, f * 16);
     };
@@ -100,23 +100,24 @@
       for (const q of st.parts) {
         q.life++;
         const sp = Math.hypot(q.vx, q.vy);
-        q.vx *= sp > 2 ? .885 : .97; q.vy *= sp > 2 ? .885 : .97;
-        q.vy -= .018;                                                  /* warm mist rises */
-        q.vx += Math.sin(q.s + q.life * .05) * .03;                    /* and curls a little */
+        q.vx *= sp > 2 ? .885 : .955; q.vy *= sp > 2 ? .885 : .955;
+        q.vy -= sp > 2 ? .01 : .012;                                   /* the mist drifts up softly */
+        q.vx += Math.sin(q.s + q.life * .05) * .02; q.vy += Math.cos(q.s * 1.7 + q.life * .04) * .015;   /* and curls */
+        if (sp <= 2.2 && q.m && !q.d) { q.d = 1; q.vx += gauss() * .9; q.vy += gauss() * .7; }       /* spreads out as it slows */
         q.x += q.vx; q.y += q.vy;
         const k = q.life / q.max, fade = k < .1 ? k / .1 : 1 - (k - .1) / .9;
         if (sp > 2.2) {                                                /* still a droplet: a short bright streak */
           g.strokeStyle = `rgba(255,255,255,${.5 * fade})`; g.lineWidth = q.r; g.beginPath(); g.moveTo(q.x - q.vx * .9, q.y - q.vy * .9); g.lineTo(q.x, q.y); g.stroke();
         } else if (!q.m) q.life = q.max;                               /* most droplets just vanish */
         else {                                                         /* the rest hang as a soft growing mist */
-          q.r = Math.min(q.r + .45, 34); g.globalAlpha = .09 * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
+          q.r = Math.min(q.r + .38, 30); g.globalAlpha = .07 * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
         }
       }
       g.globalCompositeOperation = 'source-over';
       if (st.parts.length || performance.now() < until) st.raf = requestAnimationFrame(tick);
     };
     tick();
-    const x0 = nx + Math.cos(ang) * 70 * (two ? 1 : dir), y0 = ny + Math.sin(ang) * 70;
+    const x0 = nx + Math.cos(ang) * 60, y0 = ny + Math.sin(ang) * 60;
 
     /* the notes: their own pictures where there are some, else beads with the first letter */
     const box = el.querySelector('.sx-notes'), sr = box.getBoundingClientRect(); box.innerHTML = '';
@@ -126,7 +127,7 @@
       d.innerHTML = (n.art ? `<img src="/deshme/img/notes/${n.art}0.webp" alt="">` : `<i>${esc(n.name[0])}</i>`) + `<b>${esc(n.name)}</b>`;
       box.append(d);
       const k = list.length > 1 ? i / (list.length - 1) : .5;
-      const fx = Math.min(W - 40, Math.max(40, x0 + (k - .5) * (W - 90))), fy = Math.max(i % 2 ? 50 : 36, y0 - 70 - Math.sin(k * Math.PI) * 30 - Math.random() * 20);
+      const fx = Math.min(W - 40, Math.max(40, W / 2 + (k - .5) * (W - 90))), fy = Math.max(i % 2 ? 50 : 36, y0 - 70 - Math.sin(k * Math.PI) * 30 - Math.random() * 20);
       const sx = x0 - (sr.left - R.left), sy = y0 - (sr.top - R.top);
       d.style.left = sx + 'px'; d.style.top = sy + 'px';
       if (calm) { d.style.transform = `translate(${fx - x0}px,${fy - y0}px)`; d.style.opacity = 1; return; }
