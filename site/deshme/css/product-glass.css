@@ -81,15 +81,15 @@ body:has(.pp){background:#F7F0E4}
 .sx-kid{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
 .sx-bottle{position:absolute;top:12%;left:42%;width:17%;height:auto;z-index:1;cursor:pointer;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
 .sx.two .sx-bottle{left:50%;width:15%;margin-left:-7.500%}
-.pp-sec.in .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both}.pp-sec.in .sx-k2{animation-delay:.35s}.pp-sec.in .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both}
+.pp-try.in .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both}.pp-try.in .sx-k2{animation-delay:.35s}.pp-try.in .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both}
 .sx-head{transform-origin:80px 120px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .sx-arm{transform-origin:104px 138px;transition:transform .35s}
 .sx-shut,.sx-ooh{opacity:0;transition:opacity .2s}.sx-open,.sx-smile{transition:opacity .2s}
 .sx.spraying .sx-open,.sx.spraying .sx-smile{opacity:0}.sx.spraying .sx-shut,.sx.spraying .sx-ooh{opacity:1}
-.sx.spraying .sx-head{transform:rotate(-7deg)}.pp-sec .sx.spraying .sx-arm{animation:sxArm .43s 2 ease-in-out}
+.sx.spraying .sx-head{transform:rotate(-7deg)}.pp-try .sx.spraying .sx-arm{animation:sxArm .43s 2 ease-in-out}
 @keyframes sxArm{45%{transform:rotate(-16deg) translateY(3px)}}
-.pp-sec.in .sx.spraying .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both,sxPress .43s 2 ease-in-out}
-.pp-sec.in .sx.sprayed .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both,sxHop .7s cubic-bezier(.3,1.5,.5,1)}.pp-sec.in .sx.sprayed .sx-k2{animation-delay:.35s,0s}.sx.sprayed .sx-head{transform:rotate(4deg)}
+.pp-try.in .sx.spraying .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both,sxPress .43s 2 ease-in-out}
+.pp-try.in .sx.sprayed .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both,sxHop .7s cubic-bezier(.3,1.5,.5,1)}.pp-try.in .sx.sprayed .sx-k2{animation-delay:.35s,0s}.sx.sprayed .sx-head{transform:rotate(4deg)}
 @keyframes sxPop{from{transform:scale(.4) translateY(30px);opacity:0}}
 @keyframes sxDrop{from{transform:translateY(-60px) rotate(-12deg);opacity:0}}
 @keyframes sxPress{45%{translate:0 4px;scale:1 .97}}
@@ -134,3 +134,42 @@ body:has(.pp){background:#F7F0E4}
 
 .sx-occ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:12.500px;font-weight:600;color:#E5D6BF}.sx-occ span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}
 @media(max-width:480px){.sx-note b{font-size:9.500px}}
+
+/* ---------- compact sheet: name, price under it, chips, the spray box, pills (owner's layout, Dec 2026) ---------- */
+.pp-sheet{padding:24px 18px 22px!important}
+.pp-kind{font-size:12.500px!important}
+.pp-name{display:block!important;margin:2px 0 8px!important}
+.pp h1{font-size:clamp(26px,7.200vw,38px)!important;line-height:1.08!important}
+.pp-price{display:flex!important;align-items:baseline;gap:8px;margin-top:4px;text-align:left!important;font-size:18px!important}
+.pp-price s{display:inline!important;font-size:13px!important}.pp-price em{display:inline!important;font-size:12.500px!important}
+.pp-chips{margin:0 0 12px!important}
+.pp-sizes{margin-bottom:12px!important}.pp-sizes button{min-height:38px!important;padding:0 14px!important;font-size:13.500px!important}
+.pp-try{margin:0 -4px}
+.pp-pills{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.pp-pills li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;color:#4A3A2B;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(160,120,70,.24)}
+.pp-pills li::before{content:"✓";font-size:11px;font-weight:800;color:#1F8F4E}
+.pp .pp-pills a{text-decoration:none;color:inherit}
+.pp-bundle{margin-top:12px!important}
+/* the spray box, smaller */
+.sx{padding:64px 12px 12px!important;border-radius:20px!important}
+.sx-stage{width:min(100%,300px)!important}.sx.two .sx-stage{width:min(100%,340px)!important}
+.sx-tap{height:36px!important;margin-top:4px!important;font-size:11.500px!important}.sx-tap i{width:24px!important;height:24px!important}
+.sx-note{transform-origin:center}.sx-note img,.sx-note i{width:40px!important;height:40px!important}.sx-note b{font-size:9.500px!important}
+.sx .sx-card,.sx.told .sx-card{max-height:none!important;opacity:1!important;margin-top:10px!important;padding:12px!important;border-radius:16px!important;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.sx-lead{font-size:13px!important;margin-bottom:10px!important}
+.sx-acc{gap:5px!important}.sx-acc div{height:20px!important}.sx-acc span{font-size:11px!important}
+.sx-occ{margin-top:10px!important}
+/* everything below: tighter */
+.pp-rest{padding-top:12px!important}
+.pp-sec{padding:18px 16px!important;border-radius:22px!important}.pp-sec+.pp-sec{margin-top:12px!important}
+.pp h2{font-size:clamp(21px,5.600vw,28px)!important;margin-bottom:10px!important}
+.pp-how li{padding:8px 0!important;font-size:14.500px!important}.pp-how b{font-size:34px!important;flex-basis:30px!important}
+.pp-desc{font-size:15px!important}
+.pp-bar-wa{flex:none;height:50px;display:grid;place-items:center;padding:0 20px;border-radius:99px;background:#1F8F4E;color:#fff!important;font-weight:700;text-decoration:none}
+@media(min-width:900px){
+  .pp-sheet{padding:32px clamp(28px,4vw,60px)!important;justify-content:flex-start!important}
+  .sx{padding-top:72px!important;max-width:none!important}
+  .pp-sec{padding:24px 28px!important}
+}
+.pp-bar{background:rgba(255,250,242,.94)!important}
+@media(min-width:900px){.pp-bar{left:76%!important;width:min(440px,40vw)!important}}

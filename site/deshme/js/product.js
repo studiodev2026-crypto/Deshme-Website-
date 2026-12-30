@@ -70,21 +70,16 @@
         <div class="pp-name" data-a><h1>${esc(p.title)}</h1><div class="pp-price" id="price"></div></div>
         ${total ? `<div data-a><${n ? 'a href="#reviews"' : 'span'} class="pp-stars">★ ${esc(avg)} · ${total} review${total > 1 ? 's' : ''}</${n ? 'a' : 'span'}></div>` : ''}
         ${chips.length ? `<div class="pp-chips" data-a>${chips.map((c, i) => `<span${i ? '' : ` class="who-${who}"`}>${esc(c)}</span>`).join('')}</div>` : ''}
-        ${lead ? `<p class="pp-lead" data-a>${esc(lead)}</p>` : ''}
         ${p.variants.length > 1 ? `<div class="pp-sizes" data-a role="group" aria-label="Size">${p.variants.map((x) => `<button type="button" data-v="${x.id}" ${x.available ? '' : 'disabled'}>${esc(x.title)}</button>`).join('')}</div>` : ''}
-        <div class="pp-buy" data-a>
-          ${p.soon ? '' : `<div class="pp-qty" role="group" aria-label="Quantity"><button type="button" id="minus" aria-label="One less">−</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="One more">+</button></div>
-          <button type="button" class="pp-add" id="addBtn"></button>`}
-          <div class="pp-two">${p.soon ? '' : '<button type="button" id="buyBtn">Buy now</button>'}<a class="pp-wa" id="waBtn" target="_blank" rel="noopener">Order on WhatsApp</a></div>
-        </div>
+        <div class="pp-try" data-a id="try"><div id="sxBox"></div></div>
+        <ul class="pp-pills" data-a>
+          <li><a href="/pages/return-exchange">7-day easy returns</a></li><li>Inclusive of all taxes</li>${data.shipFrom ? `<li><a href="/pages/shipping-policy">Free shipping above ${inr(data.shipFrom)}</a></li>` : ''}${data.cod ? '<li>Cash on delivery</li>' : ''}
+        </ul>
         ${combo ? `<div class="pp-bundle" data-a id="bundle"></div>` : ''}
-        <p class="pp-ok" data-a>Inclusive of all taxes. ${[data.shipFrom && `Free shipping above ${inr(data.shipFrom)}`, data.cod && 'cash on delivery', '7-day returns'].filter(Boolean).join(', ')}.</p>
       </div>
       <div class="pp-rest">
-        ${sec('Spray it, see it', '<p class="pp-fam">Tap the bottle and smell it with your eyes.</p><div id="sxBox"></div>', 'try')}
         ${longer ? sec('About this scent', '<div class="pp-desc" id="desc"></div>') : ''}
         ${sec('How to wear it', `<ol class="pp-how" data-a>${['Spray on clean, moisturised skin from about 15 cm away.', 'Aim for the pulse points: neck, wrists and behind the ears.', 'Let it dry on its own. Rubbing dulls the scent.'].map((x, i) => `<li style="--i:${i}"><b>${i + 1}</b>${x}</li>`).join('')}</ol>`)}
-        ${sec('Delivery and returns', `<dl class="pp-facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
         ${n ? sec(`Customer reviews (${total})`, `<div class="pp-rv">${reviews.map((r) => `<article data-a><header><div><strong>${esc(r.author)}</strong><small>${esc(r.date)}${r.verified ? ' · Verified buyer' : ''}</small></div>${D.starsHTML(r.rating)}</header>${r.title ? `<p><strong>${esc(r.title)}</strong></p>` : ''}<p>${esc(r.text)}</p></article>`).join('')}</div>`, 'reviews') : ''}
         ${others.length ? sec('You may also love', `<div class="pp-row">${others.map(({ x, s }, i) => { const w = D.mainVariant(x), h = D.wished(x.handle); return `<article class="pp-card" data-a style="--k:${i}"><a href="${esc(x.url)}"><span class="pp-pic">${D.pic(x)}</span><strong>${esc(x.title)}</strong><small>${s.length ? `Also ${list(s.slice(0, 2)).toLowerCase()}` : "More from d'eshme"}</small></a>
           <button type="button" class="pp-heart ${h ? 'wished' : ''}" data-wish="${esc(x.handle)}" aria-pressed="${h}" aria-label="Save ${esc(x.title)}">${h ? '♥' : '♡'}</button>
@@ -93,24 +88,23 @@
     if ($('desc')) $('desc').innerHTML = p.description;      // written by the owner in Admin
 
     const bar = document.createElement('div'); bar.className = 'pp-bar'; bar.inert = true;
-    if (!p.soon) { bar.innerHTML = `<p><b>${esc(p.title)}</b><span></span></p><button type="button">Add to bag</button>`; document.body.append(bar); }
+    bar.innerHTML = `<p><b>${esc(p.title)}</b><span>${inr(v.price)}</span></p>${p.soon ? `<a class="pp-bar-wa" href="${D.orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp</a>` : '<button type="button">Add to bag</button>'}`; document.body.append(bar);
 
     const photo = box.querySelector('.pp-photo'), strip = box.querySelector('.pp-strip'), thumbs = [...box.querySelectorAll('.pp-thumbs button')];
     const toPic = (i) => strip.scrollTo({ left: i * strip.clientWidth, behavior: D.calm ? 'auto' : 'smooth' });
     const mark = () => { const k = Math.round(strip.scrollLeft / strip.clientWidth); thumbs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); }); };
     strip.addEventListener('scroll', mark, { passive: true }); mark();
-    const sx = $('sxBox') && window.DeshmeSurprise?.mount($('sxBox'), { p, who, tint, art, notes, fam, lead, occ, price: inr(v.price), add: p.soon ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
+    const sx = $('sxBox') && window.DeshmeSurprise?.mount($('sxBox'), { p, who, tint, art, notes, fam, lead, occ, price: inr(v.price), add: null });
 
     function paint() {
       const ok = v.available, off = D.offPct(v);
       $('price').innerHTML = inr(v.price) + (off ? `<s>${inr(v.compare)}</s><em>${off}% off</em>` : '');
       $('kind').textContent = [p.type || 'Perfume', v.title].filter(Boolean).join(', ');
       $('stock').className = ok ? '' : 'out'; $('stock').textContent = ok ? 'In stock' : 'Sold out';
-      $('waBtn').href = D.waLink(`Hi d'eshme! I want to order ${qty} x ${p.title}${v.title ? ` (${v.title})` : ''}, ${inr(v.price * qty)}.`);
       const sa = box.querySelector('.sx-add'); if (sa) { sa.textContent = `Add to bag · ${inr(v.price)}`; sa.hidden = !ok; }
       if (!p.soon) {
-        $('qty').textContent = qty; bar.querySelector('span').textContent = inr(v.price * qty);
-        $('addBtn').textContent = ok ? `Add to bag · ${inr(v.price * qty)}` : 'Sold out'; $('addBtn').disabled = $('buyBtn').disabled = bar.querySelector('button').disabled = !ok;
+        bar.querySelector('span').textContent = inr(v.price);
+        bar.querySelector('button').textContent = ok ? 'Add to bag' : 'Sold out'; bar.querySelector('button').disabled = !ok;
       }
       if (combo) {
         const c = D.mainVariant(combo), was = c.compare && c.compare > c.price ? c.compare : 0, save = was ? was - c.price : 0;
@@ -137,20 +131,16 @@
       }
     });
     if (!p.soon) {
-      const add = (b) => { b.disabled = true; D.add(v.id, qty, b).then((ok) => { paint(); if (ok) D.openBag(); }); };
-      $('minus').onclick = () => { qty = Math.max(1, qty - 1); paint(); };
-      $('plus').onclick = () => { qty = Math.min(20, qty + 1); paint(); };
-      $('addBtn').onclick = (e) => add(e.currentTarget); bar.querySelector('button').onclick = (e) => add(e.currentTarget);
-      $('buyBtn').onclick = (e) => { e.currentTarget.disabled = true; D.buyNow(v.id, qty).then(paint); };
+      bar.querySelector('button').onclick = (e) => { const b = e.currentTarget; b.disabled = true; D.add(v.id, 1, b).then((ok) => { paint(); if (ok) D.openBag(); }); };
     }
 
-    /* the buy bar is there whenever the button is not (and the footer is not yet) */
+    /* the buy bar is the page's one Add to bag: always there, until the footer comes */
     const head = $('siteHeader'); let wait = false;
     const measure = () => box.style.setProperty('--hh', head.offsetHeight + 'px');
     const move = () => {
       wait = false; if (!photo.isConnected) return;
-      if (p.soon) return; const r = $('addBtn').getBoundingClientRect(), f = document.querySelector('.parfs-footer').getBoundingClientRect().top;
-      const show = v.available && (r.top > innerHeight - 30 || r.bottom < head.offsetHeight) && f > innerHeight - 40; bar.classList.toggle('on', show); bar.inert = !show;
+      const f = document.querySelector('.parfs-footer')?.getBoundingClientRect().top ?? 1e6;
+      const show = f > innerHeight - 40; bar.classList.toggle('on', show); bar.inert = !show;
     };
     const soon = () => { if (!wait) { wait = true; requestAnimationFrame(move); } };
     addEventListener('scroll', soon, { passive: true }); addEventListener('resize', () => { measure(); soon(); mark(); }); measure(); paint(); setTimeout(soon, D.calm ? 0 : 1300);
