@@ -1,45 +1,29 @@
-/* Home: 6 reasons to trust d'eshme */
-.tr6{padding:64px clamp(18px,5vw,64px) 60px;background:#FBF5EA;color:#2B2118}
-.tr6-head{text-align:center;max-width:620px;margin:0 auto 34px}
-.tr6-title{font:500 clamp(28px,3.4vw,42px)/1.1 var(--font-serif);margin:10px 0 0;color:#2B2118;letter-spacing:-.01em}
-.tr6-sub{margin:10px 0 0;font-size:15px;color:#6B5643}
-.tr6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:0 auto}
-.tr6-card{position:relative;display:flex;flex-direction:column;padding:26px 24px 22px;border-radius:22px;background:#FFFDF8;border:1px solid #EADCC0;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
-.tr6-card:hover{transform:translateY(-4px);border-color:#D9B97E;box-shadow:0 22px 40px -28px rgba(90,55,18,.45)}
-.tr6-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;margin-bottom:18px;color:#8E5B28;background:linear-gradient(150deg,#FFF8EA,#F1DDB5);box-shadow:inset 0 0 0 1px #E7CF9F}
-.tr6-card h3{font:500 21px/1.2 var(--font-serif);margin:0 0 8px;color:#2B2118}
-.tr6-card p{margin:0;font-size:14px;line-height:1.55;color:#6B5643}
-.tr6-card a{margin-top:14px;align-self:flex-start;font-size:13px;font-weight:600;color:#8E5B28;text-decoration:none;border-bottom:1px solid #D9B97E;padding-bottom:1px}
-.tr6-card a:hover{color:#2B2118;border-color:#2B2118}
-.tr6-card:first-child{background:linear-gradient(150deg,#2B2118,#45331F);border-color:#2B2118}
-.tr6-card:first-child h3{color:#FBF3E6}.tr6-card:first-child p{color:#D9C6A6}.tr6-card:first-child .tr6-ic{background:#C8944F;color:#2B2118;box-shadow:none}
-.tr6-card:first-child a{color:#E9C98F;border-color:#8E6A3A}.tr6-card:first-child a:hover{color:#fff;border-color:#fff}
-@media(max-width:900px){.tr6-grid{grid-template-columns:1fr 1fr;gap:12px}}
-@media(max-width:560px){
-  .tr6{padding:48px 16px 44px}.tr6-head{margin-bottom:24px}.tr6-sub{font-size:14px}
-  .tr6-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .tr6-card{padding:16px 14px 15px;border-radius:18px}
-  .tr6-card:first-child,.tr6-card:last-child{grid-column:1/-1}
-  .tr6-ic{width:40px;height:40px;border-radius:12px;margin-bottom:12px}.tr6-ic svg{width:20px;height:20px}
-  .tr6-card h3{font-size:16.5px;margin-bottom:5px}.tr6-card p{font-size:12.5px;line-height:1.5}.tr6-card a{font-size:12px;margin-top:10px}
+/* Home: 6 reasons to trust d'eshme. One row of three; the next three take their place, and round again. */
+.tr6{padding:40px clamp(16px,5vw,64px) 34px;background:#FBF5EA;color:#2B2118}
+.tr6-head{text-align:center;max-width:620px;margin:0 auto 20px}
+.tr6-title{font:500 clamp(22px,2.600vw,32px)/1.15 var(--font-serif);margin:6px 0 0;color:#2B2118;letter-spacing:-.01em}
+.tr6-sub{display:none}
+.tr6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:0 auto}
+.tr6-card{grid-row:1;display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:#FFFDF8;border:1px solid #EADCC0;
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transition:opacity .28s ease,transform .28s ease,visibility 0s .28s}
+.tr6-card:nth-child(1),.tr6-card:nth-child(4){grid-column:1}.tr6-card:nth-child(2),.tr6-card:nth-child(5){grid-column:2}.tr6-card:nth-child(3),.tr6-card:nth-child(6){grid-column:3}
+.tr6-grid:not(.p2) .tr6-card:nth-child(-n+3),.tr6-grid.p2 .tr6-card:nth-child(n+4){opacity:1;visibility:visible;transform:none;transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s;transition-delay:calc(.3s + var(--k)*.08s),calc(.3s + var(--k)*.08s),.28s}
+.tr6-card:nth-child(3n+1){--k:0}.tr6-card:nth-child(3n+2){--k:1}.tr6-card:nth-child(3n){--k:2}
+.tr6-ic{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;color:#8E5B28;background:linear-gradient(150deg,#FFF8EA,#F1DDB5);box-shadow:inset 0 0 0 1px #E7CF9F}
+.tr6-ic svg{width:22px;height:22px}
+.tr6-card h3{font:500 17px/1.2 var(--font-serif);margin:0;color:#2B2118}
+.tr6-card p{margin:3px 0 0;font-size:12.500px;line-height:1.4;color:#6B5643;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tr6-card a{display:none}
+.tr6-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.tr6-dots i{width:6px;height:6px;border-radius:99px;background:#DCC79F;cursor:pointer;transition:width .35s,background .35s}.tr6-dots i.on{width:22px;background:#8E5B28}
+/* phones: the same three side by side, just the icon and the name */
+@media(max-width:700px){
+  .tr6{padding:28px 12px 24px}.tr6-head{margin-bottom:14px}.tr6-title{font-size:21px}
+  .tr6-grid{gap:8px}
+  .tr6-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 8px 12px;border-radius:16px;row-gap:9px}
+  .tr6-ic{grid-row:auto;width:40px;height:40px;border-radius:12px}.tr6-ic svg{width:20px;height:20px}
+  .tr6-card h3{font-size:13.500px;line-height:1.25}
+  .tr6-card p{display:none}
 }
-
-/* phones and tablets: one short row that slides by itself, instead of a tall pile of cards */
-.tr6-dots{display:none}
-@media(max-width:900px){
-  .tr6{padding:36px 0 30px}
-  .tr6-head{margin-bottom:16px;padding:0 20px}.tr6-title{font-size:24px}.tr6-sub{display:none}
-  .tr6-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 20px 6px;scroll-padding:0 20px}
-  .tr6-grid::-webkit-scrollbar{display:none}
-  .tr6-card,.tr6-card:first-child,.tr6-card:last-child{grid-column:auto;flex:0 0 78%;scroll-snap-align:start;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:start;padding:14px 14px 14px 12px;border-radius:18px;min-height:0}
-  .tr6-card:hover{transform:none}
-  .tr6-ic{width:44px;height:44px;margin:0;border-radius:12px;grid-row:1/4}.tr6-ic svg{width:21px;height:21px}
-  .tr6-card h3{font-size:16px;margin:2px 0 3px}
-  .tr6-card p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tr6-card a{margin-top:6px;font-size:11.5px}
-  .tr6-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
-  .tr6-dots i{width:6px;height:6px;border-radius:99px;background:#DCC79F;transition:width .35s,background .35s}.tr6-dots i.on{width:20px;background:#8E5B28}
-}
-@media(max-width:900px){.tr6-card p{-webkit-line-clamp:3}}
-/* the dark strip below repeated four of the six reasons */
+@media(prefers-reduced-motion:reduce){.tr6-card{transition:none}}
 #trustStrip{display:none}
