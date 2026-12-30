@@ -39,7 +39,7 @@
     const p = o.p, kids = o.who === 'unisex' ? ['boy', 'girl'] : [o.who === 'her' ? 'girl' : 'boy'];
     const bottle = o.art ? `/deshme/img/bottles/${o.art}.webp` : (p.images[0]?.src || '/deshme/img/bottles/clear.webp');
     const fam = o.fam.length ? o.fam : ['Fresh'];
-    const el = document.createElement('div'); el.className = 'sx' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
+    const el = document.createElement('div'); el.className = 'sx told' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
     el.innerHTML = `<canvas class="sx-mist" aria-hidden="true"></canvas>
       <div class="sx-stage">
         <div class="sx-k sx-k1">${kid(kids[0], o.tint)}</div><img class="sx-bottle" src="${bottle}" alt="">${kids[1] ? `<div class="sx-k sx-k2">${kid(kids[1], o.tint)}</div>` : ''}
@@ -47,12 +47,9 @@
       </div>
       <button type="button" class="sx-tap"><i>✦</i><span>Tap to spray</span></button>
       <div class="sx-card" aria-live="polite">
-        <small>${{ her: 'For her', him: 'For him', unisex: 'For him and her' }[o.who]}</small>
-        <h3>${esc(p.title)}</h3>
         ${o.lead ? `<p class="sx-lead">${esc(o.lead)}</p>` : ''}
         <div class="sx-acc">${fam.map((f, i) => `<div style="--w:${Math.max(42, 100 - i * 17)}%;--c:${ACC[f] || o.tint};--i:${i}"><span>${esc(f)}</span></div>`).join('')}</div>
         ${o.occ && o.occ.length ? `<p class="sx-occ">Best for ${o.occ.map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : ''}
-        ${o.notes.length ? `<p class="sx-nl">${o.notes.slice(0, 8).map((n) => esc(n.name)).join(' · ')}</p>` : ''}
         ${o.add ? `<div class="sx-do"><button type="button" class="sx-add">Add to bag · ${o.price}</button></div>` : ''}
       </div>`;
     host.replaceChildren(el);
