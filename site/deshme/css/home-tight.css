@@ -1,0 +1,21 @@
+/* Home, below the 6 reasons: a slimmer ribbon, a shorter signature picture, smaller ingredient cards. Loads last. */
+.scroll-velocity-ribbon{padding:7px 0!important;border-width:0!important}
+.svr-track{font-size:9.500px!important;letter-spacing:.22em!important;gap:20px!important}
+.parfs-spotlight{padding-bottom:28px!important}
+.palm{height:min(62vh,540px)!important;height:min(62svh,540px)!important;min-height:420px!important;margin-bottom:18px!important}
+.palm-name{top:34px!important}
+.palm-link strong{font-size:min(9vw,44px)!important}
+.palm-link img{height:56%!important;bottom:13%!important}
+.palm-low{bottom:4%!important;font-size:11px!important}
+.ingredients-marquee-wrap{padding:4px 0 6px!important}
+.ing-card{flex:0 0 150px!important;padding:16px 12px!important}
+.ing-card .ing-icon svg{width:24px;height:24px}
+.ing-card h4{font-size:11.500px!important;margin:8px 0 2px!important}
+.ing-link{font-size:.85rem!important}
+.ing-caption{margin-top:12px!important;font-size:.66rem!important}
+@media(max-width:700px){
+  .palm{height:440px!important;min-height:0!important}
+  .palm-name{top:26px!important}.palm-link strong{font-size:34px!important}
+  .palm-link img{height:58%!important;bottom:12%!important}
+  .ing-card{flex:0 0 128px!important;padding:14px 10px!important}
+}
