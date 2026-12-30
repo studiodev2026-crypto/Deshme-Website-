@@ -62,6 +62,14 @@ function ds_products(array $rows, bool $full): array
         $tags[(int) $t['product_id']][] = $t['tag'];
     }
 
+    /* the perfume details from Admin > Products > Metafields (namespace deshme): who it is for, notes, accords, occasions */
+    $details = [];
+    foreach (Database::all("SELECT product_id, mkey, value FROM product_metafields WHERE product_id IN ($in) AND namespace = 'deshme'", $ids) as $m) {
+        $v = (string) $m['value'];
+        $j = str_starts_with(ltrim($v), '[') ? json_decode($v, true) : null;
+        $details[(int) $m['product_id']][(string) $m['mkey']] = is_array($j) ? array_values(array_filter(array_map('strval', $j), 'strlen')) : trim($v);
+    }
+
     $out = [];
     foreach ($rows as $p) {
         $id = (int) $p['id'];
@@ -103,6 +111,7 @@ function ds_products(array $rows, bool $full): array
             'variants' => $vs,
             'collections' => $cols[$id] ?? [],
             'tags' => $tags[$id] ?? [],
+            'details' => (object) ($details[$id] ?? []),
             'rating' => $p['rating'] !== null ? (float) $p['rating'] : null,
             'reviews' => (int) $p['rating_count'],
             'sold' => (int) $p['units_sold'],

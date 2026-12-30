@@ -56,7 +56,10 @@
   /* Scent families and ingredient pictures. Both are read from the words the owner wrote (title, tags, description). */
   const SCENTS = [['Citrus', /lemon|lime\b|orange|citrus|bergamot|petitgrain|grapefruit/i, 'lemon'], ['Fruity', /apple|berry|peach|fruit|plum|cherry|lychee/i, 'apple'], ['Spicy', /cinnamon|anise|saffron|clove|pepper|cardamom|spic/i, 'anise'], ['Floral', /orchid|\brose\b|jasmine|mogra|flower|floral|lavender|tuberose|neroli/i, 'flower'], ['Woody', /wood|\boud\b|cedar|vetiver|patchouli/i, 'wood'], ['Fresh', /leaf|leaves|mint|eucalyptus|aqua|sea salt|fresh/i, 'leaf'], ['Sweet', /vanilla|honey|caramel|almond|tonka/i, 'pod']];
   const NOTES = [['Lemon', /\blemon/i, 'lemon'], ['Lime', /\blimes?\b/i, 'lime'], ['Blood orange', /\bblood orange/i, 'blood'], ['Red apple', /\bapple/i, 'apple'], ['Cinnamon', /\bcinnamon/i, 'cinnamon'], ['Star anise', /\banise/i, 'anise'], ['Orchid', /\borchid/i, 'flower'], ['Green leaves', /\bgreen (leaf|leaves)|crushed leaves/i, 'leaf'], ['Sandalwood', /\bsandalwood/i, 'wood'], ['Vanilla', /\bvanilla/i, 'pod']];
-  const textOf = (p) => { const d = document.createElement('div'); d.innerHTML = (p.description || '').replace(/</g, ' <'); return [p.title, p.type, p.short, d.textContent, ...p.tags].join(' '); };
+  const detailText = (p) => Object.values(p.details || {}).flat().join(' ');
+  const textOf = (p) => { const d = document.createElement('div'); d.innerHTML = (p.description || '').replace(/</g, ' <'); return [p.title, p.type, p.short, d.textContent, ...p.tags, detailText(p)].join(' '); };
+  /* a note's picture, when there is one */
+  const noteArt = (name) => (NOTES.find((n) => n[1].test(name)) || [])[2] || '';
   const scentsOf = (p) => SCENTS.filter((s) => s[1].test(textOf(p))).map((s) => s[0]);
   const notesOf = (p) => { const t = textOf(p); return NOTES.filter((n) => n[1].test(t)).map(([name, , art]) => ({ name, art })); };
   const noteImg = (k) => `<img src="/deshme/img/notes/${k}0.webp" alt="" loading="lazy">`;
@@ -301,5 +304,5 @@
 
   chrome(); onScroll();
   $('menu').addEventListener('wheel', (e) => { if (!e.target.closest('.nav-drawer-panel')) e.preventDefault(); }, { passive: false });
-  window.Deshme = { contact: { whatsapp: WA_SHOW, email: EMAIL }, $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
+  window.Deshme = { contact: { whatsapp: WA_SHOW, email: EMAIL }, $, esc, inr, waLink, orderLink, calm, load, find, byName, colTitle, mainVariant, offPct, inStock, starsHTML, SCENTS, scentsOf, notesOf, noteArt, noteImg, pic, card, add, buyNow, toast, paintWish, wished: (h) => wish.includes(h), openBag: () => panel('bag') };
 })();

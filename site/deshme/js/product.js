@@ -25,6 +25,8 @@
   const tintOf = (p) => TINTS.find((t) => t[0].test(p.title)) || [null, '#B9741D', ''];
   /* who it is for: Admin tags decide (For her, For him, Unisex); without them, the scent family does */
   function whoOf(p) {
+    const g = String(p.details?.gender || '').toLowerCase();
+    if (g) return /unisex|both|all/.test(g) ? 'unisex' : /\b(her|women|female)\b/.test(g) ? 'her' : /\b(him|men|male)\b/.test(g) ? 'him' : 'unisex';
     const w = [...p.tags, ...p.collections, p.type || ''].join(' | ');
     const her = /\b(for )?(her|women|woman|female|ladies)\b/i.test(w), him = /\b(for )?(him|men|man|male|gents)\b/i.test(w);
     if (/\bunisex\b/i.test(w) || (her && him)) return 'unisex'; if (her) return 'her'; if (him) return 'him';
@@ -40,12 +42,15 @@
     const plain = document.createElement('div'); plain.innerHTML = (p.description || p.short || '').replace(/</g, ' <');
     const words = plain.textContent.replace(/\s+/g, ' ').trim().replace(/^description:\s*/i, ''), lead = words.length <= 200 ? words : (words.match(/^.{20,200}?[.!?](?=\s)/) || [p.short])[0];      // the first sentence
     const longer = words.length > lead.length + 20 || /<(img|ul|ol|table|h[1-6]|iframe|video)\b/i.test(p.description || '');      // a short text is already on the first screen: not twice
-    const pics = p.images, notes = notesIn(p, words), fam = D.scentsOf(p), on = D.wished(p.handle), n = reviews.length;
+    const dt = p.details || {}, arr = (x) => (Array.isArray(x) ? x : x ? String(x).split(/\s*,\s*/) : []).filter(Boolean);
+    const tiers = [['Top', arr(dt.top_notes)], ['Heart', arr(dt.heart_notes)], ['Base', arr(dt.base_notes)]].filter((t) => t[1].length);
+    const pics = p.images, notes = tiers.length ? tiers.flatMap((t) => t[1]).map((name) => ({ name, art: D.noteArt(name) })) : notesIn(p, words), fam = arr(dt.accords).length ? arr(dt.accords) : D.scentsOf(p), on = D.wished(p.handle), n = reviews.length;
     const avg = p.rating || (n ? Math.round(reviews.reduce((s, r) => s + r.rating, 0) / n * 10) / 10 : 0), total = p.reviews || n;
     const others = data.products.filter((x) => x.handle !== p.handle).map((x) => ({ x, s: D.scentsOf(x).filter((k) => fam.includes(k)) })).sort((a, b) => D.inStock(b.x) - D.inStock(a.x) || b.s.length - a.s.length).slice(0, 4);
     const [, tint, art] = tintOf(p), who = whoOf(p), WHO = { her: 'For her', him: 'For him', unisex: 'Unisex' };
     box.style.setProperty('--tint', tint);
     const combo = isCombo(p) ? null : data.products.filter((x) => x.handle !== p.handle && isCombo(x) && (D.inStock(x) || x.soon)).sort((a, b) => D.mainVariant(a).price - D.mainVariant(b).price)[0];
+    const occ = arr(dt.occasion_list);
     const chips = [WHO[who], lasts(p) && 'Long lasting', ...fam.slice(0, 3)].filter(Boolean);
     const list = (a) => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0] || '';
     const sec = (title, body, id = '') => `<section class="pp-sec" data-a${id && ` id="${id}"`}><h2>${title}</h2>${body}</section>`;
@@ -77,7 +82,8 @@
       </div>
       <div class="pp-rest">
         ${longer ? sec('About this scent', '<div class="pp-desc" id="desc"></div>') : ''}
-        ${notes.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<ul class="pp-notes" data-a>${notes.map((x, i) => `<li style="--i:${i}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${x.art ? D.noteImg(x.art) : '<i></i>'}</span>${x.name}</li>`).join('')}</ul>`) : ''}
+        ${tiers.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<div class="pp-tiers">${tiers.map(([t, ns], j) => `<div class="pp-tier"><h3>${t} notes<small>${['The first spray', 'After a few minutes', 'What stays on you'][['Top', 'Heart', 'Base'].indexOf(t)]}</small></h3><ul class="pp-notes" data-a>${ns.map((name, i) => { const a = D.noteArt(name); return `<li style="--i:${i + j}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${a ? D.noteImg(a) : `<i data-l="${esc(name[0])}"></i>`}</span>${esc(name)}</li>`; }).join('')}</ul></div>`).join('')}</div>${occ.length ? `<p class="pp-occ">Best for: ${occ.map((o) => `<span>${esc(o)}</span>`).join('')}</p>` : ''}`) : ''}
+        ${!tiers.length && notes.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<ul class="pp-notes" data-a>${notes.map((x, i) => `<li style="--i:${i}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${x.art ? D.noteImg(x.art) : '<i></i>'}</span>${x.name}</li>`).join('')}</ul>`) : ''}
         ${sec('How to wear it', `<ol class="pp-how" data-a>${['Spray on clean, moisturised skin from about 15 cm away.', 'Aim for the pulse points: neck, wrists and behind the ears.', 'Let it dry on its own. Rubbing dulls the scent.'].map((x, i) => `<li style="--i:${i}"><b>${i + 1}</b>${x}</li>`).join('')}</ol>`)}
         ${sec('Delivery and returns', `<dl class="pp-facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
         ${n ? sec(`Customer reviews (${total})`, `<div class="pp-rv">${reviews.map((r) => `<article data-a><header><div><strong>${esc(r.author)}</strong><small>${esc(r.date)}${r.verified ? ' · Verified buyer' : ''}</small></div>${D.starsHTML(r.rating)}</header>${r.title ? `<p><strong>${esc(r.title)}</strong></p>` : ''}<p>${esc(r.text)}</p></article>`).join('')}</div>`, 'reviews') : ''}
