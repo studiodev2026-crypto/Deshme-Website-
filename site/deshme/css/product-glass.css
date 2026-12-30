@@ -117,3 +117,17 @@ body:has(.pp){background:#F7F0E4}
 .sx-add{background:linear-gradient(135deg,#F6D99B,#E3B05A);color:#2B2118}.sx-again{flex:0 0 auto!important;padding:0 16px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 @media(max-height:700px){.sx-stage{width:min(80vw,380px)}.sx.two .sx-stage{width:min(88vw,440px)}.sx-card h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
+
+/* notes as top, heart and base (from Admin > Products > Metafields) */
+.pp-tiers{display:grid;gap:14px}
+.pp-tier{padding:14px;border-radius:20px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(160,120,70,.18)}
+.pp-tier h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px;font:600 12px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#8E5B28}
+.pp-tier h3 small{font-size:11.500px;font-weight:500;letter-spacing:0;text-transform:none;color:#7A6550}
+.pp-tier .pp-notes{display:flex!important;flex-wrap:wrap;gap:14px 10px}
+.pp-tier .pp-notes li{width:84px!important;max-width:none;margin:0!important;font-size:14.500px!important}
+.pp-tier .pp-notes span{width:76px!important}
+.pp-notes i[data-l]{display:grid;place-items:center;width:62%!important;border-radius:50%;font:500 24px/1 var(--serif);font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tint) 55%,#fff),var(--tint))}
+.pp-notes i[data-l]::before{content:attr(data-l)}
+.pp-occ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;font-size:14px;font-weight:600;color:#5F4C3B}
+.pp-occ span{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(160,120,70,.25);font-weight:600}
+@media(min-width:900px){.pp-tiers{grid-template-columns:repeat(3,1fr)}}

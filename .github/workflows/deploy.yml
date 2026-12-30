@@ -79,6 +79,11 @@ jobs:
           ssh "$VPS_USER@$VPS_HOST" "cd '$SITE_DIR' && php backend/bin/add-signature-perfumes.php" \
             || echo "::warning::The signature perfumes were not all added. Add them in Admin > Products > Import."
 
+      - name: Fill in the perfume details (only what is empty)
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" "cd '$SITE_DIR' && php backend/bin/fill-product-details.php" \
+            || echo "::warning::The perfume details were not filled in. Add them in Admin > Products."
+
       - name: Check the site answers
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://$VPS_HOST/admin/login.html" || true)
