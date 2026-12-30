@@ -83,8 +83,6 @@
       <div class="pp-rest">
         ${sec('Spray it, see it', '<p class="pp-fam">Tap the bottle and smell it with your eyes.</p><div id="sxBox"></div>', 'try')}
         ${longer ? sec('About this scent', '<div class="pp-desc" id="desc"></div>') : ''}
-        ${tiers.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<div class="pp-tiers">${tiers.map(([t, ns], j) => `<div class="pp-tier"><h3>${t} notes<small>${['The first spray', 'After a few minutes', 'What stays on you'][['Top', 'Heart', 'Base'].indexOf(t)]}</small></h3><ul class="pp-notes" data-a>${ns.map((name, i) => { const a = D.noteArt(name); return `<li style="--i:${i + j}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${a ? D.noteImg(a) : `<i data-l="${esc(name[0])}"></i>`}</span>${esc(name)}</li>`; }).join('')}</ul></div>`).join('')}</div>${occ.length ? `<p class="pp-occ">Best for: ${occ.map((o) => `<span>${esc(o)}</span>`).join('')}</p>` : ''}`) : ''}
-        ${!tiers.length && notes.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<ul class="pp-notes" data-a>${notes.map((x, i) => `<li style="--i:${i}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${x.art ? D.noteImg(x.art) : '<i></i>'}</span>${x.name}</li>`).join('')}</ul>`) : ''}
         ${sec('How to wear it', `<ol class="pp-how" data-a>${['Spray on clean, moisturised skin from about 15 cm away.', 'Aim for the pulse points: neck, wrists and behind the ears.', 'Let it dry on its own. Rubbing dulls the scent.'].map((x, i) => `<li style="--i:${i}"><b>${i + 1}</b>${x}</li>`).join('')}</ol>`)}
         ${sec('Delivery and returns', `<dl class="pp-facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
         ${n ? sec(`Customer reviews (${total})`, `<div class="pp-rv">${reviews.map((r) => `<article data-a><header><div><strong>${esc(r.author)}</strong><small>${esc(r.date)}${r.verified ? ' · Verified buyer' : ''}</small></div>${D.starsHTML(r.rating)}</header>${r.title ? `<p><strong>${esc(r.title)}</strong></p>` : ''}<p>${esc(r.text)}</p></article>`).join('')}</div>`, 'reviews') : ''}
@@ -101,7 +99,7 @@
     const toPic = (i) => strip.scrollTo({ left: i * strip.clientWidth, behavior: D.calm ? 'auto' : 'smooth' });
     const mark = () => { const k = Math.round(strip.scrollLeft / strip.clientWidth); thumbs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); }); };
     strip.addEventListener('scroll', mark, { passive: true }); mark();
-    const sx = $('sxBox') && window.DeshmeSurprise?.mount($('sxBox'), { p, who, tint, art, notes, fam, lead, price: inr(v.price), add: p.soon ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
+    const sx = $('sxBox') && window.DeshmeSurprise?.mount($('sxBox'), { p, who, tint, art, notes, fam, lead, occ, price: inr(v.price), add: p.soon ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
 
     function paint() {
       const ok = v.available, off = D.offPct(v);
