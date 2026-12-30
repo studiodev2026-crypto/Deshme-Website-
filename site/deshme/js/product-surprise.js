@@ -73,7 +73,7 @@
     /* the nozzle sits just under the cap; one friend: the mist goes away from them and up, two: straight up between them */
     const two = el.classList.contains('two'), dir = 1, ang = -.32;
     const nx = b.left - R.left + b.width * .6, ny = b.top - R.top + b.height * .29;
-    cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';   /* fixed size: the box grows when the story opens, the mist must not stretch */ const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const rgb = o.tint.match(/\w\w/g).map((h) => parseInt(h, 16));
     /* one soft puff, drawn once and stamped many times */
     if (!st.blob) {
@@ -110,7 +110,7 @@
           g.strokeStyle = `rgba(255,255,255,${.5 * fade})`; g.lineWidth = q.r; g.beginPath(); g.moveTo(q.x - q.vx * .9, q.y - q.vy * .9); g.lineTo(q.x, q.y); g.stroke();
         } else if (!q.m) q.life = q.max;                               /* most droplets just vanish */
         else {                                                         /* the rest hang as a soft growing mist */
-          q.r = Math.min(q.r + .38, 30); g.globalAlpha = .07 * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
+          q.r = Math.min(q.r + .38, 30); g.globalAlpha = .05 * fade; g.drawImage(st.blob, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); g.globalAlpha = 1;
         }
       }
       g.globalCompositeOperation = 'source-over';
