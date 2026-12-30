@@ -70,52 +70,51 @@ body:has(.pp){background:#F7F0E4}
 }
 @media(prefers-reduced-motion:reduce){.pp-magic,.pp-magic i,.pp-add::after{animation:none}}
 
-/* ---------- the hidden surprise (js/product-surprise.js) ---------- */
-.sx{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 16px 20px;overflow:hidden;
-  background:radial-gradient(70% 55% at 50% 38%,color-mix(in srgb,var(--tint) 45%,#1d140d),#140e09 75%);opacity:0;transition:opacity .45s;font-family:var(--font-sans,"Plus Jakarta Sans",sans-serif)}
-.sx.on{opacity:1}
+/* ---------- the surprise box in the details (js/product-surprise.js) ---------- */
+.sx{position:relative;overflow:hidden;border-radius:24px;padding:96px 14px 16px;display:flex;flex-direction:column;align-items:center;font-family:var(--font-sans,"Plus Jakarta Sans",sans-serif);
+  background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--tint) 50%,#2a1c12),#170f0a 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 24px 44px -30px #000}
 .sx-mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.sx-x{position:absolute;top:14px;right:14px;z-index:4;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;color:#fff;font-size:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);backdrop-filter:blur(10px)}
-.sx-stage{position:relative;width:min(92vw,460px);aspect-ratio:460/300;flex:none;z-index:1}
-.sx.two .sx-stage{width:min(96vw,520px);aspect-ratio:520/300}
-.sx-k{position:absolute;top:0;height:100%;aspect-ratio:160/230;left:8%;transform-origin:50% 100%;animation:sxPop .8s .15s cubic-bezier(.3,1.5,.5,1) both}
-.sx.two .sx-k1{left:8%}.sx.two .sx-k2{left:auto;right:8%;animation-delay:.3s}.sx-k2 .sx-kid{transform:scaleX(-1)}
+.sx-stage{position:relative;width:min(100%,400px);aspect-ratio:400/260;z-index:1}
+.sx.two .sx-stage{width:min(100%,460px);aspect-ratio:460/260}
+.sx-k{position:absolute;top:0;height:100%;aspect-ratio:160/230;left:10%;transform-origin:50% 100%}
+.sx.two .sx-k1{left:6%}.sx.two .sx-k2{left:auto;right:6%}.sx-k2 .sx-kid{transform:scaleX(-1)}
 .sx-kid{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
-.sx-bottle{position:absolute;top:14%;left:40%;width:16.300%;height:auto;z-index:1;cursor:pointer;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both}
-.sx.two .sx-bottle{left:50%;width:14.500%;margin-left:-7.250%;top:12%}
+.sx-bottle{position:absolute;top:12%;left:42%;width:17%;height:auto;z-index:1;cursor:pointer;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.sx.two .sx-bottle{left:50%;width:15%;margin-left:-7.500%}
+.pp-sec.in .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both}.pp-sec.in .sx-k2{animation-delay:.35s}.pp-sec.in .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both}
 .sx-head{transform-origin:80px 120px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .sx-arm{transform-origin:104px 138px;transition:transform .35s}
 .sx-shut,.sx-ooh{opacity:0;transition:opacity .2s}.sx-open,.sx-smile{transition:opacity .2s}
 .sx.spraying .sx-open,.sx.spraying .sx-smile{opacity:0}.sx.spraying .sx-shut,.sx.spraying .sx-ooh{opacity:1}
-.sx.spraying .sx-head{transform:rotate(-7deg)}.sx.spraying .sx-arm{transform:rotate(-6deg)}
-.sx.spraying .sx-bottle{animation:sxPress .28s 2 ease-in-out}
-.sx.sprayed .sx-k{animation:sxHop .7s cubic-bezier(.3,1.5,.5,1)}.sx.sprayed .sx-head{transform:rotate(4deg)}
+.sx.spraying .sx-head{transform:rotate(-7deg)}.sx.spraying .sx-arm{transform:rotate(-14deg)}
+.pp-sec .sx.spraying .sx-bottle{animation:sxPress .28s 2 ease-in-out}
+.pp-sec .sx.sprayed .sx-k{animation:sxHop .7s cubic-bezier(.3,1.5,.5,1)}.sx.sprayed .sx-head{transform:rotate(4deg)}
 @keyframes sxPop{from{transform:scale(.4) translateY(30px);opacity:0}}
 @keyframes sxDrop{from{transform:translateY(-60px) rotate(-12deg);opacity:0}}
-@keyframes sxPress{50%{transform:translateY(5px) scale(.97)}}
+@keyframes sxPress{50%{transform:translateY(5px) scale(.96)}}
 @keyframes sxHop{40%{transform:translateY(-14px)}}
 .sx-notes{position:absolute;inset:0;pointer-events:none;z-index:3}
-.sx-note{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;margin:-30px 0 0 -30px;width:60px;opacity:0}
-.sx-note img,.sx-note i{width:56px;height:56px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(6px);padding:4px}
-.sx-note i{display:block;background:radial-gradient(circle at 35% 30%,#FFE6A8,#C9974C 60%,#8E5B28)}
-.sx-note b{font-size:10.500px;font-weight:700;letter-spacing:.04em;color:#fff;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sx-note{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;margin:-26px 0 0 -30px;width:60px;opacity:0}
+.sx-note img,.sx-note i{width:50px;height:50px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);padding:4px}
+.sx-note i{display:grid;place-items:center;font:500 20px/1 "Deshme Text","Fraunces",serif;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tint) 45%,#fff),var(--tint))}
+.sx-note b{font-size:10.500px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .sx.sprayed .sx-note img,.sx.sprayed .sx-note i{animation:sxFloat 3.2s ease-in-out infinite alternate}
-@keyframes sxFloat{to{transform:translateY(-8px) rotate(6deg)}}
-.sx-card{position:relative;z-index:3;width:min(92vw,440px);padding:18px 18px 16px;border-radius:24px;color:#FBF3E6;background:rgba(255,255,255,.1);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),0 30px 60px -30px #000;opacity:0;transform:translateY(24px);transition:opacity .6s .2s,transform .7s .2s cubic-bezier(.2,.8,.2,1)}
-.sx.sprayed .sx-card,.sx-card:has(+*){}
-.sx.sprayed .sx-card{opacity:1;transform:none}
+@keyframes sxFloat{to{transform:translateY(-6px) rotate(6deg)}}
+.sx-tap{position:relative;z-index:3;margin-top:8px;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 8px;border:0;border-radius:99px;cursor:pointer;font:700 13px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#2B2118;background:linear-gradient(135deg,#F6D99B,#E3B05A);box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
+.sx-tap i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;color:#fff;background:var(--tint);animation:magicPulse 2.4s ease-in-out infinite}
+.sx.opened .sx-tap span{font-size:0}.sx.opened .sx-tap span::after{content:"Spray again";font-size:13px}
+.sx-card{position:relative;z-index:3;width:100%;max-width:520px;color:#FBF3E6;opacity:0;max-height:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.8,.2,1),opacity .5s,margin .6s}
+.sx.sprayed .sx-card{max-height:640px;opacity:1;margin-top:16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.16)}
 .sx-card small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F1CF8E}
-.sx-card h2{margin:4px 0 12px;font:500 28px/1.1 "Deshme Text","Fraunces",serif;color:#fff}
+.sx-card h3{margin:4px 0 8px;font:500 26px/1.1 "Deshme Text","Fraunces",serif;color:#fff}
+.sx-lead{margin:0 0 12px;font-size:14px;line-height:1.55;color:#EADBC4}
 .sx-acc{display:grid;gap:6px}
 .sx-acc div{height:24px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
-.sx-acc span{display:flex;align-items:center;height:100%;width:0;padding-left:10px;border-radius:8px;background:var(--c);font-size:12px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25);transition:width 1s calc(.5s + var(--i)*.15s) cubic-bezier(.2,.8,.2,1)}
+.sx-acc span{display:flex;align-items:center;height:100%;width:0;padding-left:10px;border-radius:8px;background:var(--c);font-size:12px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25);transition:width 1s calc(.4s + var(--i)*.15s) cubic-bezier(.2,.8,.2,1)}
 .sx.sprayed .sx-acc span{width:var(--w)}
 .sx-nl{margin:12px 0 0;font-size:12.500px;line-height:1.5;color:#E5D6BF}
-.sx-do{display:flex;gap:8px;margin-top:14px}
-.sx-do button{flex:1;height:44px;border:0;border-radius:99px;cursor:pointer;font:700 14px var(--font-sans,"Plus Jakarta Sans",sans-serif)}
-.sx-add{background:linear-gradient(135deg,#F6D99B,#E3B05A);color:#2B2118}.sx-again{flex:0 0 auto!important;padding:0 16px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-@media(max-height:700px){.sx-stage{width:min(80vw,380px)}.sx.two .sx-stage{width:min(88vw,440px)}.sx-card h2{font-size:23px}}
+.sx-do{margin-top:14px}.sx-add{width:100%;height:46px;border:0;border-radius:99px;cursor:pointer;font:700 14.500px var(--font-sans,"Plus Jakarta Sans",sans-serif);color:#2B2118;background:linear-gradient(135deg,#F6D99B,#E3B05A)}
+@media(min-width:900px){.sx{padding-top:104px;max-width:680px;margin:0 auto}#try .pp-fam{text-align:center}#try h2{text-align:center}}
 @media(prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
 
 /* notes as top, heart and base (from Admin > Products > Metafields) */

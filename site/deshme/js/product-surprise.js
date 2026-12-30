@@ -1,6 +1,6 @@
-/* The hidden surprise on the product page. Tap the bottle: a little friend (a boy for him, a girl for her, both for unisex)
-   holds it up, it sprays, the notes fly out of the mist, the accords fill in, and the bag is one tap away.
-   window.DeshmeSurprise.open({ p, who, tint, art, notes, fam, price, add }) */
+/* The surprise box in the product page details. A little friend (a boy for him, a girl for her, both for unisex) stands
+   with the bottle. Tap: the kid presses it, it sprays, the notes fly out of the mist, and the scent's story opens below.
+   window.DeshmeSurprise.mount(box, { p, who, tint, art, notes, fam, lead, price, add }); .spray() plays it from elsewhere. */
 (function () {
   'use strict';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,89 +35,78 @@
       </g></svg>`;
   }
 
-  let el, cv, raf, parts = [], timers = [];
-  function close() {
-    if (!el) return; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = [];
-    el.classList.remove('on'); const e = el; el = null; document.documentElement.style.overflow = '';
-    setTimeout(() => e.remove(), calm ? 0 : 450);
-  }
-
-  function open(o) {
-    if (el) return;
+  function mount(host, o) {
     const p = o.p, kids = o.who === 'unisex' ? ['boy', 'girl'] : [o.who === 'her' ? 'girl' : 'boy'];
     const bottle = o.art ? `/deshme/img/bottles/${o.art}.webp` : (p.images[0]?.src || '/deshme/img/bottles/clear.webp');
     const fam = o.fam.length ? o.fam : ['Fresh'];
-    el = document.createElement('div'); el.className = 'sx' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `${p.title}: a little surprise`);
+    const el = document.createElement('div'); el.className = 'sx' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
     el.innerHTML = `<canvas class="sx-mist" aria-hidden="true"></canvas>
-      <button type="button" class="sx-x" aria-label="Close">✕</button>
       <div class="sx-stage">
-        ${kids.length > 1 ? `<div class="sx-k sx-k1">${kid(kids[0], o.tint)}</div><img class="sx-bottle" src="${bottle}" alt=""><div class="sx-k sx-k2">${kid(kids[1], o.tint)}</div>` : `<div class="sx-k sx-k1">${kid(kids[0], o.tint)}</div><img class="sx-bottle" src="${bottle}" alt="">`}
+        <div class="sx-k sx-k1">${kid(kids[0], o.tint)}</div><img class="sx-bottle" src="${bottle}" alt="">${kids[1] ? `<div class="sx-k sx-k2">${kid(kids[1], o.tint)}</div>` : ''}
         <div class="sx-notes" aria-hidden="true"></div>
       </div>
-      <div class="sx-card">
+      <button type="button" class="sx-tap"><i>✦</i><span>Tap to spray</span></button>
+      <div class="sx-card" aria-live="polite">
         <small>${{ her: 'For her', him: 'For him', unisex: 'For him and her' }[o.who]}</small>
-        <h2>${esc(p.title)}</h2>
-        <div class="sx-acc">${fam.map((f, i) => `<div style="--w:${Math.max(42, 100 - i * 17)}%;--c:${ACC[f] || o.tint};--i:${i}"><span>${f}</span></div>`).join('')}</div>
-        ${o.notes.length ? `<p class="sx-nl">${o.notes.slice(0, 6).map((n) => esc(n.name)).join(' · ')}</p>` : ''}
-        <div class="sx-do">${o.add ? `<button type="button" class="sx-add">Add to bag · ${o.price}</button>` : ''}<button type="button" class="sx-again">Spray again</button></div>
+        <h3>${esc(p.title)}</h3>
+        ${o.lead ? `<p class="sx-lead">${esc(o.lead)}</p>` : ''}
+        <div class="sx-acc">${fam.map((f, i) => `<div style="--w:${Math.max(42, 100 - i * 17)}%;--c:${ACC[f] || o.tint};--i:${i}"><span>${esc(f)}</span></div>`).join('')}</div>
+        ${o.notes.length ? `<p class="sx-nl">${o.notes.slice(0, 8).map((n) => esc(n.name)).join(' · ')}</p>` : ''}
+        ${o.add ? `<div class="sx-do"><button type="button" class="sx-add">Add to bag · ${o.price}</button></div>` : ''}
       </div>`;
-    document.body.append(el); document.documentElement.style.overflow = 'hidden';
-    cv = el.querySelector('canvas');
+    host.replaceChildren(el);
+    const st = { el, cv: el.querySelector('canvas'), raf: 0, parts: [], t: 0, o };
     el.addEventListener('click', (e) => {
-      if (e.target === el || e.target.closest('.sx-x')) close();
-      else if (e.target.closest('.sx-again,.sx-bottle,.sx-kid')) spray(o);
-      else if (e.target.closest('.sx-add')) { const b = e.target.closest('.sx-add'); b.disabled = true; o.add(b).then(() => close()); }
+      const b = e.target.closest('.sx-add');
+      if (b) { b.disabled = true; o.add(b).then(() => { b.disabled = false; }); }
+      else if (e.target.closest('.sx-tap,.sx-bottle,.sx-kid')) spray(st);
     });
-    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    requestAnimationFrame(() => { el.classList.add('on'); el.querySelector('.sx-x').focus({ preventScroll: true }); });
-    timers.push(setTimeout(() => spray(o), calm ? 0 : 1100));
+    return { spray: () => spray(st) };
   }
 
-  /* mist from the nozzle, notes flying out, the kids smell it and smile */
-  function spray(o) {
-    if (!el) return;
-    el.classList.remove('sprayed'); void el.offsetWidth; el.classList.add('spraying');
-    const b = el.querySelector('.sx-bottle').getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + b.height * .2;
-    const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  /* mist from the nozzle, notes flying out, the kids smell it and smile, then the story opens */
+  function spray(st) {
+    const { el, cv, o } = st;
+    clearTimeout(st.t); el.classList.remove('sprayed'); void el.offsetWidth; el.classList.add('spraying', 'opened');
+    const R = el.getBoundingClientRect(), b = el.querySelector('.sx-bottle').getBoundingClientRect();
+    const x0 = b.left - R.left + b.width / 2, y0 = b.top - R.top + b.height * .18, W = R.width, H = R.height, dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const rgb = o.tint.match(/\w\w/g).map((h) => parseInt(h, 16));
-    if (!calm) for (let i = 0; i < 170; i++) {
-      const a = -Math.PI / 2 + (Math.random() - .5) * 1.5, v = 2.2 + Math.random() * 5.5;
-      parts.push({ x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + Math.random() * 7, life: 0, max: 70 + Math.random() * 70, w: Math.random() < .55 });
+    if (!calm) for (let i = 0; i < 150; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, v = 1.8 + Math.random() * 4.2;
+      st.parts.push({ x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + Math.random() * 6, life: 0, max: 60 + Math.random() * 60, w: Math.random() < .5 });
     }
-    cancelAnimationFrame(raf);
+    cancelAnimationFrame(st.raf);
     const tick = () => {
       g.clearRect(0, 0, W, H);
-      parts = parts.filter((q) => q.life < q.max);
-      for (const q of parts) {
-        q.life++; q.x += q.vx; q.y += q.vy; q.vx *= .965; q.vy = q.vy * .965 - .015; q.r += .22;
-        const a = (1 - q.life / q.max) * .5;
-        g.fillStyle = q.w ? `rgba(255,255,255,${a})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a * .55})`;
+      st.parts = st.parts.filter((q) => q.life < q.max);
+      for (const q of st.parts) {
+        q.life++; q.x += q.vx; q.y += q.vy; q.vx *= .965; q.vy = q.vy * .965 - .012; q.r += .2;
+        const a = (1 - q.life / q.max) * .55;
+        g.fillStyle = q.w ? `rgba(255,255,255,${a})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a * .5})`;
         g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.283); g.fill();
       }
-      if (parts.length) raf = requestAnimationFrame(tick);
+      if (st.parts.length) st.raf = requestAnimationFrame(tick);
     };
     tick();
 
-    /* the notes: their own pictures where there are some, else gold beads with the name */
+    /* the notes: their own pictures where there are some, else beads with the first letter */
     const box = el.querySelector('.sx-notes'), sr = box.getBoundingClientRect(); box.innerHTML = '';
     const list = (o.notes.length ? o.notes : o.fam.map((name) => ({ name }))).slice(0, 7);
     list.forEach((n, i) => {
       const d = document.createElement('span'); d.className = 'sx-note';
-      d.innerHTML = n.art ? `<img src="/deshme/img/notes/${n.art}0.webp" alt="">` : `<i></i>`; d.insertAdjacentHTML('beforeend', `<b>${esc(n.name)}</b>`);
+      d.innerHTML = (n.art ? `<img src="/deshme/img/notes/${n.art}0.webp" alt="">` : `<i>${esc(n.name[0])}</i>`) + `<b>${esc(n.name)}</b>`;
       box.append(d);
-      const k = list.length > 1 ? i / (list.length - 1) : .5, tx0 = (k - .5) * Math.min(W * .86, 560) + (Math.random() - .5) * 24, ty0 = -(70 + Math.random() * 40) - Math.sin(k * Math.PI) * 60, tx = tx0, ty = ty0;
-      const sx = x0 - sr.left, sy = y0 - sr.top;
-      /* land inside the screen, clear of the close button */
-      const fx = Math.min(W - 44, Math.max(44, x0 + tx)), fy = Math.min(y0 - 40, Math.max(i % 2 ? 96 : 76, y0 + ty));
+      const k = list.length > 1 ? i / (list.length - 1) : .5;
+      const fx = Math.min(W - 40, Math.max(40, x0 + (k - .5) * (W - 90))), fy = Math.max(i % 2 ? 50 : 36, y0 - 70 - Math.sin(k * Math.PI) * 30 - Math.random() * 20);
+      const sx = x0 - (sr.left - R.left), sy = y0 - (sr.top - R.top);
       d.style.left = sx + 'px'; d.style.top = sy + 'px';
       if (calm) { d.style.transform = `translate(${fx - x0}px,${fy - y0}px)`; d.style.opacity = 1; return; }
-      d.animate([{ transform: 'translate(0,0) scale(.2) rotate(-40deg)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${fx - x0}px,${fy - y0}px) scale(1) rotate(${(Math.random() - .5) * 24}deg)`, opacity: 1 }],
-        { duration: 1300, delay: 250 + i * 110, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'forwards' });
+      d.animate([{ transform: 'translate(0,0) scale(.2) rotate(-40deg)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${fx - x0}px,${fy - y0}px) scale(1) rotate(${(Math.random() - .5) * 20}deg)`, opacity: 1 }],
+        { duration: 1300, delay: 200 + i * 100, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'forwards' });
     });
-    timers.push(setTimeout(() => { if (el) { el.classList.remove('spraying'); el.classList.add('sprayed'); } }, calm ? 0 : 1500));
+    st.t = setTimeout(() => { el.classList.remove('spraying'); el.classList.add('sprayed'); }, calm ? 0 : 1400);
   }
 
-  window.DeshmeSurprise = { open, close };
+  window.DeshmeSurprise = { mount };
 })();

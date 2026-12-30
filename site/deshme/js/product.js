@@ -81,6 +81,7 @@
         <p class="pp-ok" data-a>Inclusive of all taxes. ${[data.shipFrom && `Free shipping above ${inr(data.shipFrom)}`, data.cod && 'cash on delivery', '7-day returns'].filter(Boolean).join(', ')}.</p>
       </div>
       <div class="pp-rest">
+        ${sec('Spray it, see it', '<p class="pp-fam">Tap the bottle and smell it with your eyes.</p><div id="sxBox"></div>', 'try')}
         ${longer ? sec('About this scent', '<div class="pp-desc" id="desc"></div>') : ''}
         ${tiers.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<div class="pp-tiers">${tiers.map(([t, ns], j) => `<div class="pp-tier"><h3>${t} notes<small>${['The first spray', 'After a few minutes', 'What stays on you'][['Top', 'Heart', 'Base'].indexOf(t)]}</small></h3><ul class="pp-notes" data-a>${ns.map((name, i) => { const a = D.noteArt(name); return `<li style="--i:${i + j}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${a ? D.noteImg(a) : `<i data-l="${esc(name[0])}"></i>`}</span>${esc(name)}</li>`; }).join('')}</ul></div>`).join('')}</div>${occ.length ? `<p class="pp-occ">Best for: ${occ.map((o) => `<span>${esc(o)}</span>`).join('')}</p>` : ''}`) : ''}
         ${!tiers.length && notes.length ? sec('Notes inside', `${fam.length ? `<p class="pp-fam">A ${list(fam).toLowerCase()} perfume.</p>` : ''}<ul class="pp-notes" data-a>${notes.map((x, i) => `<li style="--i:${i}"><span><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" pathLength="1"/></svg>${x.art ? D.noteImg(x.art) : '<i></i>'}</span>${x.name}</li>`).join('')}</ul>`) : ''}
@@ -100,6 +101,7 @@
     const toPic = (i) => strip.scrollTo({ left: i * strip.clientWidth, behavior: D.calm ? 'auto' : 'smooth' });
     const mark = () => { const k = Math.round(strip.scrollLeft / strip.clientWidth); thumbs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); }); };
     strip.addEventListener('scroll', mark, { passive: true }); mark();
+    const sx = $('sxBox') && window.DeshmeSurprise?.mount($('sxBox'), { p, who, tint, art, notes, fam, lead, price: inr(v.price), add: p.soon ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
 
     function paint() {
       const ok = v.available, off = D.offPct(v);
@@ -107,6 +109,7 @@
       $('kind').textContent = [p.type || 'Perfume', v.title].filter(Boolean).join(', ');
       $('stock').className = ok ? '' : 'out'; $('stock').textContent = ok ? 'In stock' : 'Sold out';
       $('waBtn').href = D.waLink(`Hi d'eshme! I want to order ${qty} x ${p.title}${v.title ? ` (${v.title})` : ''}, ${inr(v.price * qty)}.`);
+      const sa = box.querySelector('.sx-add'); if (sa) { sa.textContent = `Add to bag · ${inr(v.price)}`; sa.hidden = !ok; }
       if (!p.soon) {
         $('qty').textContent = qty; bar.querySelector('span').textContent = inr(v.price * qty);
         $('addBtn').textContent = ok ? `Add to bag · ${inr(v.price * qty)}` : 'Sold out'; $('addBtn').disabled = $('buyBtn').disabled = bar.querySelector('button').disabled = !ok;
@@ -131,7 +134,8 @@
       if (bb) { bb.disabled = true; D.add(+bb.dataset.bundle, 1, bb).then((ok) => { bb.disabled = false; if (ok) D.openBag(); }); }
       /* the hidden surprise: the bottle, a little friend and a spray of notes */
       if (e.target.closest('#magic') || (e.target.closest('.pp-strip') && !e.target.closest('button,a'))) {
-        window.DeshmeSurprise?.open({ p, who, tint, art, notes, fam, price: inr(v.price), add: p.soon || !v.available ? null : (b) => D.add(v.id, 1, b).then((ok) => ok && D.openBag()) });
+        $('sxBox')?.scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => sx?.spray(), D.calm ? 0 : 650);
       }
     });
     if (!p.soon) {
