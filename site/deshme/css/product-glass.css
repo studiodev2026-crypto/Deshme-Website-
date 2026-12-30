@@ -86,13 +86,14 @@ body:has(.pp){background:#F7F0E4}
 .sx-arm{transform-origin:104px 138px;transition:transform .35s}
 .sx-shut,.sx-ooh{opacity:0;transition:opacity .2s}.sx-open,.sx-smile{transition:opacity .2s}
 .sx.spraying .sx-open,.sx.spraying .sx-smile{opacity:0}.sx.spraying .sx-shut,.sx.spraying .sx-ooh{opacity:1}
-.sx.spraying .sx-head{transform:rotate(-7deg)}.sx.spraying .sx-arm{transform:rotate(-14deg)}
-.pp-sec .sx.spraying .sx-bottle{animation:sxPress .28s 2 ease-in-out}
-.pp-sec .sx.sprayed .sx-k{animation:sxHop .7s cubic-bezier(.3,1.5,.5,1)}.sx.sprayed .sx-head{transform:rotate(4deg)}
+.sx.spraying .sx-head{transform:rotate(-7deg)}.pp-sec .sx.spraying .sx-arm{animation:sxArm .43s 2 ease-in-out}
+@keyframes sxArm{45%{transform:rotate(-16deg) translateY(3px)}}
+.pp-sec.in .sx.spraying .sx-bottle{animation:sxDrop .9s .5s cubic-bezier(.3,1.4,.5,1) both,sxPress .43s 2 ease-in-out}
+.pp-sec.in .sx.sprayed .sx-k{animation:sxPop .8s .2s cubic-bezier(.3,1.5,.5,1) both,sxHop .7s cubic-bezier(.3,1.5,.5,1)}.pp-sec.in .sx.sprayed .sx-k2{animation-delay:.35s,0s}.sx.sprayed .sx-head{transform:rotate(4deg)}
 @keyframes sxPop{from{transform:scale(.4) translateY(30px);opacity:0}}
 @keyframes sxDrop{from{transform:translateY(-60px) rotate(-12deg);opacity:0}}
-@keyframes sxPress{50%{transform:translateY(5px) scale(.96)}}
-@keyframes sxHop{40%{transform:translateY(-14px)}}
+@keyframes sxPress{45%{translate:0 4px;scale:1 .97}}
+@keyframes sxHop{40%{translate:0 -14px}}
 .sx-notes{position:absolute;inset:0;pointer-events:none;z-index:3}
 .sx-note{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;margin:-26px 0 0 -30px;width:60px;opacity:0}
 .sx-note img,.sx-note i{width:50px;height:50px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);padding:4px}
@@ -104,14 +105,14 @@ body:has(.pp){background:#F7F0E4}
 .sx-tap i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;color:#fff;background:var(--tint);animation:magicPulse 2.4s ease-in-out infinite}
 .sx.opened .sx-tap span{font-size:0}.sx.opened .sx-tap span::after{content:"Spray again";font-size:13px}
 .sx-card{position:relative;z-index:3;width:100%;max-width:520px;color:#FBF3E6;opacity:0;max-height:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.8,.2,1),opacity .5s,margin .6s}
-.sx.sprayed .sx-card{max-height:640px;opacity:1;margin-top:16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.16)}
+.sx.told .sx-card{max-height:640px;opacity:1;margin-top:16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.16)}
 .sx-card small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F1CF8E}
 .sx-card h3{margin:4px 0 8px;font:500 26px/1.1 "Deshme Text","Fraunces",serif;color:#fff}
 .sx-lead{margin:0 0 12px;font-size:14px;line-height:1.55;color:#EADBC4}
 .sx-acc{display:grid;gap:6px}
 .sx-acc div{height:24px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
 .sx-acc span{display:flex;align-items:center;height:100%;width:0;padding-left:10px;border-radius:8px;background:var(--c);font-size:12px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25);transition:width 1s calc(.4s + var(--i)*.15s) cubic-bezier(.2,.8,.2,1)}
-.sx.sprayed .sx-acc span{width:var(--w)}
+.sx.told .sx-acc span{width:var(--w)}
 .sx-nl{margin:12px 0 0;font-size:12.500px;line-height:1.5;color:#E5D6BF}
 .sx-do{margin-top:14px}.sx-add{width:100%;height:46px;border:0;border-radius:99px;cursor:pointer;font:700 14.500px var(--font-sans,"Plus Jakarta Sans",sans-serif);color:#2B2118;background:linear-gradient(135deg,#F6D99B,#E3B05A)}
 @media(min-width:900px){.sx{padding-top:104px;max-width:680px;margin:0 auto}#try .pp-fam{text-align:center}#try h2{text-align:center}}
@@ -130,3 +131,5 @@ body:has(.pp){background:#F7F0E4}
 .pp-occ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;font-size:14px;font-weight:600;color:#5F4C3B}
 .pp-occ span{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(160,120,70,.25);font-weight:600}
 @media(min-width:900px){.pp-tiers{grid-template-columns:repeat(3,1fr)}}
+
+.sx-occ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:12.500px;font-weight:600;color:#E5D6BF}.sx-occ span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}
