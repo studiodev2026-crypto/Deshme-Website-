@@ -133,3 +133,4 @@ body:has(.pp){background:#F7F0E4}
 @media(min-width:900px){.pp-tiers{grid-template-columns:repeat(3,1fr)}}
 
 .sx-occ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:12.500px;font-weight:600;color:#E5D6BF}.sx-occ span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}
+@media(max-width:480px){.sx-note b{font-size:9.500px}}
