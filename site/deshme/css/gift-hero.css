@@ -118,3 +118,37 @@ body:has(.gx) .ask-deshme-pill{display:none}
 @media(max-width:959px){.gx{--s:min(90vw,calc(100svh - var(--hh,96px) - 330px) * 1.25,520px);align-content:center}.gx-sub{font-size:12.500px}.gx-fine{margin-top:10px}}
 @media(max-width:959px) and (max-height:760px){.gx-sub{display:none}}
 @media(prefers-reduced-motion:reduce){.gx *{animation:none!important;transition:none!important}.gx-panel>*{opacity:1;transform:none}}
+
+/* ---------- the site's own colours: ivory paper, ink, gold foil, the d'eshme red ---------- */
+.gx{--ink:#2B2118;--low:#6E5A45;--gold:#A8742C;color:var(--ink);background:#FBF5EA}
+.gx::before{background:radial-gradient(55% 45% at 50% 40%,rgba(233,190,120,.42),transparent 72%),radial-gradient(38% 36% at 88% 88%,rgba(255,49,49,.07),transparent 70%),
+  radial-gradient(40% 40% at 6% 92%,rgba(201,151,76,.16),transparent 70%),linear-gradient(#FCF8F1,#F3E7D3)}
+.gx::after{opacity:.05;mix-blend-mode:multiply}
+.gx-glow{background:radial-gradient(closest-side,rgba(255,236,200,.95),rgba(240,200,130,.35) 55%,transparent)}
+/* the box: thick ivory card with a gold foil line, the red ribbon, the red logo */
+.gx-mouth{background:linear-gradient(#6B4F33,#A88660 65%,#CDB08A);box-shadow:inset 0 -6px 10px rgba(80,50,20,.35)}
+.gx-mouth::after{background:radial-gradient(60% 120% at 50% 100%,rgba(255,240,205,.9),transparent 72%)}
+.gx-front{background:linear-gradient(180deg,#FFFDF8 0,#F7EFE1 18%,#EFE3CE 70%,#E6D6BB);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(168,116,44,.18),inset 0 -14px 20px -10px rgba(120,80,30,.18),0 26px 34px -16px rgba(90,55,18,.45),0 50px 70px -40px rgba(90,55,18,.5)}
+.gx-front::before{border-color:rgba(168,116,44,.55)}
+.gx-front::after{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)}
+.gx-mark b{background:none;color:#FF3131;font-family:var(--font-sans,"Plus Jakarta Sans",sans-serif);font-weight:800;letter-spacing:-.03em}
+.gx-mark small{color:var(--gold)}
+.gx-seal{color:#3A2A1A}
+.gx-lid-top{background:linear-gradient(#FFFFFF,#F1E6D2)}
+.gx-lid-front{background:linear-gradient(#FBF6EC,#E9DCC4);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(168,116,44,.2),0 6px 10px -4px rgba(90,55,18,.4)}
+.gx-b img{filter:drop-shadow(0 16px 16px rgba(90,55,18,.32))}
+.gx-b::after{background:radial-gradient(closest-side,rgba(90,55,18,.35),transparent)}
+.gx-b.oud img{filter:sepia(1) saturate(2.6) hue-rotate(-18deg) brightness(.62) contrast(1.2) drop-shadow(0 16px 16px rgba(90,55,18,.32))}
+.gx-b.on img{filter:drop-shadow(0 0 20px rgba(233,170,80,.55)) drop-shadow(0 16px 16px rgba(90,55,18,.32))}
+/* glass on ivory */
+.gx-panel,.gx-tip{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.46));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(168,116,44,.18),0 30px 60px -32px rgba(90,55,18,.45)}
+.gx h1{color:var(--ink)}.gx h1 em{color:var(--gold)}
+.gx-tip b{color:var(--ink)}.gx-tip a{color:var(--ink);border-bottom-color:rgba(43,33,24,.3)}
+.gx-price strong{color:var(--ink)}.gx-price s{color:#9A8670}
+.gx-price em{color:#fff;background:#1F8F4E}
+.gx-go{color:#FBF3E6!important;background:linear-gradient(135deg,#3A2B1E,#2B2118 60%,#1E1610);box-shadow:0 16px 28px -14px rgba(43,33,24,.7)}
+.gx-go::after{background:linear-gradient(90deg,transparent,rgba(255,230,180,.35),transparent)}
+.gx-alt{color:var(--ink)!important;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(43,33,24,.75)}
+.gx-fine li::before{color:#1F8F4E}
+.gx-replay{color:var(--low);background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(168,116,44,.2)}
