@@ -1,0 +1,120 @@
+/* Gift box hero: a box opens and the six bottles rise out of it, next to the set's offer. js/gift-hero.js */
+.gx{--s:min(88vw,560px);--ink:#F6EBDD;--low:#BFA98F;--gold:#E3B66A;--red:#FF3131;--e:cubic-bezier(.2,.8,.2,1);
+  position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--hh,96px));
+  display:grid;align-items:center;justify-items:center;gap:clamp(8px,2.400vh,28px);padding:clamp(18px,3vh,40px) 18px clamp(22px,4vh,48px);
+  color:var(--ink);background:#130D09;font-family:var(--font-sans,"Plus Jakarta Sans",system-ui,sans-serif)}
+.gx::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(60% 46% at 50% 38%,rgba(227,155,58,.30),transparent 70%),radial-gradient(40% 40% at 85% 90%,rgba(255,49,49,.12),transparent 70%),
+  radial-gradient(50% 50% at 8% 95%,rgba(138,79,214,.10),transparent 70%),linear-gradient(#1A120C,#0E0906)}
+.gx::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.09;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---- the stage: bottles above, the box below ---- */
+.gx-scene{position:relative;width:var(--s);height:calc(var(--s) * .8);flex:none}
+.gx-glow{position:absolute;left:50%;top:58%;width:110%;height:70%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(227,155,58,.12) 55%,transparent);opacity:0;filter:blur(8px)}
+.gx.open .gx-glow{animation:gxGlow 1.6s .9s var(--e) forwards}
+@keyframes gxGlow{to{opacity:1}}
+
+.gx-box{position:absolute;z-index:3;left:11%;bottom:4%;width:78%;height:34%;animation:gxIn .9s var(--e) both}
+@keyframes gxIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+/* the open top, seen from a little above */
+.gx-mouth{position:absolute;z-index:1;left:11%;width:78%;bottom:38%;height:10.200%;animation:gxIn .9s var(--e) both;clip-path:polygon(3% 100%,97% 100%,90% 0,10% 0);
+  background:linear-gradient(#0B0705,#24170F 70%,#3A2617);box-shadow:inset 0 -6px 12px rgba(0,0,0,.6)}
+.gx-mouth::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 100%,rgba(255,206,130,.55),transparent 70%);opacity:0;transition:opacity 1.2s .9s}
+.gx.open .gx-mouth::after{opacity:1}
+.gx-front{position:absolute;inset:0;z-index:3;border-radius:3px 3px 10px 10px;overflow:hidden;
+  background:linear-gradient(180deg,#3B2819 0,#2A1C12 14%,#1E140D 60%,#160E09),#1E140D;
+  box-shadow:inset 0 1px 0 rgba(255,225,180,.28),inset 0 0 0 1px rgba(255,220,170,.06),0 30px 40px -18px rgba(0,0,0,.85),0 60px 80px -40px rgba(0,0,0,.9)}
+.gx-front::before{content:"";position:absolute;inset:9px;border:1px solid rgba(227,182,106,.35);border-radius:2px 2px 6px 6px}
+.gx-front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,240,220,.07) 45%,transparent 60%);transform:translateX(-100%);animation:gxSheen 6s 3.2s ease-in-out infinite}
+@keyframes gxSheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.gx-ribbon{position:absolute;top:0;bottom:0;left:50%;width:9%;transform:translateX(-50%);background:linear-gradient(90deg,#B3161B,#FF3131 40%,#E0242A 60%,#9E1015);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.gx-mark{position:absolute;left:8%;top:50%;transform:translateY(-50%);text-align:left;line-height:1}
+.gx-mark b{display:block;font:500 calc(var(--s) * .062)/1 "Deshme Text","Fraunces",serif;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#F8DEA8,#C99A4E 60%,#F1CE8A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx-mark small{display:block;margin-top:6px;font-size:calc(var(--s) * .019);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(227,182,106,.7)}
+.gx-seal{position:absolute;right:8%;top:50%;width:calc(var(--s) * .1);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;display:grid;place-items:center;
+  font:600 calc(var(--s) * .022)/1.05 var(--font-sans,"Plus Jakarta Sans",sans-serif);text-align:center;letter-spacing:.06em;color:#2A1C12;
+  background:radial-gradient(circle at 35% 30%,#FBE3AE,#D4A24F 60%,#A8772F);box-shadow:inset 0 0 0 3px rgba(255,240,200,.35),0 4px 10px rgba(0,0,0,.5)}
+
+/* the lid: front strip and top, with the ribbon and a bow */
+.gx-lid{position:absolute;left:8.700%;width:82.600%;bottom:37.400%;height:10.800%;z-index:5;transform-origin:50% 100%;animation:gxLid 1.5s .55s cubic-bezier(.6,0,.2,1) forwards}
+.gx.calm .gx-lid,.gx.done .gx-lid{animation:none;opacity:0}
+.gx-lid-top{position:absolute;left:0;right:0;bottom:44%;height:62%;clip-path:polygon(0 100%,100% 100%,92% 0,8% 0);background:linear-gradient(#4A3322,#2C1E14)}
+.gx-lid-top::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:7%;transform:translateX(-50%);background:linear-gradient(90deg,#B3161B,#FF3131,#B3161B)}
+.gx-lid-front{position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:3px;background:linear-gradient(#3E2A1B,#22170F);box-shadow:inset 0 1px 0 rgba(255,225,180,.3),0 6px 10px -4px rgba(0,0,0,.7)}
+.gx-lid-front::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:8.400%;transform:translateX(-50%);background:linear-gradient(90deg,#B3161B,#FF3131 40%,#E0242A 60%,#9E1015)}
+.gx-bow{position:absolute;left:50%;bottom:62%;width:26%;height:58%;transform:translateX(-50%)}
+.gx-bow::before,.gx-bow::after{content:"";position:absolute;bottom:0;width:50%;height:100%;border-radius:50% 50% 45% 45%;border:calc(var(--s) * .012) solid #FF3131;box-shadow:inset 0 0 0 1px #B3161B,0 3px 5px rgba(0,0,0,.4)}
+.gx-bow::before{left:0;transform:rotate(-18deg);transform-origin:100% 100%}.gx-bow::after{right:0;transform:rotate(18deg);transform-origin:0 100%}
+@keyframes gxLid{
+  0%{transform:none}
+  12%{transform:translateY(2px) rotate(-1deg)}
+  22%{transform:translateY(-3px) rotate(1deg)}
+  45%{transform:translateY(-48%) rotate(-4deg)}
+  100%{transform:translate(72%,-10%) rotate(22deg) scale(.86);opacity:0}}
+
+/* the six bottles */
+.gx-bottles{position:absolute;inset:0;z-index:2}
+.gx-b{position:absolute;left:50%;bottom:16%;height:44%;aspect-ratio:348/861;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;opacity:0}
+.gx-b img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55));pointer-events:none}
+.gx-b::after{content:"";position:absolute;left:12%;right:12%;bottom:-5%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:0;transition:opacity .6s}
+.gx.done .gx-b::after{opacity:1}
+.gx-b.oud img{filter:sepia(1) saturate(2.2) hue-rotate(-8deg) brightness(.58) contrast(1.15) drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.gx-b:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:12px}
+.gx.done .gx-b{z-index:4}
+.gx-b.on{z-index:6!important}
+.gx-b.on img{filter:drop-shadow(0 0 22px rgba(255,220,160,.45)) drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.gx-b.on.oud img{filter:sepia(.9) saturate(1.6) brightness(.8) drop-shadow(0 0 22px rgba(255,220,160,.45))}
+.gx-mist{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-events:none}
+
+/* tap a bottle: its name, mood and notes */
+.gx-tip{position:absolute;z-index:8;left:50%;bottom:6%;width:min(78%,300px);transform:translate(-50%,-8px);opacity:0;pointer-events:none;padding:12px 14px;border-radius:16px;text-align:left;
+  background:rgba(30,20,13,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 30px -16px #000;transition:opacity .3s,transform .4s var(--e)}
+.gx-tip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.gx-tip b{display:block;font:500 19px/1.1 "Deshme Text","Fraunces",serif;color:#fff}
+.gx-tip i{display:block;margin:3px 0 6px;font-style:normal;font-size:12.500px;color:var(--gold)}
+.gx-tip span{display:block;font-size:12px;line-height:1.45;color:var(--low)}
+.gx-tip a{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+
+/* ---- the offer, on glass ---- */
+.gx-panel{position:relative;width:min(100%,460px);padding:clamp(16px,2.400vh,26px) clamp(18px,4vw,28px);border-radius:24px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.10),0 30px 60px -30px rgba(0,0,0,.9)}
+.gx-panel>*{opacity:0;transform:translateY(12px)}
+.gx.open .gx-panel>*{animation:gxUp .8s 2.1s var(--e) forwards}
+.gx.open .gx-panel>:nth-child(2){animation-delay:2.18s}.gx.open .gx-panel>:nth-child(3){animation-delay:2.26s}.gx.open .gx-panel>:nth-child(4){animation-delay:2.34s}.gx.open .gx-panel>:nth-child(5){animation-delay:2.42s}.gx.open .gx-panel>:nth-child(6){animation-delay:2.5s}
+.gx-panel{opacity:0;transform:translateY(16px)}.gx.open .gx-panel{animation:gxUp .9s 1.9s var(--e) forwards}
+body:has(.gx) .ask-deshme-pill{display:none}
+@keyframes gxUp{to{opacity:1;transform:none}}
+.gx-kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.gx-kick::before,.gx-kick::after{content:"";width:18px;height:1px;background:currentColor;opacity:.6}
+.gx h1{margin:8px 0 4px;font:400 clamp(28px,7.600vw,52px)/1.02 "Deshme Text","Fraunces",serif;letter-spacing:-.02em;color:#fff}
+.gx h1 em{font-style:italic;color:var(--gold)}
+.gx-sub{margin:0;font-size:13.500px;line-height:1.5;color:var(--low)}
+.gx-price{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(10px,1.800vh,16px) 0}
+.gx-price strong{font:600 clamp(30px,8vw,42px)/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.gx-price s{font-size:15px;color:#8E7A64}
+.gx-price em{font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;color:#0F2A1A;background:#7BE0A1}
+.gx-cta{display:flex;gap:8px}
+.gx-cta a,.gx-cta button{flex:1;height:52px;display:grid;place-items:center;border:0;border-radius:99px;cursor:pointer;text-decoration:none;font:700 15px var(--font-sans,"Plus Jakarta Sans",sans-serif)}
+.gx-go{position:relative;overflow:hidden;color:#24170F!important;background:linear-gradient(135deg,#F9E1AE,#E3B66A 55%,#D09A45);box-shadow:0 16px 30px -14px rgba(227,182,106,.8)}
+.gx-go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:gxShine 3.8s 4.5s ease-in-out infinite}
+@keyframes gxShine{0%,65%{left:-40%}100%{left:130%}}
+.gx-alt{flex:0 0 auto!important;padding:0 18px;color:#fff!important;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.gx-fine{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:11.500px;color:var(--low)}
+.gx-fine li::before{content:"✓ ";color:#7BE0A1;font-weight:700}
+.gx-replay{position:absolute;right:16px;bottom:14px;z-index:9;padding:6px 10px;border:0;border-radius:99px;font:600 11px var(--font-sans,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--low);background:rgba(255,255,255,.06);cursor:pointer;opacity:0;transition:opacity .4s}
+.gx.done .gx-replay{opacity:1}
+
+@media(min-width:960px){
+  .gx{--s:min(46vw,620px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding:40px clamp(32px,6vw,96px);gap:clamp(24px,4vw,64px)}
+  .gx-scene{order:2}
+  .gx-panel{order:1;justify-self:end;text-align:left;width:min(100%,480px)}
+  .gx-price,.gx-fine{justify-content:flex-start}
+  .gx-kick::before{display:none}
+}
+@media(max-width:959px){.gx{--s:min(90vw,calc(100svh - var(--hh,96px) - 330px) * 1.25,520px);align-content:center}.gx-sub{font-size:12.500px}.gx-fine{margin-top:10px}}
+@media(max-width:959px) and (max-height:760px){.gx-sub{display:none}}
+@media(prefers-reduced-motion:reduce){.gx *{animation:none!important;transition:none!important}.gx-panel>*{opacity:1;transform:none}}
