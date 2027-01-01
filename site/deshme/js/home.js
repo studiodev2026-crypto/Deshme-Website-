@@ -27,7 +27,7 @@
       if (p) matched.push({ id: p.id, url: p.url, price: v.price, variant: v.title || 'In stock' });
       return { rain, titleLine1: a, titleLine2Italic: b, desc, image: img || `${B}${rain}.webp`, productId: p ? p.id : null };
     });
-    window.deshmeHero(slides, matched, inr);
+    if (document.getElementById('hero')) window.deshmeHero(slides, matched, inr);      // the gift box hero replaced it (Jan 2027)
     showBottle = window.deshmeFinder($('sfBottle'), slides);
 
     document.querySelectorAll('[data-sig]').forEach((el) => { const p = D.byName(el.querySelector('strong').textContent.trim()) || D.byName(el.dataset.sig); if (p) el.href = p.url; });

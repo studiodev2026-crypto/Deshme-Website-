@@ -90,8 +90,8 @@ body:has(.gx) .ask-deshme-pill{display:none}
 @keyframes gxUp{to{opacity:1;transform:none}}
 .gx-kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .gx-kick::before,.gx-kick::after{content:"";width:18px;height:1px;background:currentColor;opacity:.6}
-.gx h1{margin:8px 0 4px;font:400 clamp(28px,7.600vw,52px)/1.02 "Deshme Text","Fraunces",serif;letter-spacing:-.02em;color:#fff}
-.gx h1 em{font-style:italic;color:var(--gold)}
+.gx h1,.gx .gx-h{margin:8px 0 4px;font:400 clamp(28px,7.600vw,52px)/1.02 "Deshme Text","Fraunces",serif;letter-spacing:-.02em;color:#fff}
+.gx h1 em,.gx .gx-h em{font-style:italic;color:var(--gold)}
 .gx-sub{margin:0;font-size:13.500px;line-height:1.5;color:var(--low)}
 .gx-price{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(10px,1.800vh,16px) 0}
 .gx-price strong{font:600 clamp(30px,8vw,42px)/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
@@ -143,7 +143,7 @@ body:has(.gx) .ask-deshme-pill{display:none}
 .gx-b.on img{filter:drop-shadow(0 0 20px rgba(233,170,80,.55)) drop-shadow(0 16px 16px rgba(90,55,18,.32))}
 /* glass on ivory */
 .gx-panel,.gx-tip{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.46));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(168,116,44,.18),0 30px 60px -32px rgba(90,55,18,.45)}
-.gx h1{color:var(--ink)}.gx h1 em{color:var(--gold)}
+.gx h1,.gx .gx-h{color:var(--ink)}.gx h1 em,.gx .gx-h em{color:var(--gold)}
 .gx-tip b{color:var(--ink)}.gx-tip a{color:var(--ink);border-bottom-color:rgba(43,33,24,.3)}
 .gx-price strong{color:var(--ink)}.gx-price s{color:#9A8670}
 .gx-price em{color:#fff;background:#1F8F4E}
