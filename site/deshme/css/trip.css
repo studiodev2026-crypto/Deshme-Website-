@@ -98,3 +98,7 @@
 /* the old reviews band: the stories above carry the reviews now */
 #reviewsLingerSection{display:none!important}
 @media(prefers-reduced-motion:reduce){.os-card,.ob *{animation:none!important}}
+
+#trustReasons{display:none!important}
+.os-tag svg{width:14px;height:14px}
+.os-card p a{color:inherit}

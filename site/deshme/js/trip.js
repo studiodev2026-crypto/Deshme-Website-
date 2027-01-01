@@ -9,15 +9,6 @@
   const WEEK = window.deshmeWeek, { esc, inr } = D, calm = D.calm;
   const cls = (x) => (x.oud ? 'oud' : x.noir ? 'noir' : '');
   const src = (x) => `/deshme/img/bottles/${x.img}.webp`;
-  const STORY = {
-    'emerald-woods': ['Monday, 9:58. You walk into the room and it <em>already feels like a good day.</em>', 'Two sprays on the neck before you leave home. Fresh, not loud.'],
-    'azure-citrus': ['A regular Tuesday. Someone at the next desk asks <em>what smells so fresh.</em>', 'One spray on the neck, one on the wrist. Top up after lunch if you like.'],
-    'desmi-midnight-noir': ['Dinner runs late. The talk is good, and so is <em>the way you smell.</em>', 'Two sprays on the neck, one on the chest. Made for the evening.'],
-    'velvet-orchid': ['First date. You lean in to say something, and <em>they lean in too.</em>', 'One spray behind each ear and one on the wrist. Up close is the point.'],
-    'ruby-spice': ['Saturday, midnight. The music is loud, and <em>you still get noticed.</em>', 'Two sprays on the neck and one on your clothes, then go.'],
-    'golden-vanilla': ['Sunday, slow. Chai, a blanket, nowhere to be. <em>It smells like home.</em>', 'One spray on the wrist and one on your scarf. Warm and easy.'],
-    'copy-of-desmi-royal-oud': ['The wedding. Everyone is dressed up, and someone asks <em>what you are wearing.</em>', 'One spray on the neck is enough. Oud is rich, a little goes a long way.'],
-  };
   const IC = {
     moment: '<svg viewBox="0 0 24 24"><path d="M12 2l2.400 7.400H22l-6.200 4.500 2.400 7.400L12 16.800l-6.200 4.500 2.400-7.400L2 9.400h7.600z"/></svg>',
     wear: '<svg viewBox="0 0 24 24"><path d="M9 3h6v4H9zM7 7h10v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M15 4.500h4"/></svg>',
@@ -37,16 +28,14 @@
   const card = os.querySelector('.os-card'), nav = os.querySelector('.os-nav'), simg = os.querySelector('.os-slot img');
   let list = [], ci = 0, ct = 0, seen = false;
   function build() {
-    const p = prod[w.h], st = STORY[w.h] || ['', ''], d = (p && p.details) || {};
+    const p = prod[w.h];
     const mine = reviews.filter((r) => p && r.product && r.product.toLowerCase().includes(w.name.toLowerCase()));
-    list = [
-      `<span class="os-tag">${IC.moment}${esc(w.what)}</span><blockquote>${st[0]}</blockquote><p>${esc(w.why)}</p>`,
-      `<span class="os-tag">${IC.wear}How to wear it</span><blockquote>${esc(st[1])}</blockquote><p>Spray on skin from a hand's length away. Don't rub it in.</p>`,
-    ];
-    const tiers = [['Top', d.top_notes], ['Heart', d.heart_notes], ['Base', d.base_notes]].filter((x) => Array.isArray(x[1]) && x[1].length);
-    if (tiers.length) list.push(`<span class="os-tag">${IC.notes}What's inside</span><ul class="os-notes">${tiers.map(([k, v]) => `<li><b>${k}</b><span>${esc(v.join(', '))}</span></li>`).join('')}</ul>`);
+    /* the six reasons, taken from the section Admin edits (kept in the page, hidden) */
+    list = [...document.querySelectorAll('#trustReasons .tr6-card')].map((c, i, all) => {
+      const h = c.querySelector('h3'), t = c.querySelector('p'), a = c.querySelector('a'), ic = c.querySelector('.tr6-ic svg');
+      return `<span class="os-tag">${ic ? ic.outerHTML : ''}Reason ${i + 1} of ${all.length}</span><blockquote>${h ? h.innerHTML : ''}</blockquote><p>${t ? t.innerHTML : ''}</p>${a ? `<a class="os-cta" href="${esc(a.getAttribute('href'))}"${a.target ? ' target="_blank" rel="noopener"' : ''}>${a.innerHTML}</a>` : ''}`;
+    });
     mine.slice(0, 4).forEach((r) => list.push(`<span class="os-tag">${IC.review}Customer review</span><span class="os-stars" aria-label="${r.rating} out of 5">${'★'.repeat(Math.round(r.rating))}${'☆'.repeat(5 - Math.round(r.rating))}</span><blockquote>${esc(r.text.length > 180 ? r.text.slice(0, 179) + '…' : r.text)}</blockquote><div class="os-who">${esc(r.author)} <small>${r.verified ? '· Verified buyer' : ''}</small></div>`));
-    list.push(`<span class="os-tag">${IC.review}Your story</span><blockquote>${mine.length ? `Wore ${esc(w.name)} too? <em>Tell us how it went.</em>` : `Be the first to tell <em>the ${esc(w.name)} story.</em>`}</blockquote><p>Your words help the next person choose.</p><a class="os-cta" href="${D.waLink(`Hi d'eshme! My review of ${w.name}: `)}" target="_blank" rel="noopener">Write a review →</a>`);
     nav.innerHTML = list.map((_, i) => `<i role="tab" data-i="${i}" aria-label="Story ${i + 1}"></i>`).join('');
     go(0, false);
   }
