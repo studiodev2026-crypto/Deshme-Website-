@@ -104,3 +104,5 @@
 .os-card p a{color:inherit}
 /* the scent finder band is taken off the home page */
 #scentFinderSection{display:none!important}
+/* the Golden Vanilla spotlight and the Golden Vanilla bottle anatomy are taken off the home page */
+#spotlightSection,#anatomySection{display:none!important}
