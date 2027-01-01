@@ -156,3 +156,11 @@ body:has(.oh) .ask-deshme-pill{display:none}
 }
 @media(max-width:959px) and (max-height:760px){.oh-week{margin-top:10px}.oh-set{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.oh-sign *,.oh-week svg *{animation:none!important}}
+
+/* ---------- colour icons on the days ---------- */
+.oh-week svg{width:26px;height:26px;stroke:none;stroke-width:0;fill:initial;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22))}
+.oh-week button:not(.on) svg{opacity:.92}
+.oh-week .on svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));transform:scale(1.08)}
+.oh-week .on{transform:translateY(-3px)}
+.oh-fx svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--f) 60%,transparent)) drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+@media(min-width:960px){.oh-week svg{width:28px;height:28px}}
