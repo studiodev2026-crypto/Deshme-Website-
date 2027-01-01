@@ -107,3 +107,52 @@ body:has(.oh) .ask-deshme-pill{display:none}
 .oh-minis img{height:32px;margin-left:-9px}
 /* while the bottle travels down the page, the one in the window steps aside */
 .oh.away .oh-b{opacity:0;transition:opacity .15s}
+
+/* ---------- icons that live a little: each moment's sign moves its own way (on the picked day, and big behind the bottle) ---------- */
+.oh-week svg *,.oh-sign *{transform-box:fill-box;transform-origin:center}
+.oh-week .on svg{animation:ohIcon .6s var(--e)}
+@keyframes ohIcon{from{transform:scale(.6) rotate(-12deg)}}
+.oh-week .on[data-s="case"] svg,.oh-sign[data-s="case"]{animation:ohBob 1.800s ease-in-out infinite}
+.oh-week .on[data-s="case"] .g,.oh-sign[data-s="case"] .g{animation:ohClick 1.800s ease-in-out infinite}
+.oh-week .on[data-s="sun"] .r,.oh-sign[data-s="sun"] .r{animation:ohSpin 9s linear infinite}
+.oh-week .on[data-s="glass"] .t,.oh-sign[data-s="glass"] .t{transform-origin:50% 100%;animation:ohClink 2.400s ease-in-out infinite}
+.oh-week .on[data-s="heart"] .t,.oh-sign[data-s="heart"] .t{animation:ohBeat 1.300s ease-in-out infinite}
+.oh-week .on[data-s="moon"] .t,.oh-sign[data-s="moon"] .t{animation:ohRock 3.200s ease-in-out infinite}
+.oh-week .on[data-s="cup"] .st path,.oh-sign[data-s="cup"] .st path{animation:ohSteam 2.200s ease-in-out infinite}
+.oh-week .on[data-s="cup"] .st path+path,.oh-sign[data-s="cup"] .st path+path{animation-delay:.6s}
+.oh-week .on[data-s="rings"] .g,.oh-sign[data-s="rings"] .g{animation:ohGem 2s ease-in-out infinite}
+.oh-week .on .g,.oh-sign .g{animation:ohTwinkle 1.600s ease-in-out infinite}
+.oh-week .on[data-s="case"] .g{animation:ohClick 1.800s ease-in-out infinite}
+@keyframes ohBob{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+@keyframes ohClick{0%,60%,100%{transform:none}70%{transform:scaleY(.6)}}
+@keyframes ohSpin{to{transform:rotate(360deg)}}
+@keyframes ohClink{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}30%{transform:rotate(6deg)}40%{transform:rotate(-3deg)}50%{transform:rotate(0)}}
+@keyframes ohBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes ohRock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes ohSteam{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
+@keyframes ohGem{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(12deg)}}
+@keyframes ohTwinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4);opacity:.3}}
+/* the big sign draws itself first, then starts to move */
+.oh-sign[data-s]{animation-delay:2s}
+.oh-sign .t,.oh-sign .r,.oh-sign .g,.oh-sign .st path{animation-delay:2s}
+.oh-sign .st path{animation:ohDraw 1.800s .2s var(--e) forwards,ohSteam 2.200s 2s ease-in-out infinite}
+.oh-week svg{width:22px;height:22px;stroke-width:1.500}
+.oh-week button{gap:2px}
+
+/* ---------- even spacing ---------- */
+.oh{gap:0;padding:clamp(18px,2.800vh,30px) 16px clamp(16px,2.400vh,24px)}
+.oh-week{margin-top:clamp(12px,2vh,18px)}
+.oh-stage{margin:clamp(4px,1vh,10px) 0}
+.oh-say{min-height:0;gap:0}
+.oh-say h2{margin-bottom:4px}
+.oh-say p{margin:0 0 clamp(10px,1.600vh,14px)}
+.oh-set{margin-top:clamp(12px,2vh,18px)}
+@media(min-width:960px){
+  .oh{row-gap:0;padding:40px clamp(32px,7vw,120px)}
+  .oh-week{margin-top:26px}
+  .oh-say{margin-top:28px}
+  .oh-set{margin-top:24px}
+  .oh-stage{margin:0}
+}
+@media(max-width:959px) and (max-height:760px){.oh-week{margin-top:10px}.oh-set{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.oh-sign *,.oh-week svg *{animation:none!important}}
