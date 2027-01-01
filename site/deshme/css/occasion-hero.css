@@ -24,13 +24,13 @@ body:has(.oh) .ask-deshme-pill{display:none}
 @keyframes ohLine{to{transform:none}}
 
 /* the week: six days, six moments */
-.oh-week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(100%,460px);margin:0;padding:0;list-style:none;z-index:3}
-.oh-week button{position:relative;overflow:hidden;display:grid;justify-items:center;gap:3px;width:100%;padding:8px 2px 9px;border:0;border-radius:14px;cursor:pointer;color:var(--iv);
+.oh-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(100%,470px);margin:0;padding:0;list-style:none;z-index:3}
+.oh-week button{position:relative;overflow:hidden;display:grid;justify-items:center;gap:3px;width:100%;padding:8px 1px 9px;border:0;border-radius:13px;cursor:pointer;color:var(--iv);
   background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,transform .3s var(--e);
   opacity:0;animation:ohPop .6s var(--e) forwards}
 .oh-week svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
-.oh-week small{font-size:8.500px;font-weight:800;letter-spacing:.16em;opacity:.75}
-.oh-week span{font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap}
+.oh-week small{font-size:8px;font-weight:800;letter-spacing:.12em;opacity:.75}
+.oh-week span{font-size:9px;font-weight:600;line-height:1.1;white-space:nowrap}
 .oh-week button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--iv)}
 .oh-week .on{background:var(--iv);color:var(--c2);transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(0,0,0,.6)}
 .oh-week .on::after{background:var(--c2);animation:ohFill var(--t,4.6s) linear forwards}
@@ -93,11 +93,17 @@ body:has(.oh) .ask-deshme-pill{display:none}
     column-gap:clamp(24px,5vw,90px);row-gap:22px;padding:32px clamp(32px,7vw,120px)}
   .oh-top{grid-area:top;justify-self:start;text-align:left}.oh-kick::before{display:none}
   .oh h1{font-size:clamp(44px,4.400vw,70px)}
-  .oh-week{grid-area:week;justify-self:start;width:min(100%,520px);gap:8px}
-  .oh-week button{padding:11px 4px 12px}.oh-week svg{width:22px;height:22px}.oh-week span{font-size:11px}
+  .oh-week{grid-area:week;justify-self:start;width:min(100%,560px);gap:7px}
+  .oh-week button{padding:11px 4px 12px}.oh-week svg{width:22px;height:22px}.oh-week span{font-size:10.500px}
   .oh-say{grid-area:say;justify-self:start;justify-items:start;text-align:left;min-height:0}
   .oh-set{grid-area:set;justify-self:start;width:min(100%,520px)}
   .oh-stage{grid-area:stage;align-self:stretch;width:100%;max-width:640px;min-height:540px}
 }
 @media(max-width:959px) and (max-height:760px){.oh h1{font-size:26px}.oh-stage{min-height:190px}.oh-say p{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.oh,.oh *{animation:none!important;transition:none!important}.oh h1 span>b{transform:none}.oh-set,.oh-week button{opacity:1}.oh-sign *{stroke-dashoffset:0}}
+
+.oh-b.noir img{filter:grayscale(1) brightness(.32) contrast(1.500) drop-shadow(0 30px 24px rgba(0,0,0,.4))}
+.oh-minis img.noir{filter:grayscale(1) brightness(.32) contrast(1.500) drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.oh-minis img{height:32px;margin-left:-9px}
+/* while the bottle travels down the page, the one in the window steps aside */
+.oh.away .oh-b{opacity:0;transition:opacity .15s}

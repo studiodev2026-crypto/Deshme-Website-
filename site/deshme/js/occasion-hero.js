@@ -13,6 +13,7 @@
     heart: '<path pathLength="1" d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.300a4.300 4.300 0 0 1 7.500 2.500C19.500 15.400 12 20 12 20z"/>',
     moon: '<path pathLength="1" d="M19 14.500A7.500 7.500 0 1 1 9.500 5a6 6 0 0 0 9.500 9.500z"/><path pathLength="1" d="M17 4.500v3M15.500 6h3"/>',
     cup: '<path pathLength="1" d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path pathLength="1" d="M16 11h1.500a2.500 2.500 0 0 1 0 5H15"/><path pathLength="1" d="M8.500 3.500c-1 1.200 1 2 0 3.500M12 3.500c-1 1.200 1 2 0 3.500"/>',
+    glass: '<path pathLength="1" d="M7.500 3h9l-.600 5.500a3.900 3.900 0 0 1-7.800 0z"/><path pathLength="1" d="M12 12.400V20M8.500 20.500h7"/>',
     rings: '<circle pathLength="1" cx="9" cy="14.500" r="5"/><circle pathLength="1" cx="15" cy="14.500" r="5"/><path pathLength="1" d="M7.500 6.500 9 4.500l1.500 2L9 8z"/>',
   };
   /* the little things that float up */
@@ -25,17 +26,19 @@
   };
   const WEEK = [
     { day: 'MON', what: 'Meeting', sign: 'case', fx: ['leaf', 'dot'], q: 'Monday <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
-    { day: 'WED', what: 'Every day', sign: 'sun', fx: ['spark', 'dot'], q: 'Just a <em>Wednesday?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, for any day at all.', c: ['#74B6F4', '#0B285A'], price: 749 },
+    { day: 'TUE', what: 'Every day', sign: 'sun', fx: ['spark', 'dot'], q: 'Just a <em>Tuesday?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, for any day at all.', c: ['#74B6F4', '#0B285A'], price: 749 },
+    { day: 'WED', what: 'Dinner out', sign: 'glass', fx: ['spark', 'dot', 'dot'], q: 'Dinner <em>out?</em>', h: 'desmi-midnight-noir', img: 'clear', noir: true, name: 'Midnight Noir', why: 'Dark and smooth, for evenings that run long.', c: ['#7D8AA8', '#0A0E1A'], price: 1499 },
     { day: 'FRI', what: 'First date', sign: 'heart', fx: ['heart', 'heart', 'dot'], q: 'First <em>date?</em>', h: 'velvet-orchid', img: 'violet', name: 'Velvet Orchid', why: 'Soft and sweet, made for up close.', c: ['#B886EE', '#2C1152'], price: 849 },
     { day: 'SAT', what: 'Night out', sign: 'moon', fx: ['star', 'spark', 'dot'], q: 'Saturday <em>night?</em>', h: 'ruby-spice', img: 'ruby', name: 'Ruby Spice', why: 'Fruity with a little fire, made for late.', c: ['#F2646E', '#4E0A13'], price: 799 },
     { day: 'SUN', what: 'Slow day', sign: 'cup', fx: ['dot', 'dot', 'spark'], q: 'Slow <em>Sunday?</em>', h: 'golden-vanilla', img: 'golden', name: 'Golden Vanilla', why: 'Warm and cosy, like a hug.', c: ['#F4BE5E', '#6E3B0C'], price: 899 },
     { day: 'BIG DAY', what: 'Wedding', sign: 'rings', fx: ['spark', 'star', 'dot'], q: 'Wedding <em>guest?</em>', h: 'copy-of-desmi-royal-oud', img: 'clear', oud: true, name: 'Royal Oud', why: 'Rich and deep. Everyone will ask.', c: ['#C99258', '#241207'], price: 1499 },
   ];
+  window.deshmeWeek = WEEK;
   const SET = 2500, STEP = 4600;
   const week = root.querySelector('.oh-week'), stage = root.querySelector('.oh-stage'), fx = root.querySelector('.oh-fx'), say = root.querySelector('.oh-say'), cv = root.querySelector('.oh-mist');
   root.style.setProperty('--t', STEP + 'ms');
   week.innerHTML = WEEK.map((w, i) => `<li><button type="button" data-i="${i}" style="animation-delay:${.9 + i * .07}s"><svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[w.sign]}</svg><small>${w.day}</small><span>${w.what}</span></button></li>`).join('');
-  root.querySelector('.oh-minis').innerHTML = WEEK.map((w) => `<img src="/deshme/img/bottles/${w.img}.webp" alt=""${w.oud ? ' class="oud"' : ''}>`).join('');
+  root.querySelector('.oh-minis').innerHTML = WEEK.map((w) => `<img src="/deshme/img/bottles/${w.img}.webp" alt=""${w.oud ? ' class="oud"' : w.noir ? ' class="noir"' : ''}>`).join('');
   const days = [...week.querySelectorAll('button')];
   const prod = {};
   let cur = -1, timer = 0, hold = false;
@@ -55,12 +58,13 @@
     stage.querySelectorAll('.oh-b:not(.out), .oh-sign:not(.out)').forEach((el) => { el.classList.add('out'); setTimeout(() => el.remove(), 600); });
     stage.insertAdjacentHTML('afterbegin', `<svg class="oh-sign" viewBox="0 0 24 24" aria-hidden="true">${SIGN[w.sign]}</svg>`);
     const b = document.createElement('button');
-    b.type = 'button'; b.className = `oh-b in${w.oud ? ' oud' : ''}`; b.setAttribute('aria-label', `Spray ${w.name}`);
+    b.type = 'button'; b.className = `oh-b in${w.oud ? ' oud' : ''}${w.noir ? ' noir' : ''}`; b.setAttribute('aria-label', `Spray ${w.name}`);
     b.innerHTML = `<img src="/deshme/img/bottles/${w.img}.webp" alt="${esc(w.name)}">`;
     stage.insertBefore(b, cv);
     root.style.setProperty('--c1', w.c[0]); root.style.setProperty('--c2', w.c[1]);
     days.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', k === i); });
     cur = i; paintSay(); floaters(w);
+    root.dataset.i = i; document.dispatchEvent(new CustomEvent('deshme:moment', { detail: w }));
     setTimeout(() => mist(b), 1000);
   }
   function paintSay() {
@@ -71,7 +75,7 @@
     const add = say.querySelector('button.oh-add');
     if (add) add.onclick = () => { add.disabled = true; D.add(D.mainVariant(p).id, 1, add).then((ok) => { add.disabled = false; if (ok) D.openBag(); }); };
   }
-  function next() { clearTimeout(timer); if (hold || calm) return; timer = setTimeout(() => { show((cur + 1) % WEEK.length); next(); }, STEP); }
+  function next() { clearTimeout(timer); if (hold || calm) return; timer = setTimeout(() => { if (!root.classList.contains('away')) show((cur + 1) % WEEK.length); next(); }, STEP); }
 
   function mist(el, power = .7) {
     if (calm || !el.isConnected) return;
@@ -109,13 +113,9 @@
     WEEK.forEach((w) => { const p = data.products.find((x) => x.handle === w.h); if (p) prod[w.h] = p; worth += p ? D.mainVariant(p).price : w.price; });
     const combo = data.products.find((x) => /\b(combo|bundle|gift ?set|set of 6|set of six|discovery set)\b/i.test([x.title, ...x.tags].join(' ')));
     const set = combo ? D.mainVariant(combo).price : SET, link = root.querySelector('.oh-set');
-    root.querySelector('.oh-set-t').innerHTML = `<b>All six, one for every moment</b>${inr(set)}${worth > set ? ` <s>${inr(worth)}</s> · save ${inr(worth - set)}` : ''}`;
-    if (combo && !combo.soon && D.inStock(combo)) {
-      link.href = combo.url;
-      link.onclick = (e) => { e.preventDefault(); D.add(D.mainVariant(combo).id, 1, link).then((ok) => ok && D.openBag()); };
-    } else {
-      link.href = D.waLink(`Hi d'eshme! I want the set of all 6 perfumes for ${inr(set)}.`); link.target = '_blank'; link.rel = 'noopener';
-    }
+    root.querySelector('.oh-set-t').innerHTML = `<b>All seven, one for every day</b>${inr(set)}${worth > set ? ` <s>${inr(worth)}</s> · save ${inr(worth - set)}` : ''}`;
+    link.href = '#obSet';
+    link.onclick = (e) => { const t = document.getElementById('obSet'); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); };
     if (cur >= 0) paintSay();
   });
 
