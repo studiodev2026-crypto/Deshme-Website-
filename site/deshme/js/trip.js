@@ -110,13 +110,13 @@
     const combo = data.products.find((q) => /\b(combo|bundle|gift ?set|set of (6|7|six|seven)|week box|discovery set)\b/i.test([q.title, ...q.tags].join(' ')));
     const set = combo ? D.mainVariant(combo).price : 2500, go7 = ob.querySelector('.ob-go');
     ob.querySelector('.ob-price').innerHTML = `<strong>${inr(set)}</strong>${worth > set ? `<s>${inr(worth)}</s><em>Save ${inr(worth - set)}</em>` : ''}`;
-    ob.querySelector('.ob-each').textContent = `That is ${inr(Math.round(set / 7))} a perfume.`;
+    ob.querySelector('.ob-each').textContent = `That is ${inr(Math.round(set / WEEK.length))} a perfume.`;
     if (combo && !combo.soon && D.inStock(combo)) {
       go7.href = combo.url; go7.textContent = `Add the box · ${inr(set)}`;
       go7.onclick = (e) => { e.preventDefault(); D.add(D.mainVariant(combo).id, 1, go7).then((ok) => ok && D.openBag()); };
     } else {
-      go7.textContent = `Get all 7 · ${inr(set)}`;
-      go7.href = D.waLink(`Hi d'eshme! I want the week box of all 7 perfumes for ${inr(set)}.`); go7.target = '_blank'; go7.rel = 'noopener';
+      go7.textContent = `Get all ${WEEK.length} · ${inr(set)}`;
+      go7.href = D.waLink(`Hi d'eshme! I want the box of all 6 perfumes for ${inr(set)}.`); go7.target = '_blank'; go7.rel = 'noopener';
     }
     ob.querySelector('.ob-fine').innerHTML = [data.shipFrom && set >= data.shipFrom ? 'Free shipping' : '', data.cod ? 'Cash on delivery' : '', '7-day returns', 'Gift-ready box'].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
     build();

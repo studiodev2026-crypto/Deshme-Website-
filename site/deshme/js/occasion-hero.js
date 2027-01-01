@@ -47,7 +47,6 @@
   const WEEK = [
     { day: 'MON', what: 'Meeting', sign: 'case', fx: ['leaf', 'dot'], fc: ['#9BE3B8', '#E8FFF1'], q: 'Monday <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
     { day: 'TUE', what: 'Every day', sign: 'sun', fx: ['spark', 'dot'], fc: ['#FFE27A', '#FFFFFF'], q: 'Just a <em>Tuesday?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, for any day at all.', c: ['#74B6F4', '#0B285A'], price: 749 },
-    { day: 'WED', what: 'Dinner out', sign: 'glass', fx: ['spark', 'dot', 'dot'], fc: ['#F2D08A', '#E0245E', '#FFFFFF'], q: 'Dinner <em>out?</em>', h: 'desmi-midnight-noir', img: 'clear', noir: true, name: 'Midnight Noir', why: 'Dark and smooth, for long evenings.', c: ['#7D8AA8', '#0A0E1A'], price: 1499 },
     { day: 'FRI', what: 'First date', sign: 'heart', fx: ['heart', 'heart', 'dot'], fc: ['#FF5C85', '#FFB3C6', '#FFFFFF'], q: 'First <em>date?</em>', h: 'velvet-orchid', img: 'violet', name: 'Velvet Orchid', why: 'Soft and sweet, made for up close.', c: ['#B886EE', '#2C1152'], price: 849 },
     { day: 'SAT', what: 'Night out', sign: 'moon', fx: ['star', 'spark', 'dot'], fc: ['#FFD54F', '#FFFFFF', '#FFE9A8'], q: 'Saturday <em>night?</em>', h: 'ruby-spice', img: 'ruby', name: 'Ruby Spice', why: 'Fruity with a little fire, made for late.', c: ['#F2646E', '#4E0A13'], price: 799 },
     { day: 'SUN', what: 'Slow day', sign: 'cup', fx: ['dot', 'dot', 'spark'], fc: ['#FFF3D6', '#FFFFFF', '#FFD27A'], q: 'Slow <em>Sunday?</em>', h: 'golden-vanilla', img: 'golden', name: 'Golden Vanilla', why: 'Warm and cosy, like a hug.', c: ['#F4BE5E', '#6E3B0C'], price: 899 },
@@ -69,8 +68,8 @@
     if (calm) return;
     const n = innerWidth < 960 ? 18 : 26;
     for (let k = 0; k < n; k++) {
-      const shape = w.fx[k % w.fx.length], col = (w.fc || [])[k % (w.fc || [1]).length] || 'rgba(255,248,238,.9)', s = shape === 'dot' ? 4 + Math.random() * 6 : 10 + Math.random() * 16;
-      fx.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" style="left:${4 + Math.random() * 92}%;--s:${s}px;--d:${5 + Math.random() * 5}s;--w:${(k < n / 2 ? k * .12 : -Math.random() * 6).toFixed(2)}s;--x:${Math.round((Math.random() - .5) * 90)}px;--h:${Math.round(stage.clientHeight * (.7 + Math.random() * .4))}px;--r:${Math.round((Math.random() - .5) * 120)}deg;--o:${shape === 'dot' ? .55 : .95};--f:${col}"><path d="${FX[shape]}"/></svg>`);
+      const shape = k % 3 ? 'bubble' : w.fx[k % w.fx.length] === 'dot' ? 'spark' : w.fx[k % w.fx.length], col = 'rgba(255,255,255,.92)', s = shape === 'bubble' ? 8 + Math.random() * 22 : 9 + Math.random() * 11;
+      fx.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" style="left:${4 + Math.random() * 92}%;--s:${s}px;--d:${5 + Math.random() * 5}s;--w:${(k < n / 2 ? k * .12 : -Math.random() * 6).toFixed(2)}s;--x:${Math.round((Math.random() - .5) * 90)}px;--h:${Math.round(stage.clientHeight * (.7 + Math.random() * .4))}px;--r:${Math.round((Math.random() - .5) * 120)}deg;--o:${shape === 'bubble' ? .85 : .9};--f:${col}" class="${shape === 'bubble' ? 'bub' : ''}">${shape === 'bubble' ? '<circle cx="12" cy="12" r="10.500"/><ellipse class="hi" cx="8.500" cy="8" rx="3" ry="1.800" transform="rotate(-35 8.500 8)"/>' : `<path d="${FX[shape]}"/>`}</svg>`);
     }
   }
   function show(i) {
@@ -91,7 +90,7 @@
   function paintSay() {
     const w = WEEK[cur], p = prod[w.h], price = p ? D.mainVariant(p).price : w.price, url = p ? p.url : '/collections/all';
     const canAdd = p && !p.soon && D.inStock(p);
-    say.innerHTML = `<h2>${w.q}</h2><p>Wear <b>${esc(w.name)}</b>. ${esc(w.why)}</p><div class="oh-act">${canAdd ? `<button type="button" class="oh-add">Add to bag · ${inr(price)}</button>` : `<a class="oh-add" href="${esc(url)}">Shop · ${inr(price)}</a>`}<a class="oh-view" href="${esc(url)}">View</a></div>`;
+    say.innerHTML = `<h2>${w.q}</h2><p>Wear <b>${esc(w.name)}</b>. ${esc(w.why)}</p><div class="oh-act">${canAdd ? `<button type="button" class="oh-add">Add to bag · ${inr(price)}</button>` : `<a class="oh-add" href="${esc(url)}">Shop · ${inr(price)}</a>`}<a class="oh-view" href="${esc(url)}">View</a></div><small class="oh-trust">Cash on delivery · 7-day returns · Free shipping over ₹999</small>`;
     say.classList.remove('swap'); void say.offsetWidth; say.classList.add('swap');
     const add = say.querySelector('button.oh-add');
     if (add) add.onclick = () => { add.disabled = true; D.add(D.mainVariant(p).id, 1, add).then((ok) => { add.disabled = false; if (ok) D.openBag(); }); };
@@ -134,7 +133,7 @@
     WEEK.forEach((w) => { const p = data.products.find((x) => x.handle === w.h); if (p) prod[w.h] = p; worth += p ? D.mainVariant(p).price : w.price; });
     const combo = data.products.find((x) => /\b(combo|bundle|gift ?set|set of 6|set of six|discovery set)\b/i.test([x.title, ...x.tags].join(' ')));
     const set = combo ? D.mainVariant(combo).price : SET, link = root.querySelector('.oh-set');
-    root.querySelector('.oh-set-t').innerHTML = `<b>All 7, one for every day</b>${inr(set)}${worth > set ? ` <s>${inr(worth)}</s> · save ${inr(worth - set)}` : ''}`;
+    root.querySelector('.oh-set-t').innerHTML = `<b>All 6, one for every moment</b>${inr(set)}${worth > set ? ` <s>${inr(worth)}</s> · save ${inr(worth - set)}` : ''}`;
     link.href = '#obSet';
     link.onclick = (e) => { const t = document.getElementById('obSet'); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); };
     if (cur >= 0) paintSay();
