@@ -102,3 +102,5 @@
 #trustReasons{display:none!important}
 .os-tag svg{width:14px;height:14px}
 .os-card p a{color:inherit}
+/* the scent finder band is taken off the home page */
+#scentFinderSection{display:none!important}
