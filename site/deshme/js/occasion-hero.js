@@ -14,6 +14,7 @@
     heart: '<path class="t" pathLength="1" d="M12 20.500 4.900 13.500a4.600 4.600 0 0 1 6.500-6.500l.6.600.6-.6a4.600 4.600 0 0 1 6.500 6.500z"/><path class="g" pathLength="1" d="M19.500 3v2.400M18.300 4.200h2.400"/>',
     moon: '<path class="t" pathLength="1" d="M20 14.200A8 8 0 1 1 9.800 4a6.500 6.500 0 0 0 10.200 10.200z"/><path class="g" pathLength="1" d="M17 3l.600 1.500 1.500.6-1.500.6-.6 1.500-.6-1.500-1.500-.6 1.500-.6z"/>',
     cup: '<path pathLength="1" d="M4.500 10h11v4.500A4.500 4.500 0 0 1 11 19H9a4.500 4.500 0 0 1-4.500-4.500z"/><path pathLength="1" d="M15.500 11h1.200a2.400 2.400 0 0 1 0 4.800h-1.500"/><path pathLength="1" d="M3 21.500h15"/><g class="st"><path pathLength="1" d="M8 3.500c-.900 1 .900 1.900 0 3.200"/><path pathLength="1" d="M11.500 3.500c-.900 1 .900 1.900 0 3.200"/></g>',
+    disco: '<path pathLength="1" d="M12 1.500v3.500"/><circle class="t" pathLength="1" cx="12" cy="13.500" r="7.500"/><path pathLength="1" d="M4.800 11h14.400M4.800 16h14.400M9.200 6.500c-1.500 4.500-1.500 9.500 0 14M14.800 6.500c1.500 4.500 1.500 9.500 0 14"/>',
     rings: '<circle pathLength="1" cx="9" cy="15" r="5"/><circle pathLength="1" cx="15" cy="15" r="5"/><path class="g" pathLength="1" d="M15 4.500l1.800 2-1.800 2.200-1.800-2.200z"/><path pathLength="1" d="M15 8.700V10"/>',
   };
   /* full-colour icons for the day buttons: one set of gradients, shared */
@@ -25,6 +26,7 @@
     <linearGradient id="ohHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8FA8"/><stop offset=".5" stop-color="#FF3D6A"/><stop offset="1" stop-color="#C8103A"/></linearGradient>
     <linearGradient id="ohMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C4"/><stop offset="1" stop-color="#F2B92E"/></linearGradient>
     <linearGradient id="ohGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#BDEBFF"/><stop offset="1" stop-color="#5CC2F0"/></linearGradient>
+    <linearGradient id="ohDisco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F1FF"/><stop offset=".5" stop-color="#B9A8E0"/><stop offset="1" stop-color="#6E5AA8"/></linearGradient>
     <linearGradient id="ohCup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9DCCB"/></linearGradient>
   </defs></svg>`;
   const ICON = {
@@ -34,6 +36,7 @@
     heart: '<path class="t" d="M12 21 4.600 13.700a4.900 4.900 0 0 1 6.900-6.900l.5.500.5-.5a4.900 4.900 0 0 1 6.900 6.900z" fill="url(#ohHeart)"/><ellipse cx="8.400" cy="10" rx="1.900" ry="1.200" transform="rotate(-40 8.400 10)" fill="#fff" opacity=".55"/><path class="g" d="M19.800 1.800l.5 1.300 1.300.5-1.300.5-.5 1.300-.5-1.300-1.300-.5 1.300-.5z" fill="url(#ohGold)"/>',
     moon: '<path class="t" d="M20.400 14.400A8.500 8.500 0 1 1 9.600 3.600a6.900 6.900 0 0 0 10.800 10.800z" fill="url(#ohMoon)"/><circle cx="8.200" cy="13.500" r="1.200" fill="#E0A82A" opacity=".45"/><circle cx="11.500" cy="17.300" r=".800" fill="#E0A82A" opacity=".45"/><path class="g" d="M17.300 2.200l.8 1.900 1.900.8-1.900.8-.8 1.900-.8-1.900-1.900-.8 1.900-.8z" fill="#FFE27A"/>',
     cup: '<g class="st" fill="none" stroke="#C4AE93" stroke-width="1.300" stroke-linecap="round"><path d="M8.500 2.500c-.9 1 .9 1.900 0 3.200"/><path d="M12 2.500c-.9 1 .9 1.900 0 3.200"/></g><ellipse cx="10.800" cy="20.700" rx="8" ry="1.500" fill="#EADCC8"/><path d="M15.500 10.600h1.500a2.700 2.700 0 0 1 0 5.400h-1.800" fill="none" stroke="#fff" stroke-width="1.700"/><path d="M4.200 8.800h12.300v5.300A5 5 0 0 1 11.500 19h-2.300a5 5 0 0 1-5-5z" fill="url(#ohCup)"/><ellipse cx="10.350" cy="8.900" rx="6.150" ry="1.300" fill="#6F4327"/><rect x="5.600" y="11" width="1.200" height="4.500" rx=".600" fill="#fff" opacity=".8"/>',
+    disco: '<path d="M12 1v4" stroke="#D9C9E8" stroke-width="1.200"/><circle cx="12" cy="13.500" r="8" fill="url(#ohDisco)"/><path d="M4.500 11h15M4.300 14.500h15.400M5.500 18h13M9 6.200c-1.600 4.500-1.600 10 0 14.600M15 6.200c1.600 4.500 1.600 10 0 14.600M12 5.500v16" stroke="#fff" stroke-opacity=".55" stroke-width=".7" fill="none"/><rect x="8" y="9.200" width="3" height="2.600" fill="#fff" opacity=".8"/><path class="g" d="M20.500 3l.6 1.500 1.500.6-1.500.6-.6 1.500-.6-1.500-1.500-.6 1.500-.6z" fill="url(#ohGold)"/>',
     rings: '<circle cx="9" cy="15" r="5.100" fill="none" stroke="url(#ohGold)" stroke-width="2.100"/><circle cx="15" cy="15" r="5.100" fill="none" stroke="url(#ohGold)" stroke-width="2.100"/><path d="M15 8.600v1.400" stroke="#B8862F" stroke-width="1.400"/><path class="g" d="M15 3.300l2.300 2.500-2.300 2.900-2.300-2.900z" fill="url(#ohGem)" stroke="#fff" stroke-width=".5"/>',
   };
   /* the little things that float up */
@@ -43,20 +46,23 @@
     spark: 'M12 1c.8 6.200 4.800 10.200 11 11-6.200.8-10.200 4.800-11 11-.8-6.200-4.800-10.200-11-11 6.200-.8 10.200-4.800 11-11z',
     dot: 'M12 4a8 8 0 1 0 .01 0z',
     leaf: 'M4 20C4 10 10 4 20 4c0 10-6 16-16 16z',
+    confetti: 'M7 4h10v16H7z',
+    petal: 'M12 1.500C17 6 18 13 12 22.500 6 13 7 6 12 1.500z',
   };
   const WEEK = [
-    { day: 'MON', what: 'Meeting', sign: 'case', fx: ['leaf', 'dot'], fc: ['#9BE3B8', '#E8FFF1'], q: 'Monday <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
-    { day: 'TUE', what: 'Every day', sign: 'sun', fx: ['spark', 'dot'], fc: ['#FFE27A', '#FFFFFF'], q: 'Just a <em>Tuesday?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, for any day at all.', c: ['#74B6F4', '#0B285A'], price: 749 },
-    { day: 'FRI', what: 'First date', sign: 'heart', fx: ['heart', 'heart', 'dot'], fc: ['#FF5C85', '#FFB3C6', '#FFFFFF'], q: 'First <em>date?</em>', h: 'velvet-orchid', img: 'violet', name: 'Velvet Orchid', why: 'Soft and sweet, made for up close.', c: ['#B886EE', '#2C1152'], price: 849 },
-    { day: 'SAT', what: 'Night out', sign: 'moon', fx: ['star', 'spark', 'dot'], fc: ['#FFD54F', '#FFFFFF', '#FFE9A8'], q: 'Saturday <em>night?</em>', h: 'ruby-spice', img: 'ruby', name: 'Ruby Spice', why: 'Fruity with a little fire, made for late.', c: ['#F2646E', '#4E0A13'], price: 799 },
-    { day: 'SUN', what: 'Slow day', sign: 'cup', fx: ['dot', 'dot', 'spark'], fc: ['#FFF3D6', '#FFFFFF', '#FFD27A'], q: 'Slow <em>Sunday?</em>', h: 'golden-vanilla', img: 'golden', name: 'Golden Vanilla', why: 'Warm and cosy, like a hug.', c: ['#F4BE5E', '#6E3B0C'], price: 899 },
-    { day: 'BIG DAY', what: 'Wedding', sign: 'rings', fx: ['spark', 'star', 'dot'], fc: ['#F2D08A', '#FFFFFF', '#BDEBFF'], q: 'Wedding <em>guest?</em>', h: 'copy-of-desmi-royal-oud', img: 'clear', oud: true, name: 'Royal Oud', why: 'Rich and deep. Everyone will ask.', c: ['#C99258', '#241207'], price: 1499 },
+    { what: 'Office', sign: 'case', scene: 'city', fx: { k: ['bubble', 'spark'], c: ['#FFFFFF'], n: 10 }, q: 'Big <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
+    { what: 'Everyday', sign: 'sun', scene: 'sun', fx: { k: ['bubble', 'bubble', 'spark'], c: ['#FFFFFF'], n: 14 }, q: 'Just another <em>day?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, it makes any day better.', c: ['#74B6F4', '#0B285A'], price: 749 },
+    { what: 'Date night', sign: 'heart', scene: 'candle', fx: { k: ['heart', 'heart', 'spark'], c: ['#FF5C85', '#FFB3C6', '#FFFFFF'], n: 16 }, q: 'Date <em>night?</em>', h: 'velvet-orchid', img: 'violet', name: 'Velvet Orchid', why: 'Soft and sweet, made for up close.', c: ['#B886EE', '#2C1152'], price: 849 },
+    { what: 'Party', sign: 'disco', scene: 'party', fx: { k: ['confetti', 'confetti', 'spark'], c: ['#FFD54F', '#FF5C85', '#6FD3FF', '#B8F28A', '#FFFFFF'], n: 26, fall: true }, q: 'Party <em>tonight?</em>', h: 'ruby-spice', img: 'ruby', name: 'Ruby Spice', why: 'Fruity with a little fire, made for late.', c: ['#F2646E', '#4E0A13'], price: 799 },
+    { what: 'Cozy day', sign: 'cup', scene: 'lights', fx: { k: ['dot', 'dot', 'spark'], c: ['#FFE2A8', '#FFFFFF'], n: 14 }, q: 'Cozy <em>day in?</em>', h: 'golden-vanilla', img: 'golden', name: 'Golden Vanilla', why: 'Warm and cosy, like a hug.', c: ['#F4BE5E', '#6E3B0C'], price: 899 },
+    { what: 'Wedding', sign: 'rings', scene: 'fairy', fx: { k: ['petal', 'petal', 'spark'], c: ['#FF9A1F', '#FFC233', '#FFE9A8'], n: 22, fall: true }, q: 'Wedding <em>guest?</em>', h: 'copy-of-desmi-royal-oud', img: 'clear', oud: true, name: 'Royal Oud', why: 'Rich and deep. Everyone will ask.', c: ['#C99258', '#241207'], price: 1499 },
   ];
+  WEEK.forEach((w) => { w.day = w.what; });
   window.deshmeWeek = WEEK;
   const SET = 2500, STEP = 4600;
   const week = root.querySelector('.oh-week'), stage = root.querySelector('.oh-stage'), fx = root.querySelector('.oh-fx'), say = root.querySelector('.oh-say'), cv = root.querySelector('.oh-mist');
   root.style.setProperty('--t', STEP + 'ms');
-  week.innerHTML = WEEK.map((w, i) => `<li><button type="button" data-i="${i}" data-s="${w.sign}" style="animation-delay:${.9 + i * .07}s"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[w.sign]}</svg><small>${w.day}</small><span>${w.what}</span></button></li>`).join('');
+  week.innerHTML = WEEK.map((w, i) => `<li><button type="button" data-i="${i}" data-s="${w.sign}" style="animation-delay:${.9 + i * .07}s"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[w.sign]}</svg><span>${w.what}</span></button></li>`).join('');
   root.querySelector('.oh-minis').innerHTML = WEEK.map((w) => `<img src="/deshme/img/bottles/${w.img}.webp" alt=""${w.oud ? ' class="oud"' : w.noir ? ' class="noir"' : ''}>`).join('');
   root.insertAdjacentHTML('afterbegin', DEFS);
   const days = [...week.querySelectorAll('button')];
@@ -66,17 +72,46 @@
   function floaters(w) {
     fx.innerHTML = '';
     if (calm) return;
-    const n = innerWidth < 960 ? 18 : 26;
+    const o = w.fx, n = Math.round(o.n * (innerWidth < 960 ? 1 : 1.4)), H = stage.clientHeight;
     for (let k = 0; k < n; k++) {
-      const shape = k % 3 ? 'bubble' : w.fx[k % w.fx.length] === 'dot' ? 'spark' : w.fx[k % w.fx.length], col = 'rgba(255,255,255,.92)', s = shape === 'bubble' ? 8 + Math.random() * 22 : 9 + Math.random() * 11;
-      fx.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" style="left:${4 + Math.random() * 92}%;--s:${s}px;--d:${5 + Math.random() * 5}s;--w:${(k < n / 2 ? k * .12 : -Math.random() * 6).toFixed(2)}s;--x:${Math.round((Math.random() - .5) * 90)}px;--h:${Math.round(stage.clientHeight * (.7 + Math.random() * .4))}px;--r:${Math.round((Math.random() - .5) * 120)}deg;--o:${shape === 'bubble' ? .85 : .9};--f:${col}" class="${shape === 'bubble' ? 'bub' : ''}">${shape === 'bubble' ? '<circle cx="12" cy="12" r="10.500"/><ellipse class="hi" cx="8.500" cy="8" rx="3" ry="1.800" transform="rotate(-35 8.500 8)"/>' : `<path d="${FX[shape]}"/>`}</svg>`);
+      const shape = o.k[k % o.k.length], col = o.c[k % o.c.length];
+      const sz = shape === 'bubble' ? 8 + Math.random() * 20 : shape === 'confetti' ? 7 + Math.random() * 6 : shape === 'petal' ? 10 + Math.random() * 8 : shape === 'dot' ? 4 + Math.random() * 5 : 9 + Math.random() * 10;
+      const body = shape === 'bubble' ? '<circle cx="12" cy="12" r="10.500"/><ellipse class="hi" cx="8.500" cy="8" rx="3" ry="1.800" transform="rotate(-35 8.500 8)"/>' : `<path d="${FX[shape]}"/>`;
+      fx.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" class="${shape === 'bubble' ? 'bub' : ''}${o.fall ? ' fall' : ''}" style="left:${3 + Math.random() * 94}%;--s:${sz}px;--d:${(o.fall ? 3.500 : 5) + Math.random() * 4}s;--w:${(k < n / 2 ? k * .1 : -Math.random() * 6).toFixed(2)}s;--x:${Math.round((Math.random() - .5) * 90)}px;--h:${Math.round(H * (.75 + Math.random() * .4))}px;--r:${Math.round((Math.random() - .5) * (o.fall ? 720 : 120))}deg;--o:${shape === 'dot' ? .7 : .95};--f:${col}">${body}</svg>`);
     }
+  }
+
+  /* each moment's little world, inside the glass */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function scene(w) {
+    let h = '';
+    if (w.scene === 'city') {
+      let x = 0, b = '';
+      while (x < 100) { const bw = rnd(9, 16), bh = rnd(18, 50); b += `<rect x="${x}" y="${60 - bh}" width="${bw - 1.500}" height="${bh}" fill="rgba(255,255,255,.16)"/>`;
+        for (let wy = 60 - bh + 3; wy < 57; wy += 4.500) for (let wx = x + 2; wx < x + bw - 3; wx += 3.500) if (Math.random() < .45) b += `<rect class="win" x="${wx}" y="${wy}" width="1.600" height="2" style="animation-delay:${rnd(-6, 0).toFixed(2)}s;animation-duration:${rnd(3, 7).toFixed(1)}s"/>`;
+        x += bw; }
+      h = `<svg class="sc-city" viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice">${b}</svg>`;
+    } else if (w.scene === 'sun') {
+      h = '<i class="sc-rays"></i><i class="sc-sun"></i><i class="sc-cloud"></i><i class="sc-cloud c2"></i>';
+    } else if (w.scene === 'candle') {
+      h = '<i class="sc-bokeh"></i>' + [18, 82].map((l, k) => `<span class="sc-candle" style="left:${l}%;--ch:${k ? 16 : 22}%"><i class="fl"></i></span>`).join('');
+    } else if (w.scene === 'party') {
+      h = '<i class="sc-beam b1"></i><i class="sc-beam b2"></i><i class="sc-beam b3"></i><i class="sc-ball"></i>';
+    } else if (w.scene === 'lights') {
+      let b = ''; for (let k = 0; k <= 8; k++) { const t = k / 8, x = 4 + t * 92, y = 8 + Math.sin(t * Math.PI) * 14; b += `<circle class="bulb" cx="${x}" cy="${y + 2.500}" r="2.200" style="animation-delay:${(k * .35).toFixed(2)}s"/>`; }
+      h = `<svg class="sc-lights" viewBox="0 0 100 40"><path d="M4 8 Q50 36 96 8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>${b}</svg><i class="sc-glow"></i>`;
+    } else if (w.scene === 'fairy') {
+      let b = ''; for (let k = 0; k < 9; k++) { const x = 6 + k * 11; const len = rnd(30, 62); b += `<path d="M${x} 0V${len}" stroke="rgba(255,240,200,.28)" stroke-width=".35"/>`; for (let y = 4; y < len; y += 6) b += `<circle class="fa" cx="${x}" cy="${y}" r=".9" style="animation-delay:${rnd(-3, 0).toFixed(2)}s"/>`; }
+      h = `<svg class="sc-fairy" viewBox="0 0 100 100" preserveAspectRatio="none">${b}</svg>`;
+    }
+    const old = stage.querySelector('.oh-scene:not(.out)'); if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 700); }
+    stage.insertAdjacentHTML('afterbegin', `<div class="oh-scene" data-sc="${w.scene}" aria-hidden="true">${h}</div>`);
   }
   function show(i) {
     if (i === cur) return;
     const w = WEEK[i];
-    stage.querySelectorAll('.oh-b:not(.out), .oh-sign:not(.out)').forEach((el) => { el.classList.add('out'); setTimeout(() => el.remove(), 600); });
-    stage.insertAdjacentHTML('afterbegin', `<svg class="oh-sign" data-s="${w.sign}" viewBox="0 0 24 24" aria-hidden="true">${SIGN[w.sign]}</svg>`);
+    stage.querySelectorAll('.oh-b:not(.out)').forEach((el) => { el.classList.add('out'); setTimeout(() => el.remove(), 600); });
+    scene(w);
     const b = document.createElement('button');
     b.type = 'button'; b.className = `oh-b in${w.oud ? ' oud' : ''}${w.noir ? ' noir' : ''}`; b.setAttribute('aria-label', `Spray ${w.name}`);
     b.innerHTML = `<img src="/deshme/img/bottles/${w.img}.webp" alt="${esc(w.name)}">`;
