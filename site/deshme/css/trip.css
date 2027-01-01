@@ -1,0 +1,100 @@
+/* The bottle's trip down the home page: from the window up top, to its stories, to the box of seven. js/trip.js */
+.trip-b{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform;display:none;transform-origin:50% 60%}
+.trip-b img{width:100%;height:100%;display:block;filter:drop-shadow(0 26px 22px rgba(0,0,0,.32))}
+.trip-b.oud img{filter:sepia(1) saturate(2.600) hue-rotate(-24deg) brightness(.5) contrast(1.300) drop-shadow(0 26px 22px rgba(0,0,0,.32))}
+.trip-b.noir img{filter:grayscale(1) brightness(.32) contrast(1.500) drop-shadow(0 26px 22px rgba(0,0,0,.32))}
+.trip-b::after{content:"";position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--glow,0));border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,214,140,.35) 45%,transparent);pointer-events:none}
+.bx-calm .trip-b{display:none!important}
+
+/* ---------- our stories: the bottle stands beside them ---------- */
+.os{--ink:#2B2118;--low:#6E5A45;--gold:#A8742C;position:relative;padding:clamp(40px,7vh,84px) 16px;background:linear-gradient(#FBF6EE,#F5EBDC);color:var(--ink);overflow:hidden}
+.os::before{content:"";position:absolute;left:-10%;top:10%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c,#B886EE) 30%,transparent),transparent);transition:background 1s;pointer-events:none}
+.os-head{position:relative;text-align:center;max-width:620px;margin:0 auto clamp(18px,3vh,32px)}
+.os-kick{font-size:10.500px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.os h2{margin:6px 0 0;font:400 clamp(28px,7vw,52px)/1.04 "Deshme Text","Fraunces",serif;letter-spacing:-.02em}
+.os h2 em{font-style:italic;color:var(--gold)}
+.os-body{position:relative;display:grid;grid-template-columns:32% 1fr;align-items:center;gap:14px;max-width:980px;margin:0 auto}
+.os-side{position:relative;display:grid;justify-items:center}
+.os-slot{height:clamp(200px,30vh,250px);aspect-ratio:348/861}
+.os-slot img{width:100%;height:100%;display:block;filter:drop-shadow(0 26px 22px rgba(0,0,0,.28));opacity:0}
+.bx-calm .os-slot img{opacity:1}
+.os-slot img.oud{filter:sepia(1) saturate(2.600) hue-rotate(-24deg) brightness(.5) contrast(1.300) drop-shadow(0 26px 22px rgba(0,0,0,.28))}
+.os-slot img.noir{filter:grayscale(1) brightness(.32) contrast(1.500) drop-shadow(0 26px 22px rgba(0,0,0,.28))}
+.os-plinth{width:150%;max-width:200px;height:16px;margin-top:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,55,18,.3),transparent)}
+.os-name{margin-top:10px;text-align:center;font:500 16px/1.15 "Deshme Text","Fraunces",serif}
+.os-name small{display:block;margin-top:3px;font:700 9.500px var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+/* the deck: one card up front, two peeking behind */
+.os-deck{position:relative;min-height:250px}
+.os-deck::before,.os-deck::after{content:"";position:absolute;inset:0;border-radius:22px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(168,116,44,.14)}
+.os-deck::before{transform:translate(10px,10px) rotate(2.500deg)}.os-deck::after{transform:translate(5px,5px) rotate(1.200deg)}
+.os-card{position:relative;z-index:2;min-height:250px;display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.82));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px rgba(168,116,44,.2),0 30px 50px -34px rgba(90,55,18,.6)}
+.os-card.out{animation:osOut .45s cubic-bezier(.5,0,.75,0) forwards}.os-card.in{animation:osIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes osOut{to{opacity:0;transform:translateX(-30px) rotate(-4deg)}}
+@keyframes osIn{from{opacity:0;transform:translate(14px,14px) rotate(2deg)}}
+.os-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:9.500px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:rgba(168,116,44,.1)}
+.os-tag svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.os-card blockquote{margin:0;font:400 clamp(17px,4.600vw,24px)/1.3 "Deshme Text","Fraunces",serif;letter-spacing:-.01em}
+.os-card blockquote em{font-style:italic;color:var(--gold)}
+.os-card p{margin:0;font-size:13px;line-height:1.55;color:var(--low)}
+.os-notes{display:grid;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.os-notes li{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:13px;align-items:baseline}
+.os-notes b{font-size:9.500px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.os-stars{color:#E2A530;letter-spacing:2px;font-size:15px}
+.os-who{margin-top:auto;font-size:12px;font-weight:700}.os-who small{font-weight:500;color:var(--low)}
+.os-card .os-cta{margin-top:auto;align-self:flex-start;display:inline-grid;place-items:center;height:40px;padding:0 16px;border-radius:99px;font-size:12.500px;font-weight:700;text-decoration:none;color:#FBF3E6!important;background:var(--ink)}
+.os-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;grid-column:2}
+.os-nav i{width:6px;height:6px;border-radius:99px;background:rgba(43,33,24,.2);transition:width .4s,background .4s;cursor:pointer}
+.os-nav i.on{width:22px;background:var(--ink)}
+@media(min-width:960px){
+  .os-body{grid-template-columns:40% 1fr;gap:56px}
+  .os-slot{height:min(52vh,460px)}
+  .os-deck,.os-card{min-height:300px}.os-card{padding:30px 30px 26px}
+  .os-card blockquote{font-size:28px}
+  .os-name{font-size:20px}
+  .os-nav{justify-content:flex-start}
+}
+
+/* ---------- the box of seven ---------- */
+.ob{--gold:#D6A757;position:relative;overflow:hidden;padding:clamp(44px,7vh,90px) 14px clamp(40px,6vh,80px);text-align:center;color:#FBF3E6;
+  background:radial-gradient(70% 50% at 50% 40%,#3A2A1C,#17100A 70%)}
+.ob-kick{font-size:10.500px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.ob h2{margin:6px 0 0;font:400 clamp(28px,7.400vw,56px)/1.04 "Deshme Text","Fraunces",serif;letter-spacing:-.02em}
+.ob h2 em{font-style:italic;color:var(--gold)}
+.ob-sub{margin:8px auto 0;max-width:420px;font-size:13px;color:rgba(251,243,230,.72)}
+.ob-box{position:relative;width:min(100%,760px);margin:clamp(22px,4vh,40px) auto 0;padding-top:clamp(26px,5vw,44px)}
+.ob-box{padding-top:clamp(40px,8vw,64px)!important}
+.ob-lid{position:absolute;left:3%;right:3%;top:0;height:clamp(52px,10vw,80px);border-radius:14px 14px 0 0;
+  background:linear-gradient(#34251A,#21170E);box-shadow:inset 0 0 0 1px rgba(214,167,87,.4),inset 0 1px 0 rgba(255,220,160,.25);display:flex;justify-content:center;padding-top:clamp(8px,1.600vw,14px)}
+.ob-lid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:clamp(14px,3vw,24px);translate:-50% 0;background:linear-gradient(90deg,#B8872F,#F2D08A 50%,#B8872F);opacity:.9}
+.ob-lid span{position:relative;z-index:1;height:fit-content;padding:2px 10px;border-radius:6px;background:#21170E;font:800 clamp(12px,2.800vw,18px) var(--font-sans,"Plus Jakarta Sans",sans-serif);color:#FF3131;letter-spacing:-.01em;box-shadow:0 0 0 1px rgba(214,167,87,.4)}
+.ob-tray{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(3px,1vw,10px);padding:clamp(10px,2vw,18px) clamp(8px,2vw,18px) clamp(14px,2.600vw,22px);border-radius:8px 8px 16px 16px;
+  background:linear-gradient(#2B1E13,#1A120B);box-shadow:inset 0 0 0 1px rgba(214,167,87,.4),inset 0 20px 30px -10px rgba(0,0,0,.6),0 40px 60px -30px rgba(0,0,0,.8)}
+.ob-slot{position:relative;display:grid;justify-items:center;align-content:end;gap:6px;padding:10px 0 8px;border-radius:8px;background:linear-gradient(#120C07,#24190F);box-shadow:inset 0 6px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(214,167,87,.14)}
+.ob-slot img{height:clamp(84px,19vw,170px);width:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5));opacity:0}
+.ob-slot img.oud{filter:sepia(1) saturate(2.600) hue-rotate(-24deg) brightness(.5) contrast(1.300) drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.ob-slot img.noir{filter:grayscale(1) brightness(.4) contrast(1.500) drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.ob-slot small{font-size:clamp(7.500px,1.800vw,10px);font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.ob-slot span{font-size:clamp(7.500px,1.800vw,11px);line-height:1.15;color:rgba(251,243,230,.75);min-height:2.300em}
+.ob.full .ob-slot img,.bx-calm .ob-slot img{opacity:1}
+.ob-core{position:absolute;left:50%;top:-6%;height:clamp(150px,30vw,260px);aspect-ratio:348/861;translate:-50% -30%;pointer-events:none}
+.ob-flash{position:absolute;left:50%;top:40%;width:120%;aspect-ratio:2;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,150,.45),transparent);opacity:0;pointer-events:none}
+.ob.full .ob-flash{animation:obFlash 1.200s ease-out}
+@keyframes obFlash{20%{opacity:1}100%{opacity:0}}
+.ob-buy{display:inline-grid;gap:10px;justify-items:center;margin-top:clamp(20px,3.600vh,34px)}
+.ob-price{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px}
+.ob-price strong{font:700 32px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:-.02em}
+.ob-price s{font-size:15px;color:rgba(251,243,230,.5)}
+.ob-price em{font-style:normal;font-size:11.500px;font-weight:800;padding:4px 10px;border-radius:99px;background:#1F8F4E;color:#fff;align-self:center}
+.ob-each{margin:0;font-size:12.500px;color:rgba(251,243,230,.7)}
+.ob-go{position:relative;overflow:hidden;display:grid;place-items:center;height:54px;min-width:260px;padding:0 28px;border:0;border-radius:99px;cursor:pointer;text-decoration:none;
+  font:800 15.500px var(--font-sans,"Plus Jakarta Sans",sans-serif);color:#1A120B!important;background:linear-gradient(135deg,#F2D08A,#D6A757 55%,#B8873A);box-shadow:0 18px 30px -14px rgba(214,167,87,.6)}
+.ob-go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:obShine 3.600s 1s ease-in-out infinite}
+@keyframes obShine{0%,62%{left:-40%}100%{left:130%}}
+.ob-fine{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 14px;margin:0;padding:0;list-style:none;font-size:11.500px;color:rgba(251,243,230,.75)}
+.ob-fine li::before{content:"✓ ";color:#6FD39A;font-weight:800}
+/* the old reviews band: the stories above carry the reviews now */
+#reviewsLingerSection{display:none!important}
+@media(prefers-reduced-motion:reduce){.os-card,.ob *{animation:none!important}}
