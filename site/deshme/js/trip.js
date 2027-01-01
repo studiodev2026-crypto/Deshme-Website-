@@ -21,7 +21,7 @@
 
   /* ---------- the box ---------- */
   const tray = ob.querySelector('.ob-tray');
-  tray.innerHTML = WEEK.map((x) => `<a class="ob-slot" href="/collections/all" data-h="${x.h}"><img src="${src(x)}" alt="${esc(x.name)}" class="${cls(x)}"><small>${x.day}</small><span>${esc(x.name)}</span></a>`).join('');
+  tray.innerHTML = WEEK.map((x) => `<a class="ob-slot" href="/collections/all" data-h="${x.h}"><img src="${src(x)}" alt="${esc(x.name)}" class="${cls(x)}"><small>${esc(x.what)}</small><span>${esc(x.name)}</span></a>`).join('');
   const slots = [...tray.querySelectorAll('img')];
 
   /* ---------- the stories ---------- */
@@ -52,7 +52,7 @@
   function setBottle() {
     tb.className = `trip-b ${cls(w)}`; timg.src = src(w);
     simg.src = src(w); simg.className = cls(w); simg.alt = w.name;
-    os.querySelector('.os-name').innerHTML = `${esc(w.name)}<small>${esc(w.day)} · ${esc(w.what)}</small>`;
+    os.querySelector('.os-name').innerHTML = `${esc(w.name)}<small>For ${esc(w.what.toLowerCase())}</small>`;
     os.style.setProperty('--c', w.c[0]);
     build();
   }
