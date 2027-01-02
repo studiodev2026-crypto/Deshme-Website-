@@ -60,3 +60,5 @@ body:has(.pp-bar){padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .pp-bar.on{transform:translate(-50%,0)!important;visibility:visible!important}
 
 @media(prefers-reduced-motion:reduce){.pc-lid,.pc-peek img,.pp-combo::after{animation:none!important}.pc-peek img{opacity:1;transform:none}}
+@media(max-width:520px){.pp-trust{gap:6px}.pp-trust li{padding:9px 9px;gap:8px}.pp-trust li>a{gap:8px}.pp-trust i{width:30px;height:30px;border-radius:10px}.pp-trust i svg{width:17px;height:17px}
+  .pp-trust b,.pp-trust small{white-space:normal;overflow:visible}.pp-trust b{font-size:12px}.pp-trust small{font-size:10.500px}}
