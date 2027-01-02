@@ -102,3 +102,8 @@
 
 /* the round shop-by chips are taken off the collection page */
 .sp-top .sp-by{display:none!important}
+
+/* tighter, even spacing at the top of the collection page */
+main > .sp{padding-top:14px!important}
+.sp-top{margin:0 0 16px;gap:12px}
+@media(min-width:900px){main > .sp{padding-top:20px!important}.sp-top{margin:0 0 22px;gap:14px}}
