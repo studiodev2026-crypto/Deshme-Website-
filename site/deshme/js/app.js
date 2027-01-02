@@ -184,7 +184,7 @@
   const TRACK = waLink("Hi d'eshme, where is my order? Order number:");
 
   function chrome() {
-    if (!document.querySelector('link[href*="/css/bag.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/deshme/css/bag.css?v=1">');
+    if (!document.querySelector('link[href*="/css/bag.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/deshme/css/bag.css?v=2">');
     $('site-header').outerHTML = `
       <header class="parfs-header classic" id="siteHeader">
         <div class="hc-announce"><p data-perks>Long-lasting perfumes, made in India</p></div>

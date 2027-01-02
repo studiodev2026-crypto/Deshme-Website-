@@ -40,7 +40,7 @@
 .bc-peek img.oud{filter:sepia(.9) saturate(1.6) hue-rotate(-12deg) brightness(.85)}
 @keyframes bcPeek{0%,22%,100%{opacity:0;transform:translateY(12px)}36%,66%{opacity:1;transform:none}78%{opacity:0;transform:translateY(12px)}}
 .bc-t{flex:1;min-width:0;display:grid;gap:3px}
-.bc-t small{font:700 9.500px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#E9C27E}
+.bc-t small{font:700 9.500px/1 var(--font-sans,"Plus Jakarta Sans",sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#E9C27E;white-space:nowrap}
 .bc-t b{font:500 16.500px/1.15 "Deshme Text","Fraunces",serif;color:#FBF3E6}
 .bc-t>span{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-family:var(--font-sans,"Plus Jakarta Sans",sans-serif)}
 .bc-t em{font-style:normal;font-weight:700;font-size:14.500px;color:#F6DB9C}
