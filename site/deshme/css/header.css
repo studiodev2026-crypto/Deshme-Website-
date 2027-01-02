@@ -54,3 +54,7 @@ main > .sp{padding-top:44px!important}
 main > .pp{padding-top:28px!important}
 main > .inner-top{padding-top:48px!important}
 @media (max-width:900px){main > .sp{padding-top:24px!important}main > .pp{padding-top:0!important}main > .inner-top{padding-top:28px!important}}
+
+/* the row of links under the bar is gone on wide screens too: the menu button holds them */
+.hc-nav{display:none!important}
+@media (min-width:901px){:root{--hc-h:95px}}

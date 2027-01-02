@@ -254,3 +254,26 @@ body:has(.oh) .ask-deshme-pill{display:none}
 @media(max-width:959px) and (max-height:760px){.oh-week button{padding:7px 1px 7px;gap:3px}}
 @media(prefers-reduced-motion:reduce){.oh-scene *{animation:none!important}}
 .sc-ball{top:2.500%;width:12%}.sc-beam{top:-2%}
+
+/* ---------- desktop: a fuller left column, the whole hero inside one screen ---------- */
+@media(min-width:960px){
+  .oh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,110px);padding:clamp(20px,3vh,40px) clamp(40px,8vw,150px);min-height:0;height:calc(100vh - var(--hc-h,95px));grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);box-sizing:border-box}
+  .oh-kick{font-size:11.500px}
+  .oh h1{font-size:clamp(44px,min(4.600vw,7.200vh),80px)}
+  .oh-week{width:min(100%,580px);gap:9px;margin-top:clamp(16px,3vh,30px)}
+  .oh-week button{padding:clamp(9px,1.600vh,15px) 4px clamp(8px,1.400vh,13px);border-radius:16px;gap:6px}
+  .oh-week svg{width:clamp(26px,3.600vh,34px);height:clamp(26px,3.600vh,34px)}
+  .oh-week span{font-size:12px}
+  .oh-say{margin-top:clamp(16px,3vh,30px)}
+  .oh-say h2{font-size:clamp(28px,min(2.800vw,4.600vh),44px)}
+  .oh-say p{font-size:15.500px;margin-bottom:clamp(10px,1.800vh,18px)}
+  .oh-act a,.oh-act button{height:clamp(44px,5.600vh,52px);padding:0 24px;font-size:15px}
+  .oh-trust{font-size:12px;margin-top:10px}
+  .oh-set{width:min(100%,580px);margin-top:clamp(14px,2.600vh,28px);padding:10px 10px 10px 16px}
+  .oh-set-t{font-size:12.500px}.oh-set-t b{font-size:15px}
+  .oh-set-go{height:42px;padding:0 20px;font-size:14px}
+  .oh-minis img{height:36px}
+  .oh-stage{height:min(760px,calc(100vh - var(--hc-h,95px) - clamp(40px,6vh,80px)));min-height:0!important;align-self:center;width:100%;max-width:640px;justify-self:center}
+  .oh-stage::before,.oh-stage::after,.oh-scene{width:min(70%,420px)}
+  .oh-b{height:78%;max-height:none}
+}
