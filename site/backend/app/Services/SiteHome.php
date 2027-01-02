@@ -5,6 +5,7 @@
  *           Only changed ones are saved; an empty box brings the original back.
  *   slides  the big slider at the top   (null = the five original perfumes, listed in SLIDES)
  *   menu    the side menu of every page (null = MENU)
+ *   video   the video at the top of the shop page ('' = the original, VIDEO). Uploaded videos go to /uploads/videos.
  * All in one setting, "deshme.site" (JSON). Bottle photos go to /uploads/slides (never touched by a deploy).
  */
 
@@ -18,6 +19,8 @@ final class SiteHome
 {
     private const KEY = 'deshme.site';
     private const DIR = '/uploads/slides';
+    private const VDIR = '/uploads/videos';
+    public const VIDEO = '/deshme/video/shop.mp4';
     public const LOOKS = ['ruby' => 'Apple, cinnamon', 'azure' => 'Lemon, lime', 'emerald' => 'Lime, leaves', 'golden' => 'Blood orange, vanilla', 'violet' => 'Orchid, apple'];
 
     /** group => key => name of the box */
@@ -50,12 +53,13 @@ final class SiteHome
     private const MENU = [['t' => 'Home', 'u' => '/'], ['t' => 'Collection', 'u' => '/collections/all'], ['t' => 'Your collections', 'u' => '#collections'], ['t' => 'My Profile', 'u' => '/account'],
         ['t' => 'Our Story', 'u' => '/pages/about'], ['t' => 'Contact', 'u' => '/pages/contact'], ['t' => 'Track Order', 'u' => '#track']];
 
-    /** @return array{text:array<string,string>,slides:?array,menu:?array} */
+    /** @return array{text:array<string,string>,slides:?array,menu:?array,video:string} */
     private static function saved(): array
     {
         $s = json_decode(Orders::get(self::KEY, ''), true);
         $s = is_array($s) ? $s : [];
-        return ['text' => is_array($s['text'] ?? null) ? $s['text'] : [], 'slides' => is_array($s['slides'] ?? null) ? $s['slides'] : null, 'menu' => is_array($s['menu'] ?? null) ? $s['menu'] : null];
+        return ['text' => is_array($s['text'] ?? null) ? $s['text'] : [], 'slides' => is_array($s['slides'] ?? null) ? $s['slides'] : null, 'menu' => is_array($s['menu'] ?? null) ? $s['menu'] : null,
+            'video' => is_string($s['video'] ?? null) ? $s['video'] : ''];
     }
 
     /** key => original wording as the owner types it: new line, *italic*, **bold** @return array<string,string> */
@@ -98,6 +102,9 @@ final class SiteHome
         if ($home && $s['slides'] !== null && $on($s['slides'])) {
             $out['slides'] = $on($s['slides']);
         }
+        if ($s['video'] !== '') {
+            $out['video'] = $s['video'];
+        }
         return $out;
     }
 
@@ -121,6 +128,8 @@ final class SiteHome
             'slides' => array_map($full, $s['slides'] ?? self::SLIDES),
             'menu' => array_map(static fn(array $x): array => $x + ['on' => true], $s['menu'] ?? self::MENU),
             'looks' => self::LOOKS,
+            'video' => $s['video'],
+            'videoOriginal' => self::VIDEO,
             'products' => Database::all("SELECT handle, title FROM products WHERE status = 'active' ORDER BY title LIMIT 500"),
         ];
     }
@@ -161,6 +170,16 @@ final class SiteHome
             }
             $s['slides'] = $list;
         }
+        if (array_key_exists('video', $in)) {
+            $v = trim(is_string($in['video']) ? $in['video'] : '');
+            if ($v === self::VIDEO) {
+                $v = '';
+            }
+            if ($v !== '' && !preg_match('#^(' . preg_quote(self::VDIR, '#') . '/[a-z0-9-]+\.(mp4|webm)|/deshme/[a-z0-9/_-]+\.(mp4|webm)|https://[^\s"<>\\\\]{4,400}\.(mp4|webm)(\?[^\s"<>\\\\]{0,200})?)$#i', $v)) {
+                throw new \InvalidArgumentException('The video link is not right. Upload a video, or paste a full https:// link that ends in .mp4 or .webm');
+            }
+            $s['video'] = $v;
+        }
         if (is_array($in['menu'] ?? null)) {
             $list = [];
             foreach (array_slice($in['menu'], 0, 15) as $x) {
@@ -180,20 +199,27 @@ final class SiteHome
             }
             $s['menu'] = $list;
         }
-        Orders::set(self::KEY, (string) json_encode(['text' => (object) $s['text'], 'slides' => $s['slides'], 'menu' => $s['menu']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        self::store($s);
         return self::get();
     }
 
-    /** "slides" or "menu" back to the original */
+    private static function store(array $s): void
+    {
+        Orders::set(self::KEY, (string) json_encode(['text' => (object) $s['text'], 'slides' => $s['slides'], 'menu' => $s['menu'], 'video' => $s['video']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+
+    /** "slides", "menu" or "video" back to the original */
     public static function reset(string $part): array
     {
         $s = self::saved();
         if ($part === 'slides' || $part === 'menu') {
             $s[$part] = null;
+        } elseif ($part === 'video') {
+            $s['video'] = '';
         } elseif ($part === 'text') {
             $s['text'] = [];
         }
-        Orders::set(self::KEY, (string) json_encode(['text' => (object) $s['text'], 'slides' => $s['slides'], 'menu' => $s['menu']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        self::store($s);
         return self::get();
     }
 
@@ -247,5 +273,25 @@ final class SiteHome
             throw new \RuntimeException('The photo could not be saved on the server.');
         }
         return self::DIR . '/' . $name;
+    }
+
+    /** A video for the shop page (MP4 or WEBM). It is kept as it is, under /uploads/videos. */
+    public static function uploadVideo(string $tmp): string
+    {
+        $head = (string) @file_get_contents($tmp, false, null, 0, 16);
+        $ext = substr($head, 4, 4) === 'ftyp' ? 'mp4' : (substr($head, 0, 4) === "\x1A\x45\xDF\xA3" ? 'webm' : '');
+        if ($ext === '') {
+            throw new \InvalidArgumentException('Use an MP4 or WEBM video.');
+        }
+        $dir = PUBLIC_PATH . self::VDIR;
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new \RuntimeException('The folder for the videos could not be made on the server.');
+        }
+        $name = 'v' . time() . '-' . bin2hex(random_bytes(3)) . '.' . $ext;
+        if (!@move_uploaded_file($tmp, $dir . '/' . $name)) {
+            throw new \RuntimeException('The video could not be saved on the server.');
+        }
+        @chmod($dir . '/' . $name, 0644);
+        return self::VDIR . '/' . $name;
     }
 }

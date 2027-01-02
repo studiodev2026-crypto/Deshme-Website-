@@ -13,20 +13,27 @@
 <link rel="stylesheet" href="/deshme/css/menu.css?v=2"><link rel="stylesheet" href="/deshme/css/shop.css?v=13">
 <link rel="stylesheet" href="/deshme/css/header.css?v=3">
 <link rel="stylesheet" href="/deshme/css/type.css?v=2">
+<link rel="stylesheet" href="/deshme/css/shop-video.css?v=3">
 </head>
 <body>
 <div id="site-header"></div>
 <main><div class="sp" id="shop">
   <div class="sp-head sp-vh"><h1 id="title">The collection</h1><small id="count" role="status"></small></div>
   <div class="sp-find" id="find" hidden><input type="search" id="findInput" placeholder="Search oud, citrus, vanilla" aria-label="Search perfumes" autocomplete="off"><button type="button" id="findClose" aria-label="Close search">✕</button></div>
-  <div class="sp-by" id="by" role="group" aria-label="Shop by"></div>
-  <div class="sp-bar"><a class="sp-offer" id="offer" href="#" target="_blank" rel="noopener"><span class="sp-offer-dot"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.800 14.100c-.2.700-1.400 1.300-2 1.400-.5.100-1.200.1-1.900-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3.100s.8-2.200 1.100-2.500c.3-.3.600-.4.800-.4h.6c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.3.500-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.700-.1 1.400z"/></svg></span><span><b>Offers on WhatsApp</b><small>Members-only prices and new launches first</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.600" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="sp-filter" id="filterBtn" aria-expanded="false" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.700" fill="none" aria-hidden="true"><path d="M1 5h16M1 13h16"/><circle cx="6" cy="5" r="2.200" fill="#FBF5EA"/><circle cx="12" cy="13" r="2.200" fill="#FBF5EA"/></svg><span>Filter</span></button></div>
+  <div class="sp-top">
+  <div class="sp-left"><div class="sp-lead" aria-hidden="true"><span class="ed-kicker">The collection</span><p class="sp-lead-h">Pick the <em>moment.</em></p><p class="sp-lead-p">Every d'eshme perfume on one page. Free shipping over ₹999, cash on delivery.</p></div>
+  <div class="sp-by" id="by" role="group" aria-label="Shop by"></div></div>
+  <div class="sp-side">
+    <div class="sp-vid" id="vid"><video id="vidEl" muted loop playsinline preload="metadata" aria-label="d'eshme video"></video><button type="button" class="sp-vid-snd" id="vidSnd" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></div>
+    <div class="sp-pills" id="pills"><a class="sp-pill sp-pill-combo" id="combo" href="/#obSet"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/><path d="M12 5c-2-3-6-3-6 0h6zm0 0c2-3 6-3 6 0h-6z"/></svg><span>Purchase Combo</span></a><a class="sp-pill sp-pill-wa" id="offer" href="#" target="_blank" rel="noopener"><span class="sp-pill-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.800 14.100c-.2.700-1.400 1.300-2 1.400-.5.100-1.200.1-1.900-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3.100s.8-2.200 1.100-2.500c.3-.3.600-.4.800-.4h.6c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.3.500-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.700-.1 1.400z"/></svg></span><span>Crazy Discount On WhatsApp</span></a><button type="button" class="sp-filter sp-pill sp-pill-f" id="filterBtn" aria-expanded="false" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.700" fill="none" aria-hidden="true"><path d="M1 5h16M1 13h16"/><circle cx="6" cy="5" r="2.200" fill="#FBF5EA"/><circle cx="12" cy="13" r="2.200" fill="#FBF5EA"/></svg><span>Filter</span></button></div>
+  </div>
+  </div>
   <div class="sp-chips" id="chips" hidden role="group" aria-label="Scent"></div>
   <div class="sp-grid" id="grid"><p class="sp-none">Loading the perfumes…</p></div>
 </div></main>
 <div id="site-footer"><footer class="parfs-footer"><div class="container"><div class="foot-legal">d'eshme is a brand of <b>Aadhya Shakti Global</b>, a proprietorship of <b>Hitendra Balout</b> · GSTIN 08CMLPB1729G1Z6<br>Khasara No 76, Plot No 45/2, Urja Vihar, Pal Road, near Urja Vihar Seva Samiti, Bhadu Market, Jodhpur, Rajasthan 342008, India · <a href="mailto:support@deshme.com">support@deshme.com</a> · WhatsApp +91 90792 89790<br><a href="/pages/about">About us</a> · <a href="/pages/contact">Contact us</a> · <a href="/pages/shipping-policy">Shipping policy</a> · <a href="/pages/return-exchange">Return &amp; Refund</a> · <a href="/pages/terms">Terms &amp; Conditions</a> · <a href="/pages/privacy-policy">Privacy policy</a></div></div></footer></div>
 <script src="/deshme/js/app.js?v=21"></script>
-<script src="/deshme/js/shop.js?v=11"></script>
+<script src="/deshme/js/shop.js?v=12"></script>
 <script src="/store/js/track.js?v=2" data-p="collection" defer></script>
 </body>
 </html>

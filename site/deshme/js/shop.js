@@ -141,6 +141,21 @@
   addEventListener('popstate', () => { fromPath(); const u = new URLSearchParams(location.search); Object.assign(f, { saved: u.get('saved') === '1', who: u.get('for') || '', occ: u.get('occasion') || '', last: u.get('lasting') === '1' }); render(); });
   const measure = () => root.style.setProperty('--hh', $('siteHeader').offsetHeight + 'px'); measure(); addEventListener('resize', measure);
   fromPath(); if (f.q) { $('findInput').value = f.q; $('find').hidden = false; } if (qs.get('focus') === 'search') find(true);
-  $('offer').href = D.waLink("Hi d'eshme! Please send me today's offers.");
-  D.load().then((d) => { data = d; render(); });
+  $('offer').href = D.waLink("Hi d'eshme! Please send me today's crazy discount.");
+  D.load().then((d) => {
+    data = d; render();
+    /* Purchase Combo: the combo product when there is one, otherwise the box of six on the home page */
+    const combo = d.products.find((p) => /\b(combo|bundle|gift ?set|set of (6|7|six|seven)|week box|discovery set)\b/i.test([p.title, ...(p.tags || [])].join(' ')));
+    if (combo) $('combo').href = combo.url;
+  });
+
+  /* the video beside the chips: its address can be changed in Admin > Online Store > Home page */
+  const vid = $('vidEl'), snd = $('vidSnd'), own = (window.DESHME_SITE || {}).video;
+  if (own) vid.src = own; else { vid.poster = '/deshme/video/shop-poster.webp'; vid.src = '/deshme/video/shop.mp4'; }
+  const play = () => { const p = vid.play(); if (p) p.catch(() => {}); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting && !D.calm) play(); else vid.pause(); }, { threshold: .25 }).observe(vid);
+  else if (!D.calm) play();
+  if (D.calm) { vid.controls = true; }
+  snd.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) play(); snd.setAttribute('aria-pressed', String(!vid.muted)); snd.setAttribute('aria-label', vid.muted ? 'Sound on' : 'Sound off'); };
+  vid.addEventListener('error', () => { $('vid').hidden = true; });
 })();
