@@ -173,3 +173,6 @@ main > .sp{padding-top:14px!important}
 /* every perfume is always visible: no waiting for a scroll to show a card */
 .sp-card,.sp-card:not(.in),.sp-card.in{opacity:1!important;animation:none!important;transform:none!important}
 .sp-card .sp-pic img{animation:none!important}
+/* every perfume: 2 across on phones, 4 across from tablets up (8 perfumes = 2 even rows) */
+@media(min-width:640px){.sp-grid{grid-template-columns:repeat(4,1fr)!important;gap:28px 16px!important}}
+@media(min-width:1100px){.sp-grid{grid-template-columns:repeat(4,1fr)!important;gap:36px 22px!important}.sp-grid .sp-pic{aspect-ratio:4/5}.sp-grid .sp-card h2{font-size:20px}}

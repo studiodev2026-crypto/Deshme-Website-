@@ -149,7 +149,7 @@
   D.load().then((d) => {
     const combo = d.products.find((p) => /\b(combo|bundle|gift ?set|set of (6|7|six|seven)|week box|discovery set)\b/i.test([p.title, ...(p.tags || [])].join(' ')));
     const mine = SIX.map((x) => d.products.find((p) => p.handle === x[0])).filter(Boolean);
-    if (mine.length >= 4) d = { ...d, products: mine };          // only the six perfumes on this page
+    d = { ...d, products: d.products.filter((p) => !/^try-\d+$/.test(p.handle)) };          // every perfume except the ₹1 test product; the six come first
     data = d; render(); comboBox(mine, combo);
   });
   $('combo').addEventListener('click', (e) => { const c = $('spCombo'); if (c.hidden) return; e.preventDefault(); c.scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth', block: 'center' }); });
