@@ -64,7 +64,9 @@ body:has(.pp-bar){padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 
 /* desktop: the bottle photo stays in view while the details scroll; the details keep a readable width */
 @media(min-width:900px){
-  .pp{align-items:start}
+  .pp:has(>.pp-top){display:block!important}
+  .pp-top{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;position:relative}
+  .pp-rest{position:relative;z-index:3}
   .pp-photo{position:sticky!important;top:var(--hh,60px);height:calc(100svh - var(--hh,60px))!important}
   .pp-sheet{min-height:calc(100svh - var(--hh,60px))!important;padding-bottom:36px!important}
   .pp-sheet>*{width:100%;max-width:600px;margin-left:auto!important;margin-right:auto!important}

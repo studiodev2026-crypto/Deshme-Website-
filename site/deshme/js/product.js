@@ -92,6 +92,7 @@
           <button type="button" class="pp-heart ${h ? 'wished' : ''}" data-wish="${esc(x.handle)}" aria-pressed="${h}" aria-label="Save ${esc(x.title)}">${h ? '♥' : '♡'}</button>
           <div><span>${inr(w.price)}</span>${x.soon ? `<a href="${D.orderLink(x)}" target="_blank" rel="noopener">WhatsApp</a>` : D.inStock(x) ? `<button type="button" data-add="${w.id}" aria-label="Add ${esc(x.title)} to bag">Add to bag</button>` : '<small>Sold out</small>'}</div></article>`; }).join('')}</div><a class="pp-all" href="/collections/all">View all perfumes</a>`) : ''}
       </div>`;
+    { const top = document.createElement('div'); top.className = 'pp-top'; box.prepend(top); top.append(box.querySelector('.pp-photo'), box.querySelector('.pp-sheet')); }      // the photo stays beside the details only, not over the sections below
     if ($('desc')) $('desc').innerHTML = p.description;      // written by the owner in Admin
 
     const bar = document.createElement('div'); bar.className = 'pp-bar'; bar.inert = true;
