@@ -50,8 +50,8 @@
     petal: 'M12 1.500C17 6 18 13 12 22.500 6 13 7 6 12 1.500z',
   };
   const WEEK = [
-    { what: 'Office', sign: 'case', scene: 'city', fx: { k: ['bubble', 'spark'], c: ['#FFFFFF'], n: 10 }, q: 'Big <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
-    { what: 'Everyday', sign: 'sun', scene: 'sun', fx: { k: ['bubble', 'bubble', 'spark'], c: ['#FFFFFF'], n: 14 }, q: 'Just another <em>day?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, it makes any day better.', c: ['#74B6F4', '#0B285A'], price: 749 },
+    { what: 'Office', sign: 'case', scene: 'city', fx: { k: ['spark'], c: ['#FFFFFF'], n: 6 }, q: 'Big <em>meeting?</em>', h: 'emerald-woods', img: 'emerald', name: 'Emerald Woods', why: 'Fresh, clean and sure of itself.', c: ['#62C894', '#0A3A25'], price: 849 },
+    { what: 'Everyday', sign: 'sun', scene: 'sun', fx: { k: ['spark'], c: ['#FFFFFF'], n: 7 }, q: 'Just another <em>day?</em>', h: 'azure-citrus', img: 'azure', name: 'Azure Citrus', why: 'Bright and zesty, it makes any day better.', c: ['#74B6F4', '#0B285A'], price: 749 },
     { what: 'Date night', sign: 'heart', scene: 'candle', fx: { k: ['heart', 'heart', 'spark'], c: ['#FF5C85', '#FFB3C6', '#FFFFFF'], n: 16 }, q: 'Date <em>night?</em>', h: 'velvet-orchid', img: 'violet', name: 'Velvet Orchid', why: 'Soft and sweet, made for up close.', c: ['#B886EE', '#2C1152'], price: 849 },
     { what: 'Party', sign: 'disco', scene: 'party', fx: { k: ['confetti', 'confetti', 'spark'], c: ['#FFD54F', '#FF5C85', '#6FD3FF', '#B8F28A', '#FFFFFF'], n: 26, fall: true }, q: 'Party <em>tonight?</em>', h: 'ruby-spice', img: 'ruby', name: 'Ruby Spice', why: 'Fruity with a little fire, made for late.', c: ['#F2646E', '#4E0A13'], price: 799 },
     { what: 'Cozy day', sign: 'cup', scene: 'lights', fx: { k: ['dot', 'dot', 'spark'], c: ['#FFE2A8', '#FFFFFF'], n: 14 }, q: 'Cozy <em>day in?</em>', h: 'golden-vanilla', img: 'golden', name: 'Golden Vanilla', why: 'Warm and cosy, like a hug.', c: ['#F4BE5E', '#6E3B0C'], price: 899 },

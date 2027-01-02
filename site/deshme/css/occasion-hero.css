@@ -277,3 +277,4 @@ body:has(.oh) .ask-deshme-pill{display:none}
   .oh-stage::before,.oh-stage::after,.oh-scene{width:min(70%,420px)}
   .oh-b{height:78%;max-height:none}
 }
+.oh-fx svg.bub{display:none!important}
