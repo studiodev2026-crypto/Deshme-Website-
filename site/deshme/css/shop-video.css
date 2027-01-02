@@ -99,3 +99,6 @@
 @media(max-width:560px){.cb-list{grid-template-columns:repeat(2,1fr);width:100%}.cb-go{width:100%;font-size:15px}}
 @media(min-width:900px){.sp-combo{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}.cb-text{text-align:left;justify-items:start;margin:0}.cb-list,.cb-price{justify-content:start}}
 @media(prefers-reduced-motion:reduce){.cb-rays,.cb-lid,.cb-go{animation:none!important}}
+
+/* the round shop-by chips are taken off the collection page */
+.sp-top .sp-by{display:none!important}
