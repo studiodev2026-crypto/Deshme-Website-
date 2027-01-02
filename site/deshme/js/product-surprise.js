@@ -39,7 +39,7 @@
     const p = o.p, kids = o.who === 'unisex' ? ['boy', 'girl'] : [o.who === 'her' ? 'girl' : 'boy'];
     const bottle = o.art ? `/deshme/img/bottles/${o.art}.webp` : (p.images[0]?.src || '/deshme/img/bottles/clear.webp');
     const fam = o.fam.length ? o.fam : ['Fresh'];
-    const el = document.createElement('div'); el.className = 'sx told' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
+    const el = document.createElement('div'); el.className = 'sx' + (kids.length > 1 ? ' two' : ''); el.style.setProperty('--tint', o.tint);
     el.innerHTML = `<canvas class="sx-mist" aria-hidden="true"></canvas>
       <div class="sx-stage">
         <div class="sx-k sx-k1">${kid(kids[0], o.tint)}</div><img class="sx-bottle" src="${bottle}" alt="">${kids[1] ? `<div class="sx-k sx-k2">${kid(kids[1], o.tint)}</div>` : ''}
