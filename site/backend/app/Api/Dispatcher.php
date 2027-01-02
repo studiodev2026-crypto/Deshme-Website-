@@ -167,6 +167,7 @@ final class Dispatcher
         'sitehome.save'        => [SiteHomeApi::class, 'save',        'POST', true,  true],
         'sitehome.reset'       => [SiteHomeApi::class, 'reset',       'POST', true,  true],
         'sitehome.upload'      => [SiteHomeApi::class, 'upload',      'POST', true,  true],
+        'sitehome.video'       => [SiteHomeApi::class, 'video',       'POST', true,  true],
         'favicon.get'          => [FaviconApi::class,  'get',         'GET',  true,  true],
         'favicon.upload'       => [FaviconApi::class,  'upload',      'POST', true,  true],
         'favicon.style'        => [FaviconApi::class,  'style',       'POST', true,  true],

@@ -32,6 +32,7 @@
   .hp-save{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:10px 14px}
   .hp-save span{flex:1;font-size:13px;color:var(--text-2)}.hp-save span.bad{color:var(--bad)}.hp-save span.good{color:var(--ok)}
   body.has-bnav .hp-save{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .hp-vid{aspect-ratio:16/9;max-width:560px;border-radius:14px;overflow:hidden;background:#111;margin:8px 0 12px}.hp-vid video{width:100%;height:100%;object-fit:cover;display:block}
   @media (max-width:560px){.hp-two{grid-template-columns:1fr}.hp-slide{grid-template-columns:1fr}.hp-pic{height:150px}}
 </style>
 </head>
@@ -44,6 +45,17 @@
     <p class="hp-note">The perfumes at the top of the home page. The price and the button come from the product you choose.</p>
     <div id="slides"></div>
     <button type="button" class="adm-btn sm" data-reset="slides">Original slider</button>
+  </section>
+  <section class="adm-card">
+    <h2>Shop page video</h2>
+    <p class="hp-note">The video at the top of the Collection page, beside the Long lasting, Party and other buttons. It plays by itself without sound, and the customer can turn the sound on. Upload an MP4 (best in 16:9, like 1280 x 720, under 20 MB), or paste a full https:// link that ends in .mp4. Press Save after.</p>
+    <div class="hp-vid"><video id="vidPrev" muted loop playsinline controls preload="metadata"></video></div>
+    <div class="hp-two">
+      <label><span class="adm-lab">Upload a video (MP4 or WEBM)</span><input type="file" id="vidFile" accept="video/mp4,video/webm" class="adm-inp"></label>
+      <label><span class="adm-lab">Or the video link</span><input type="text" id="vidUrl" class="adm-inp" maxlength="600" placeholder="https://…/video.mp4"></label>
+    </div>
+    <p class="hp-note" id="vidSay"></p>
+    <button type="button" class="adm-btn sm" id="vidOrig">Use the original video</button>
   </section>
   <section class="adm-card">
     <div class="hp-top"><h2>Side menu</h2><button type="button" class="adm-btn sm" id="addMenu">Add line</button></div>
@@ -64,11 +76,11 @@
 <script>
 document.addEventListener('tm:ready', function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); }, D = null, dirty = { slides: false, menu: false, text: {} };
+  var $ = function (id) { return document.getElementById(id); }, D = null, dirty = { slides: false, menu: false, text: {}, video: false };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function say(t, kind) { $('say').textContent = t; $('say').className = kind || ''; }
   function changed() { $('save').disabled = false; say('Not saved yet.'); }
-  function isDirty() { return dirty.slides || dirty.menu || Object.keys(dirty.text).length > 0; }
+  function isDirty() { return dirty.slides || dirty.menu || dirty.video || Object.keys(dirty.text).length > 0; }
   function field(label, input) { var l = el('label'); l.appendChild(el('span', 'adm-lab', label)); l.appendChild(input); return l; }
   function input(value, max, on) { var i = el('input', 'adm-inp'); i.value = value; i.maxLength = max; i.addEventListener('input', function () { on(i.value); changed(); }); return i; }
   function select(options, value, on) {
@@ -148,12 +160,29 @@ document.addEventListener('tm:ready', function () {
       box.appendChild(d);
     });
   }
-  function paint(r) { D = r; dirty = { slides: false, menu: false, text: {} }; paintSlides(); paintMenu(); paintText(); $('save').disabled = true; }
+  function paintVideo() {
+    var src = D.video || D.videoOriginal;
+    if ($('vidPrev').getAttribute('src') !== src) { $('vidPrev').setAttribute('src', src); }
+    $('vidUrl').value = D.video;
+    $('vidSay').textContent = D.video ? 'Your own video is on the website.' : 'The original d\'eshme video is on the website.';
+    $('vidOrig').disabled = !D.video;
+  }
+  function paint(r) { D = r; dirty = { slides: false, menu: false, text: {}, video: false }; paintSlides(); paintMenu(); paintText(); paintVideo(); $('save').disabled = true; }
+  $('vidUrl').addEventListener('input', function () { D.video = $('vidUrl').value.trim(); dirty.video = true; changed(); });
+  $('vidUrl').addEventListener('change', function () { paintVideo(); });
+  $('vidOrig').addEventListener('click', function () { D.video = ''; dirty.video = true; changed(); paintVideo(); });
+  $('vidFile').addEventListener('change', function () {
+    var f = $('vidFile').files[0]; if (!f) { return; }
+    if (f.size > 60 * 1024 * 1024) { $('vidFile').value = ''; say('This video is too big. It can be up to 60 MB.', 'bad'); return; }
+    $('vidSay').textContent = 'Uploading the video… keep this page open.';
+    api.upload('sitehome.video', {}, f).then(function (r) { $('vidFile').value = ''; D.video = r.url; dirty.video = true; changed(); paintVideo(); $('vidSay').textContent = 'Uploaded. Press Save to put it on the website.'; },
+      function (e) { $('vidFile').value = ''; paintVideo(); say(e.message || 'The video could not be uploaded.', 'bad'); });
+  });
 
   $('addSlide').addEventListener('click', function () { D.slides.push({ look: 'ruby', a: '', b: '', d: '', p: '', img: '', on: true }); dirty.slides = true; changed(); paintSlides(); });
   $('addMenu').addEventListener('click', function () { D.menu.push({ t: '', u: '', on: true }); dirty.menu = true; changed(); paintMenu(); });
   $('save').addEventListener('click', function () {
-    var out = {}; if (dirty.slides) { out.slides = D.slides; } if (dirty.menu) { out.menu = D.menu; } if (Object.keys(dirty.text).length) { out.text = dirty.text; }
+    var out = {}; if (dirty.slides) { out.slides = D.slides; } if (dirty.menu) { out.menu = D.menu; } if (Object.keys(dirty.text).length) { out.text = dirty.text; } if (dirty.video) { out.video = D.video; }
     $('save').disabled = true; say('Saving…');
     api.post('sitehome.save', out).then(function (r) { paint(r); say('Saved. The website shows it now.', 'good'); }, function (e) { $('save').disabled = false; say(e.message || 'Could not save.', 'bad'); });
   });
