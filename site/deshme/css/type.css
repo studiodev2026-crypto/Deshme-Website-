@@ -52,3 +52,4 @@
 /* cards on content pages */
 .form-panel p,.mission-card p{font-size:var(--t-body)!important;line-height:1.7!important}
 .os-name{white-space:nowrap;font-size:clamp(14px,3.800vw,20px)!important}
+body:has(.pp-bar) .ask-deshme-pill{bottom:96px!important}
