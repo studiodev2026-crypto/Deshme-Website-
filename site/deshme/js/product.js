@@ -105,7 +105,7 @@
     /* first only the little friend with the bottle; a moment after it comes into view it sprays by itself and the notes and accords follow */
     if (sx) {
       if (D.calm || !('IntersectionObserver' in window)) sx.spray();
-      else { const sio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sio.disconnect(); setTimeout(() => sx.spray(), 1100); } }, { threshold: .45 }); sio.observe($('sxBox')); }
+      else { const sio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sio.disconnect(); setTimeout(() => sx.spray(), Math.max(1600, 2600 - performance.now())); } }, { threshold: .6 }); sio.observe($('sxBox')); }
     }
 
     function paint() {
