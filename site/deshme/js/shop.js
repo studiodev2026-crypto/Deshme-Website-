@@ -165,7 +165,7 @@
     $('cbList').innerHTML = SIX.map((x) => { const p = mine.find((q) => q.handle === x[0]); return p ? `<li><a href="${esc(p.url)}">${esc(p.title)}</a><small>for ${x[1]}</small></li>` : ''; }).join('');
     $('cbSet').textContent = inr(set); $('cbWorth').textContent = inr(worth); $('cbSave').textContent = 'Save ' + inr(worth - set);
     $('cbEach').textContent = `That is ${inr(Math.round(set / SIX.length))} a perfume, instead of up to ${inr(Math.max(...mine.map(price)))}.`;
-    $('comboSave').textContent = 'Save ' + inr(worth - set); $('comboSave').hidden = false;
+    $('comboSave').textContent = 'All 6 · save ' + inr(worth - set);
     const go = $('cbGo');
     if (combo && D.inStock(combo)) {
       go.textContent = 'Add the combo · ' + inr(set); go.removeAttribute('target'); go.href = combo.url;
@@ -178,7 +178,7 @@
       if (stage.classList.contains('open')) return;
       stage.classList.add('open');
       if (D.calm) return;
-      const sp = $('cbSpark'); sp.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--a:${(i * 360 / 22 + Math.random() * 10).toFixed(0)}deg;--r:${(90 + Math.random() * 120).toFixed(0)}px;--d:${(Math.random() * .25).toFixed(2)}s;--c:${['#E9C27E', '#FF3131', '#ffffff', '#1F8F4E'][i % 4]}"></i>`).join('');
+      const sp = $('cbSpark'); sp.innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="--x:${(Math.random() * 300 - 150).toFixed(0)}px;--r:${(120 + Math.random() * 160).toFixed(0)}px;--d:${(.5 + Math.random() * .9).toFixed(2)}s;--s:${(2 + Math.random() * 4).toFixed(1)}px"></i>`).join('');
     };
     $('cbTap').addEventListener('click', open);
     if (D.calm || !('IntersectionObserver' in window)) { open(); return; }
