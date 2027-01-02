@@ -121,6 +121,7 @@
     $('cartCount').textContent = n; $('cartCount').hidden = !n;
     $('drawerFoot').hidden = !items.length;
     if (!items.length) { $('drawerCartBody').innerHTML = '<div class="bag-empty"><p>Your bag is empty.</p><a class="btn-black-pill" href="/collections/all">Shop perfumes</a></div>'; return; }
+    $('bagCount').textContent = n ? `${n} item${n > 1 ? 's' : ''}` : '';
     $('drawerCartBody').innerHTML = items.map((it) => {
       const img = it.image || find(it.handle)?.image, size = it.product_has_only_default_variant ? '' : it.variant_title, key = esc(it.key);
       return `<div class="cart-row-card">
@@ -128,13 +129,34 @@
         <div><strong>${esc(it.product_title)}</strong><small>${size ? esc(size) + ' · ' : ''}${inr(it.original_price / 100)}</small><button type="button" class="bag-rm" data-q="${key}" data-to="0">Remove</button></div>
         <div class="qty-box"><button type="button" data-q="${key}" data-to="${it.quantity - 1}" aria-label="One less">−</button><span>${it.quantity}</span><button type="button" data-q="${key}" data-to="${it.quantity + 1}" aria-label="One more">+</button></div>
       </div>`;
-    }).join('');
+    }).join('') + '<div id="bagCombo"></div>';
+    bagCombo(items);
     const from = DATA?.shipFrom || 0, left = Math.max(0, from - total);
     $('shipBar').hidden = !from;
     $('shipBar').innerHTML = `<span>${left ? `Add <b>${inr(left)}</b> more for free shipping` : 'You get <b>free shipping</b>'}</span><i><u style="width:${Math.min(100, from ? total / from * 100 : 0)}%"></u></i>`;
     $('bagSave').hidden = !(save > 0);
     $('bagSave').innerHTML = `<span>You save</span><strong>−${inr(save)}</strong>`;
     $('drawerCartTotal').textContent = inr(total);
+  }
+
+  /* the surprise combo in the bag: all six d'eshme perfumes in one gift box */
+  const SIX = [['emerald-woods', 'emerald'], ['azure-citrus', 'azure'], ['velvet-orchid', 'violet'], ['ruby-spice', 'ruby'], ['golden-vanilla', 'golden'], ['copy-of-desmi-royal-oud', 'clear']];
+  const COMBO = /\b(combo|bundle|gift ?set|set of (6|7|six|seven)|week box|discovery set)\b/i;
+  function bagCombo(items) {
+    load().then((d) => {
+      const el = $('bagCombo'); if (!el || d.failed) return;
+      const combo = d.products.find((p) => COMBO.test([p.title, ...(p.tags || [])].join(' ')));
+      const six = SIX.map(([h]) => d.products.find((p) => p.handle === h)).filter(Boolean);
+      const worth = six.reduce((t, p) => t + mainVariant(p).price, 0), set = combo ? mainVariant(combo).price : 2500;
+      const inBag = (h) => items.some((it) => it.handle === h);
+      if (six.length < 4 || worth <= set || (combo && inBag(combo.handle)) || six.every((p) => inBag(p.handle))) { el.innerHTML = ''; return; }
+      const cv = combo && inStock(combo) ? mainVariant(combo) : null;
+      el.innerHTML = `<div class="bc">
+        <span class="bc-box" aria-hidden="true"><span class="bc-lid"></span><span class="bc-base"></span><span class="bc-peek">${SIX.map(([, a], i) => `<img src="/deshme/img/bottles/${a}.webp" alt="" style="--i:${i}"${a === 'clear' ? ' class="oud"' : ''}>`).join('')}</span></span>
+        <div class="bc-t"><small>Surprise combo</small><b>All 6 in a gift box</b><span><em>${inr(set)}</em><s>${inr(worth)}</s><u>Save ${inr(worth - set)}</u></span></div>
+        ${cv ? `<button type="button" class="bc-go" data-add="${cv.id}">Add</button>` : `<a class="bc-go" href="${waLink(`Hi d'eshme! I want the surprise combo: all 6 perfumes in a gift box for ${inr(set)}.`)}" target="_blank" rel="noopener">Get it</a>`}
+      </div>${cv ? '' : '<p class="bc-note">Ordered on WhatsApp · free shipping · COD</p>'}`;
+    });
   }
 
   function flyToBag(from, src) {
@@ -162,6 +184,7 @@
   const TRACK = waLink("Hi d'eshme, where is my order? Order number:");
 
   function chrome() {
+    if (!document.querySelector('link[href*="/css/bag.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/deshme/css/bag.css?v=1">');
     $('site-header').outerHTML = `
       <header class="parfs-header classic" id="siteHeader">
         <div class="hc-announce"><p data-perks>Long-lasting perfumes, made in India</p></div>
@@ -209,13 +232,14 @@
       <aside class="cart-drawer" id="bag" aria-label="Your bag" inert>
         <div class="drawer-backdrop" data-close></div>
         <div class="drawer-panel">
-          <div class="drawer-head"><h3>Your Bag</h3><button type="button" class="close-btn" data-close aria-label="Close">✕</button></div>
+          <div class="drawer-head"><h3>Your Bag <small id="bagCount"></small></h3><button type="button" class="close-btn" data-close aria-label="Close">✕</button></div>
           <div class="drawer-body" id="drawerCartBody"></div>
           <div class="drawer-foot" id="drawerFoot" hidden>
             <div class="ship-bar" id="shipBar"></div>
             <div class="bag-total" id="bagSave" hidden></div>
             <div class="bag-total"><span>Subtotal</span><strong id="drawerCartTotal"></strong></div>
-            <a class="btn-gold-pill full" href="/checkout">Checkout →</a>
+            <a class="btn-gold-pill full" href="/checkout"><span>Checkout</span><b aria-hidden="true">→</b></a>
+            <ul class="bag-trust"><li>Secure payment</li><li>Cash on delivery</li><li>7-day returns</li></ul>
             <p class="bag-note">Coupons and payment are on the next page</p>
           </div>
         </div>
