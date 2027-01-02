@@ -28,6 +28,10 @@
   const f = { ...NONE, q: qs.get('q') || '', saved: qs.get('saved') === '1', sort: 'featured', who: qs.get('for') || '', occ: qs.get('occasion') || '', last: qs.get('lasting') === '1' };
   const SORTS = [['featured', 'Most popular'], ['new', 'Newest'], ['low', 'Price, low to high'], ['high', 'Price, high to low'], ['rating', 'Top rated']];
   let data, io;
+  /* the six perfumes of d'eshme, one for every moment; the shop shows only these when they are in the catalog */
+  const SIX = [['emerald-woods', 'office', 'emerald'], ['azure-citrus', 'everyday', 'azure'], ['velvet-orchid', 'date night', 'violet'], ['ruby-spice', 'party', 'ruby'], ['golden-vanilla', 'cozy days', 'golden'], ['copy-of-desmi-royal-oud', 'weddings', 'clear']];
+  const six = (p) => { const i = SIX.findIndex((x) => x[0] === p.handle); return i < 0 ? 99 : i; };
+  const forOf = (p) => (SIX.find((x) => x[0] === p.handle) || [])[1];
   const fromPath = () => { const m = location.pathname.match(/^\/collections\/([a-z0-9-]+)/); f.cat = m ? m[1] : 'all'; };
   const price = (p) => D.mainVariant(p).price, flip = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
   const opt = (attr, on, label) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" ${attr}>${label}</button>`;
@@ -55,7 +59,7 @@
     const v = D.mainVariant(p), off = D.offPct(v), ok = D.inStock(p), on = D.wished(p.handle), sc = D.scentsOf(p).slice(0, 3).join(', '), fx = facts(p), who = { her: 'For her', him: 'For him', unisex: 'Unisex' }[fx.who[0]];
     const tag = !ok ? '<span class="sp-tag out">Sold out</span>' : off ? `<span class="sp-tag off">${off}% off</span>` : p.tags.some((t) => /^new$/i.test(t)) ? '<span class="sp-tag">New</span>' : '';
     return `<article class="sp-card${ok ? '' : ' gone'}" style="--k:${i % 4}"><span class="sp-pic">${D.pic(p)}</span>
-      <h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${!ok || off ? tag : ''}</p>
+      ${forOf(p) ? `<small class="sp-for">For ${forOf(p)}</small>` : ''}<h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2><p class="sp-meta">${!ok || off ? tag : ''}</p>
       <div class="sp-row"><b>${inr(v.price)}${off ? `<s>${inr(v.compare)}</s>` : ''}</b>${p.soon ? `<a class="sp-wa" href="${D.orderLink(p)}" target="_blank" rel="noopener">WhatsApp</a>` : ok ? `<button type="button" class="sp-add" data-put="${v.id}" aria-label="Add ${esc(p.title)} to bag">+</button>` : ''}</div>
       <button type="button" class="p-heart ${on ? 'wished' : ''}" data-wish="${esc(p.handle)}" aria-pressed="${on}" aria-label="Save ${esc(p.title)}">${on ? '♥' : '♡'}</button></article>`;
   }
@@ -94,7 +98,7 @@
     const word = f.q.toLowerCase(), list = all.filter((p) => (!f.saved || D.wished(p.handle)) && (f.cat === 'all' || p.collections.includes(f.cat)) && (!f.scent || D.scentsOf(p).includes(f.scent)) && (!f.who || facts(p).who.includes(f.who)) && (!f.occ || facts(p).occ.includes(f.occ)) && (!f.last || facts(p).last)
       && (!f.sizes.length || p.variants.some((v) => f.sizes.includes(v.title))) && price(p) <= top && (!f.stock || D.inStock(p))
       && (!word || [p.title, p.short, p.type, ...p.tags, ...D.scentsOf(p)].join(' ').toLowerCase().includes(word)));
-    const by = { low: (a, b) => price(a) - price(b), high: (a, b) => price(b) - price(a), new: (a, b) => b.created.localeCompare(a.created), rating: (a, b) => (b.rating || 0) - (a.rating || 0), featured: (a, b) => b.sold - a.sold };
+    const by = { low: (a, b) => price(a) - price(b), high: (a, b) => price(b) - price(a), new: (a, b) => b.created.localeCompare(a.created), rating: (a, b) => (b.rating || 0) - (a.rating || 0), featured: (a, b) => (six(a) - six(b)) || b.sold - a.sold };
     list.sort(by[f.sort]);
     const used = !!f.scent + !!f.who + !!f.occ + f.last + f.sizes.length + (top < high) + f.stock + f.saved + (f.cat !== 'all') + (f.sort !== 'featured'), n = list.length;
     $('filterBtn').lastElementChild.textContent = used ? `Filter (${used})` : 'Filter'; $('count').textContent = n; $('count').setAttribute('aria-label', `${n} perfumes`); $('showBtn').textContent = n ? `Show ${n} perfume${n > 1 ? 's' : ''}` : 'Nothing matches';
@@ -143,11 +147,44 @@
   fromPath(); if (f.q) { $('findInput').value = f.q; $('find').hidden = false; } if (qs.get('focus') === 'search') find(true);
   $('offer').href = D.waLink("Hi d'eshme! Please send me today's crazy discount.");
   D.load().then((d) => {
-    data = d; render();
-    /* Purchase Combo: the combo product when there is one, otherwise the box of six on the home page */
     const combo = d.products.find((p) => /\b(combo|bundle|gift ?set|set of (6|7|six|seven)|week box|discovery set)\b/i.test([p.title, ...(p.tags || [])].join(' ')));
-    if (combo) $('combo').href = combo.url;
+    const mine = SIX.map((x) => d.products.find((p) => p.handle === x[0])).filter(Boolean);
+    if (mine.length >= 4) d = { ...d, products: mine };          // only the six perfumes on this page
+    data = d; render(); comboBox(mine, combo);
   });
+  $('combo').addEventListener('click', (e) => { const c = $('spCombo'); if (c.hidden) return; e.preventDefault(); c.scrollIntoView({ behavior: D.calm ? 'auto' : 'smooth', block: 'center' }); });
+
+  /* ---------- the surprise combo at the end: a closed box that opens when it comes into view ---------- */
+  function comboBox(mine, combo) {
+    const box = $('spCombo'), stage = $('cbStage');
+    const worth = SIX.reduce((t, x) => { const p = mine.find((q) => q.handle === x[0]); return t + (p ? price(p) : 0); }, 0);
+    const set = combo ? price(combo) : 2500;
+    if (!mine.length || worth <= set) return;
+    box.hidden = false;
+    $('cbBottles').innerHTML = SIX.map((x, i) => `<img src="/deshme/img/bottles/${x[2]}.webp" alt="" style="--i:${i}"${x[2] === 'clear' ? ' class="oud"' : ''}>`).join('');
+    $('cbList').innerHTML = SIX.map((x) => { const p = mine.find((q) => q.handle === x[0]); return p ? `<li><a href="${esc(p.url)}">${esc(p.title)}</a><small>for ${x[1]}</small></li>` : ''; }).join('');
+    $('cbSet').textContent = inr(set); $('cbWorth').textContent = inr(worth); $('cbSave').textContent = 'Save ' + inr(worth - set);
+    $('cbEach').textContent = `That is ${inr(Math.round(set / SIX.length))} a perfume, instead of up to ${inr(Math.max(...mine.map(price)))}.`;
+    $('leadP').textContent = `One perfume for every moment, from office to wedding. Or get all 6 in a gift-ready box for ${inr(set)}.`;
+    const go = $('cbGo');
+    if (combo && D.inStock(combo)) {
+      go.textContent = 'Add the combo · ' + inr(set); go.removeAttribute('target'); go.href = combo.url;
+      go.addEventListener('click', (e) => { e.preventDefault(); D.add(D.mainVariant(combo).id, 1, go).then((ok) => { if (ok) D.openBag?.(); }); });
+    } else {
+      go.textContent = 'Get all 6 · ' + inr(set) + ' on WhatsApp';
+      go.href = D.waLink(`Hi d'eshme! I want the surprise combo: all 6 perfumes in the gift box for ${inr(set)}.`);
+    }
+    const open = () => {
+      if (stage.classList.contains('open')) return;
+      stage.classList.add('open');
+      if (D.calm) return;
+      const sp = $('cbSpark'); sp.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--a:${(i * 360 / 22 + Math.random() * 10).toFixed(0)}deg;--r:${(90 + Math.random() * 120).toFixed(0)}px;--d:${(Math.random() * .25).toFixed(2)}s;--c:${['#E9C27E', '#FF3131', '#ffffff', '#1F8F4E'][i % 4]}"></i>`).join('');
+    };
+    $('cbTap').addEventListener('click', open);
+    if (D.calm || !('IntersectionObserver' in window)) { open(); return; }
+    const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setTimeout(open, 350); io2.disconnect(); } }, { threshold: .55 });
+    io2.observe(stage);
+  }
 
   /* the video beside the chips: its address can be changed in Admin > Online Store > Home page */
   const vid = $('vidEl'), snd = $('vidSnd'), own = (window.DESHME_SITE || {}).video;
