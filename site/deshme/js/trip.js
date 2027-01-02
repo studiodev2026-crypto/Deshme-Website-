@@ -78,19 +78,6 @@
     if (calm) return;
     const vh = innerHeight, y = scrollY, A = (hero.querySelector('.oh-b:not(.out)') || slotB).getBoundingClientRect();
     const B = slotB.getBoundingClientRect(), C = core.getBoundingClientRect();
-    /* the reasons section is off the page: the bottle flies from the hero straight into the box */
-    if (!B.height) {
-      const endC = Math.max(2, y + C.top + C.height / 2 - vh * .5);
-      if (y >= endC) { tb.style.display = 'none'; hero.classList.add('away'); burst(); return; }
-      if (y < endC - 60 && full) { full = false; ob.classList.remove('full'); }
-      const fly = y > 2; hero.classList.toggle('away', fly); tb.style.display = fly ? 'block' : 'none'; if (!fly) return;
-      const e = ease(Math.min(1, y / endC)), h = mix(A.height, C.height, e), wd = h * 348 / 861;
-      const x = mix(A.left + A.width / 2, C.left + C.width / 2, e) - wd / 2, yy = mix(A.top + A.height / 2, C.top + C.height / 2, e) - h / 2;
-      tb.style.width = wd + 'px'; tb.style.height = h + 'px';
-      tb.style.transform = `translate3d(${x}px, ${yy}px, 0) rotate(${Math.sin(e * Math.PI) * 12}deg)`;
-      tb.style.setProperty('--glow', e > .8 ? ((e - .8) / .2).toFixed(3) : 0);
-      return;
-    }
     const endB = Math.max(1, y + B.top + B.height / 2 - vh / 2), endC = Math.max(endB + 2, y + C.top + C.height / 2 - vh * .5), startC = Math.max(endB + 1, endC - vh * .62);
     let from, to, t, lean;
     if (y < endB) { from = A; to = B; t = y / endB; lean = -14; }
