@@ -165,7 +165,7 @@
     $('cbList').innerHTML = SIX.map((x) => { const p = mine.find((q) => q.handle === x[0]); return p ? `<li><a href="${esc(p.url)}">${esc(p.title)}</a><small>for ${x[1]}</small></li>` : ''; }).join('');
     $('cbSet').textContent = inr(set); $('cbWorth').textContent = inr(worth); $('cbSave').textContent = 'Save ' + inr(worth - set);
     $('cbEach').textContent = `That is ${inr(Math.round(set / SIX.length))} a perfume, instead of up to ${inr(Math.max(...mine.map(price)))}.`;
-    $('leadP').textContent = `One perfume for every moment, from office to wedding. Or get all 6 in a gift-ready box for ${inr(set)}.`;
+    $('comboSave').textContent = 'Save ' + inr(worth - set); $('comboSave').hidden = false;
     const go = $('cbGo');
     if (combo && D.inStock(combo)) {
       go.textContent = 'Add the combo · ' + inr(set); go.removeAttribute('target'); go.href = combo.url;
